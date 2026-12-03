@@ -9,6 +9,7 @@ from openai import APIStatusError
 
 from agent_layer.dialogue import interpret
 from agent_layer.search_agent import select_candidates
+from agent_layer.diagnostics import ModelRunFailure
 from app.credentials import CredentialError
 from app.mcp_client import call_tool
 from domain.booking_service import BookingError, BookingService
@@ -29,6 +30,18 @@ class BookingController:
 
     async def _interpret(self, message, state):
         return await interpret(message, state, history_only=self.variant == "history")
+
+    @staticmethod
+    def _merge_metrics(metrics, usage):
+        for key, value in usage.items():
+            if isinstance(value, list):
+                metrics.setdefault(key, []).extend(value)
+            elif key == "usage_incomplete":
+                metrics[key] = metrics.get(key, False) or value
+            elif isinstance(value, (int, float)):
+                metrics[key] = metrics.get(key, 0) + value
+            else:
+                metrics[key] = value
 
     async def _tool(self, name, args, metrics):
         metrics["tool_calls"] = metrics.get("tool_calls", 0) + 1
@@ -51,6 +64,8 @@ class BookingController:
     async def query(self, sid, version, metrics):
         state = self.service.snapshot(sid)
         self.service._version(state, version)
+        if state["unresolved"]:
+            return "Please clarify: unresolved requirements: " + ", ".join(state["unresolved"]) + ". Explicitly resolve or withdraw them.", []
         missing = [key for key in REQUIRED if state["requirements"].get(key) is None]
         if missing:
             return "Please specify: " + ", ".join(missing) + ".", []
@@ -69,8 +84,7 @@ class BookingController:
         proposed = receipt["data"]["candidates"]
         if self.variant == "multi" and proposed:
             proposed, usage = await self.ranker(req.model_dump(mode="json"), policies, receipt)
-            for key, value in usage.items():
-                metrics[key] = metrics.get(key, 0) + value
+            self._merge_metrics(metrics, usage)
         metrics["proposed_candidate_ids"] = [c.get("candidate_id") for c in proposed]
         candidates = self.service.publish_candidates(sid, version, proposed)
         metrics["verifier_rejections"] = len(proposed) - len(candidates)
@@ -89,10 +103,12 @@ class BookingController:
         try:
             parsed, model_metrics = await self.parser(message, state)
             metrics.update(model_metrics)
-            self.service.update_requirements(sid, version, parsed.patch())
-            if parsed.clarification:
-                text = "Please clarify: " + parsed.clarification
-            elif parsed.action == "search":
+            blocked = parsed.unresolved_fields
+            if parsed.clarification_kind in ("ambiguous", "unsupported") and not blocked:
+                blocked = ["request"]  # Fail closed on an inconsistent extractor response.
+            self.service.update_requirements(sid, version, parsed.patch(), unresolved=blocked, resolved=parsed.resolved_fields)
+            metrics["persistent_unresolved"] = self.service.snapshot(sid)["unresolved"]
+            if parsed.action == "search":
                 text, receipts = await self.query(sid, version, metrics)
             elif parsed.action == "policy":
                 receipt = await self._tool("search_policies", {"query": parsed.policy_query or message, "top_k": 5}, metrics)
@@ -104,6 +120,9 @@ class BookingController:
                 text = "Review the cancellation preview and use Confirm exact action. Nothing has been cancelled yet."
             else:
                 text = "Provide your date, time window, duration, participants and equipment. Booking/cancellation requires a separate preview and confirmation."
+        except ModelRunFailure as exc:
+            self._merge_metrics(metrics, exc.metrics)
+            text = "Model output could not be validated. No booking was made. Please retry your request."
         except CredentialError as exc:
             text = str(exc)
         except BookingError as exc:
@@ -157,7 +176,11 @@ class BookingController:
         elif receipt["code"] == "CONFLICT":
             # Query alternatives only. No alternate write and no inherited approval.
             state = self.service.snapshot(sid)
-            text, evidence = await self.query(sid, state["version"], metrics)
+            try:
+                text, evidence = await self.query(sid, state["version"], metrics)
+            except ModelRunFailure as exc:
+                self._merge_metrics(metrics, exc.metrics)
+                text, evidence = "Alternative selection failed validation. Please search again.", []
             receipts.extend(evidence)
             text = "Commit conflict: no booking created. " + text + " A new selection and confirmation are required."
         else:

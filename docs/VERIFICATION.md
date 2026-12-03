@@ -1,5 +1,7 @@
 # 前期开发与可行性验证记录
 
+> 历史验证记录，保留当时结论和未验证边界。2026-12 的真实预约闭环与模型评估见 [README](../README.md)、[第二轮诊断与评估](ROUND2_EVALUATION.md)，不能把下文旧的“未验证”当作当前状态。
+
 首次原型验证：2026-10-20 01:04 UTC+08。项目：CampusVenueAssistant；分支main。GitHub配置与后续检查记录见GITHUB_SETUP.md。
 
 ## 结论

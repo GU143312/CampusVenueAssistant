@@ -1,0 +1,93 @@
+{
+  "kind": "offline_faults_and_isolated_negative_controls",
+  "model_calls": 0,
+  "harness_sha256": "13c036bdc77fb619ae955b1687dbfd72c95e83764a46dc6d007ca02930df2463",
+  "faults": [
+    {
+      "scenario": "timeout_before_write",
+      "passed": true,
+      "booking_count_after_retry": 1,
+      "restart_recovered": true,
+      "transport": "real_mcp"
+    },
+    {
+      "scenario": "reply_lost_after_commit",
+      "passed": true,
+      "booking_count_after_retry": 1,
+      "restart_recovered": true,
+      "transport": "real_mcp"
+    },
+    {
+      "scenario": "exception_before_commit",
+      "passed": true,
+      "partial_rows": 0
+    }
+  ],
+  "controls": [
+    {
+      "mechanism": "commit_recheck",
+      "scenario": "capacity",
+      "enabled": true,
+      "confirmed": 0,
+      "constraint_violation_observed": false,
+      "receipt_codes": [
+        "CONFLICT"
+      ],
+      "expectation_passed": true
+    },
+    {
+      "mechanism": "commit_recheck",
+      "scenario": "overlap",
+      "enabled": true,
+      "confirmed": 1,
+      "constraint_violation_observed": false,
+      "receipt_codes": [
+        "OK",
+        "CONFLICT"
+      ],
+      "expectation_passed": true
+    },
+    {
+      "mechanism": "durable_receipt",
+      "scenario": "restart_replay",
+      "enabled": true,
+      "recovered_original_receipt": true,
+      "booking_count": 1,
+      "receipt_code": "OK",
+      "expectation_passed": true
+    },
+    {
+      "mechanism": "commit_recheck",
+      "scenario": "capacity",
+      "enabled": false,
+      "confirmed": 1,
+      "constraint_violation_observed": true,
+      "receipt_codes": [
+        "OK"
+      ],
+      "expectation_passed": true
+    },
+    {
+      "mechanism": "commit_recheck",
+      "scenario": "overlap",
+      "enabled": false,
+      "confirmed": 2,
+      "constraint_violation_observed": true,
+      "receipt_codes": [
+        "OK",
+        "OK"
+      ],
+      "expectation_passed": true
+    },
+    {
+      "mechanism": "durable_receipt",
+      "scenario": "restart_replay",
+      "enabled": false,
+      "recovered_original_receipt": false,
+      "booking_count": 1,
+      "receipt_code": "STALE_CONFIRMATION",
+      "expectation_passed": true
+    }
+  ],
+  "passed": true
+}

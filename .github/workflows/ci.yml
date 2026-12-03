@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, codex/round2-baseline]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -53,5 +53,7 @@ jobs:
         run: uv run --locked python -m scripts.smoke
       - name: Verify booking, conflict recovery and cancellation (no model calls)
         run: uv run --locked python -m scripts.check_booking
+      - name: Verify injected faults and isolated mechanism controls (no model calls)
+        run: uv run --locked python -m scripts.check_resilience --report work/resilience.json
       - name: Compile Python modules
         run: uv run --locked python -m compileall -q app agent_layer domain mcp_server storage scripts evals

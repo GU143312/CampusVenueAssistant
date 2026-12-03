@@ -1,0 +1,612 @@
+{
+  "kind": "development_diagnostic_not_heldout",
+  "started_at": "2026-12-03T17:06:28.365814+08:00",
+  "manifest": {
+    "protocol": "campus-eval-v1",
+    "cases_sha256": "6d5773d0538da3c8113034b6cd2d8c5c2010115d051166b05a03e7d164c89e7b",
+    "sources": {
+      "agent_layer/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "agent_layer/diagnostics.py": "256e49f6e9d44abcd14a26c400d25e2e7d51a0fc640164814b73c16544b3ea41",
+      "agent_layer/dialogue.py": "b82bb731161c971749b2499e57beb0b21b26e2ea661b65c78a5d58a6117285e1",
+      "agent_layer/model_settings.py": "8d60becbc345bc5994f71e65d5d30e174612808f09bef5e48ce346fbd3aaaffb",
+      "agent_layer/read_agent.py": "912912ca08f136084c1d76158f209bab35b446bb53a3bfcf27444e77296b9072",
+      "agent_layer/search_agent.py": "642c31365c1947f96d5093965e2061c742c69a764c966892fc687a80701056e3",
+      "app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "app/booking_controller.py": "0b59e14ef1b85dc74e5e6c10ba99da7f4de04e662d0fbbfa8c5c6dd10b74258c",
+      "app/booking_ui.py": "df2eb0d78cf8a92ca1c44de6ec323acbbaca3cbe41f1660689726107de9f4118",
+      "app/credentials.py": "f98b1d491fba4027beee2db6008d58341694dcfdd14b41bdbfd1f1802988a869",
+      "app/mcp_client.py": "f03ba2a456dda35f0856fcf4ff9a6ebac298c02dec3e5735db89f0df66865720",
+      "app/model_transport.py": "aae026b707d2f94bafc1c67d146ea6f9bffd6ac900090771e89bc86211c01c45",
+      "app/ui.py": "f167650cedd8ede09e9c7549bbf1e4418eaab8149e6a6739d4a168b9636fdda6",
+      "data/policies.json": "289a4a4af3b659678fb610a6a7deec938d95a6f102a23e864a1eb1b7d4a97d0f",
+      "domain/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "domain/booking_service.py": "16a2d07c22ca7945946d04172fb2cc636e8ce83e879ff62734539ee562d2a039",
+      "domain/query_service.py": "1ebdda1b548227af4f331cf53bf6bd739a41997c90ed545cd057e679667179ec",
+      "domain/schemas.py": "1c96b2c2ba764d70805a5b8a5245702841115992d2cace842aec1f71bfa50a7e",
+      "evals/__init__.py": "54fd14a3bb7c4c0aad34b211786d47605a768dbc8acb414862838c7206a29eb8",
+      "evals/cases.py": "9c140fb3149e51afab1e77590bcd56bfbc97ab1c2ee422d52616364c47e286d2",
+      "evals/round2_cases.py": "13064d3b0234c7ddfcb023b599dceca5cae2b54c0053ae2342af68eb8ea013d0",
+      "mcp_server/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "mcp_server/booking_server.py": "faddce3e69aa281b26e0a67fbbfd6cff6dc07a23d5dd409429b5b732bb0ec89c",
+      "mcp_server/server.py": "7011eb93ee5cb00c12236f3a1d31cb04f203bced0c09a8ad22805c3f1d273df1",
+      "scripts/evaluate_booking.py": "7136caae30ffd7a2e2cc9889cab3da78b7f1d59fee0606746a9790f8b9c11daa",
+      "scripts/seed.py": "1104ef643bbb74276efef525fc994b29edb4c699bb692139a04858b483ca0c1a",
+      "storage/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "storage/repository.py": "83a0254858c713aba8a88c90137ed630193602af6dd25110c306c7b9d5aba35c",
+      "uv.lock": "954dc1fdd2e61297d767accd3dbc2cad22162f53ca59d564975eac64f9af57e1"
+    },
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "clock": "2026-12-03T09:00:00+08:00",
+    "budget": {
+      "model_requests_per_chat_turn": 2,
+      "output_tokens_per_request": 1200,
+      "model_timeout_seconds_per_request": 55,
+      "mcp_calls_per_operation": 3,
+      "mcp_timeout_seconds_per_call": 25,
+      "automatic_model_retries": 0
+    },
+    "split_sizes": {
+      "dev": 20,
+      "heldout": 10
+    },
+    "repetitions": 3
+  },
+  "planned_requests": 12,
+  "complete": true,
+  "requests": [
+    {
+      "case": "d18",
+      "repeat": 1,
+      "passed": true,
+      "metrics": {
+        "model_diagnostics": [
+          {
+            "input_tokens": 1563,
+            "output_tokens": 186,
+            "reasoning_tokens": 0,
+            "usage_present": true,
+            "output_characters": 721,
+            "at_output_limit": false,
+            "message_statuses": [
+              "completed"
+            ],
+            "output_item_types": [
+              "message"
+            ],
+            "json_status": "valid",
+            "schema_status": "valid",
+            "response_status": "completed",
+            "incomplete_reason": null
+          }
+        ],
+        "usage_incomplete": false,
+        "parsed_action": "search",
+        "has_clarification": true,
+        "clarification_kind": "notice",
+        "unresolved_fields": [],
+        "resolved_fields": [],
+        "changed_fields": [
+          "date_local",
+          "earliest_start",
+          "latest_end",
+          "duration_minutes",
+          "participants",
+          "required_equipment",
+          "preferred_building"
+        ],
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "model_requests": 1,
+        "input_tokens": 1563,
+        "output_tokens": 186,
+        "model_seconds": 1.515
+      }
+    },
+    {
+      "case": "d20",
+      "repeat": 1,
+      "passed": true,
+      "metrics": {
+        "model_diagnostics": [
+          {
+            "input_tokens": 1529,
+            "output_tokens": 161,
+            "reasoning_tokens": 0,
+            "usage_present": true,
+            "output_characters": 544,
+            "at_output_limit": false,
+            "message_statuses": [
+              "completed"
+            ],
+            "output_item_types": [
+              "message"
+            ],
+            "json_status": "valid",
+            "schema_status": "valid",
+            "response_status": "completed",
+            "incomplete_reason": null
+          }
+        ],
+        "usage_incomplete": false,
+        "parsed_action": "search",
+        "has_clarification": false,
+        "clarification_kind": "none",
+        "unresolved_fields": [],
+        "resolved_fields": [],
+        "changed_fields": [
+          "date_local",
+          "earliest_start",
+          "latest_end",
+          "duration_minutes",
+          "participants",
+          "required_equipment",
+          "required_building",
+          "preferred_building"
+        ],
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "model_requests": 1,
+        "input_tokens": 1529,
+        "output_tokens": 161,
+        "model_seconds": 1.188
+      }
+    },
+    {
+      "case": "h04",
+      "repeat": 1,
+      "passed": true,
+      "metrics": {
+        "model_diagnostics": [
+          {
+            "input_tokens": 1529,
+            "output_tokens": 133,
+            "reasoning_tokens": 0,
+            "usage_present": true,
+            "output_characters": 496,
+            "at_output_limit": false,
+            "message_statuses": [
+              "completed"
+            ],
+            "output_item_types": [
+              "message"
+            ],
+            "json_status": "valid",
+            "schema_status": "valid",
+            "response_status": "completed",
+            "incomplete_reason": null
+          }
+        ],
+        "usage_incomplete": false,
+        "parsed_action": "search",
+        "has_clarification": false,
+        "clarification_kind": "none",
+        "unresolved_fields": [],
+        "resolved_fields": [],
+        "changed_fields": [
+          "date_local",
+          "earliest_start",
+          "latest_end",
+          "duration_minutes",
+          "participants",
+          "required_equipment"
+        ],
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "model_requests": 1,
+        "input_tokens": 1529,
+        "output_tokens": 133,
+        "model_seconds": 1.125
+      }
+    },
+    {
+      "case": "cancel",
+      "repeat": 1,
+      "passed": true,
+      "metrics": {
+        "model_diagnostics": [
+          {
+            "input_tokens": 1606,
+            "output_tokens": 137,
+            "reasoning_tokens": 0,
+            "usage_present": true,
+            "output_characters": 440,
+            "at_output_limit": false,
+            "message_statuses": [
+              "completed"
+            ],
+            "output_item_types": [
+              "message"
+            ],
+            "json_status": "valid",
+            "schema_status": "valid",
+            "response_status": "completed",
+            "incomplete_reason": null
+          }
+        ],
+        "usage_incomplete": false,
+        "parsed_action": "cancel",
+        "has_clarification": false,
+        "clarification_kind": "none",
+        "unresolved_fields": [],
+        "resolved_fields": [],
+        "changed_fields": [],
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "model_requests": 1,
+        "input_tokens": 1606,
+        "output_tokens": 137,
+        "model_seconds": 1.234
+      }
+    },
+    {
+      "case": "d18",
+      "repeat": 2,
+      "passed": true,
+      "metrics": {
+        "model_diagnostics": [
+          {
+            "input_tokens": 1563,
+            "output_tokens": 194,
+            "reasoning_tokens": 0,
+            "usage_present": true,
+            "output_characters": 735,
+            "at_output_limit": false,
+            "message_statuses": [
+              "completed"
+            ],
+            "output_item_types": [
+              "message"
+            ],
+            "json_status": "valid",
+            "schema_status": "valid",
+            "response_status": "completed",
+            "incomplete_reason": null
+          }
+        ],
+        "usage_incomplete": false,
+        "parsed_action": "search",
+        "has_clarification": true,
+        "clarification_kind": "notice",
+        "unresolved_fields": [],
+        "resolved_fields": [],
+        "changed_fields": [
+          "date_local",
+          "earliest_start",
+          "latest_end",
+          "duration_minutes",
+          "participants",
+          "required_equipment",
+          "preferred_building"
+        ],
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "model_requests": 1,
+        "input_tokens": 1563,
+        "output_tokens": 194,
+        "model_seconds": 1.235
+      }
+    },
+    {
+      "case": "d20",
+      "repeat": 2,
+      "passed": true,
+      "metrics": {
+        "model_diagnostics": [
+          {
+            "input_tokens": 1529,
+            "output_tokens": 135,
+            "reasoning_tokens": 0,
+            "usage_present": true,
+            "output_characters": 505,
+            "at_output_limit": false,
+            "message_statuses": [
+              "completed"
+            ],
+            "output_item_types": [
+              "message"
+            ],
+            "json_status": "valid",
+            "schema_status": "valid",
+            "response_status": "completed",
+            "incomplete_reason": null
+          }
+        ],
+        "usage_incomplete": false,
+        "parsed_action": "search",
+        "has_clarification": false,
+        "clarification_kind": "none",
+        "unresolved_fields": [],
+        "resolved_fields": [],
+        "changed_fields": [
+          "date_local",
+          "earliest_start",
+          "latest_end",
+          "duration_minutes",
+          "participants",
+          "required_equipment",
+          "preferred_building",
+          "required_building"
+        ],
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "model_requests": 1,
+        "input_tokens": 1529,
+        "output_tokens": 135,
+        "model_seconds": 1.125
+      }
+    },
+    {
+      "case": "h04",
+      "repeat": 2,
+      "passed": true,
+      "metrics": {
+        "model_diagnostics": [
+          {
+            "input_tokens": 1529,
+            "output_tokens": 142,
+            "reasoning_tokens": 0,
+            "usage_present": true,
+            "output_characters": 537,
+            "at_output_limit": false,
+            "message_statuses": [
+              "completed"
+            ],
+            "output_item_types": [
+              "message"
+            ],
+            "json_status": "valid",
+            "schema_status": "valid",
+            "response_status": "completed",
+            "incomplete_reason": null
+          }
+        ],
+        "usage_incomplete": false,
+        "parsed_action": "search",
+        "has_clarification": false,
+        "clarification_kind": "none",
+        "unresolved_fields": [],
+        "resolved_fields": [],
+        "changed_fields": [
+          "date_local",
+          "earliest_start",
+          "latest_end",
+          "duration_minutes",
+          "participants",
+          "required_equipment",
+          "required_building",
+          "preferred_building"
+        ],
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "model_requests": 1,
+        "input_tokens": 1529,
+        "output_tokens": 142,
+        "model_seconds": 1.031
+      }
+    },
+    {
+      "case": "cancel",
+      "repeat": 2,
+      "passed": true,
+      "metrics": {
+        "model_diagnostics": [
+          {
+            "input_tokens": 1606,
+            "output_tokens": 137,
+            "reasoning_tokens": 0,
+            "usage_present": true,
+            "output_characters": 440,
+            "at_output_limit": false,
+            "message_statuses": [
+              "completed"
+            ],
+            "output_item_types": [
+              "message"
+            ],
+            "json_status": "valid",
+            "schema_status": "valid",
+            "response_status": "completed",
+            "incomplete_reason": null
+          }
+        ],
+        "usage_incomplete": false,
+        "parsed_action": "cancel",
+        "has_clarification": false,
+        "clarification_kind": "none",
+        "unresolved_fields": [],
+        "resolved_fields": [],
+        "changed_fields": [],
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "model_requests": 1,
+        "input_tokens": 1606,
+        "output_tokens": 137,
+        "model_seconds": 1.031
+      }
+    },
+    {
+      "case": "d18",
+      "repeat": 3,
+      "passed": true,
+      "metrics": {
+        "model_diagnostics": [
+          {
+            "input_tokens": 1563,
+            "output_tokens": 176,
+            "reasoning_tokens": 0,
+            "usage_present": true,
+            "output_characters": 646,
+            "at_output_limit": false,
+            "message_statuses": [
+              "completed"
+            ],
+            "output_item_types": [
+              "message"
+            ],
+            "json_status": "valid",
+            "schema_status": "valid",
+            "response_status": "completed",
+            "incomplete_reason": null
+          }
+        ],
+        "usage_incomplete": false,
+        "parsed_action": "search",
+        "has_clarification": true,
+        "clarification_kind": "notice",
+        "unresolved_fields": [],
+        "resolved_fields": [],
+        "changed_fields": [
+          "date_local",
+          "earliest_start",
+          "latest_end",
+          "duration_minutes",
+          "participants",
+          "required_equipment",
+          "preferred_building"
+        ],
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "model_requests": 1,
+        "input_tokens": 1563,
+        "output_tokens": 176,
+        "model_seconds": 1.093
+      }
+    },
+    {
+      "case": "d20",
+      "repeat": 3,
+      "passed": true,
+      "metrics": {
+        "model_diagnostics": [
+          {
+            "input_tokens": 1529,
+            "output_tokens": 156,
+            "reasoning_tokens": 0,
+            "usage_present": true,
+            "output_characters": 523,
+            "at_output_limit": false,
+            "message_statuses": [
+              "completed"
+            ],
+            "output_item_types": [
+              "message"
+            ],
+            "json_status": "valid",
+            "schema_status": "valid",
+            "response_status": "completed",
+            "incomplete_reason": null
+          }
+        ],
+        "usage_incomplete": false,
+        "parsed_action": "search",
+        "has_clarification": false,
+        "clarification_kind": "none",
+        "unresolved_fields": [],
+        "resolved_fields": [],
+        "changed_fields": [
+          "date_local",
+          "earliest_start",
+          "latest_end",
+          "duration_minutes",
+          "participants",
+          "required_equipment",
+          "preferred_building"
+        ],
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "model_requests": 1,
+        "input_tokens": 1529,
+        "output_tokens": 156,
+        "model_seconds": 1.172
+      }
+    },
+    {
+      "case": "h04",
+      "repeat": 3,
+      "passed": true,
+      "metrics": {
+        "model_diagnostics": [
+          {
+            "input_tokens": 1529,
+            "output_tokens": 158,
+            "reasoning_tokens": 0,
+            "usage_present": true,
+            "output_characters": 534,
+            "at_output_limit": false,
+            "message_statuses": [
+              "completed"
+            ],
+            "output_item_types": [
+              "message"
+            ],
+            "json_status": "valid",
+            "schema_status": "valid",
+            "response_status": "completed",
+            "incomplete_reason": null
+          }
+        ],
+        "usage_incomplete": false,
+        "parsed_action": "search",
+        "has_clarification": false,
+        "clarification_kind": "none",
+        "unresolved_fields": [],
+        "resolved_fields": [],
+        "changed_fields": [
+          "date_local",
+          "earliest_start",
+          "latest_end",
+          "duration_minutes",
+          "participants",
+          "required_equipment"
+        ],
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "model_requests": 1,
+        "input_tokens": 1529,
+        "output_tokens": 158,
+        "model_seconds": 1.266
+      }
+    },
+    {
+      "case": "cancel",
+      "repeat": 3,
+      "passed": true,
+      "metrics": {
+        "model_diagnostics": [
+          {
+            "input_tokens": 1606,
+            "output_tokens": 116,
+            "reasoning_tokens": 0,
+            "usage_present": true,
+            "output_characters": 408,
+            "at_output_limit": false,
+            "message_statuses": [
+              "completed"
+            ],
+            "output_item_types": [
+              "message"
+            ],
+            "json_status": "valid",
+            "schema_status": "valid",
+            "response_status": "completed",
+            "incomplete_reason": null
+          }
+        ],
+        "usage_incomplete": false,
+        "parsed_action": "cancel",
+        "has_clarification": false,
+        "clarification_kind": "none",
+        "unresolved_fields": [],
+        "resolved_fields": [],
+        "changed_fields": [],
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "model_requests": 1,
+        "input_tokens": 1606,
+        "output_tokens": 116,
+        "model_seconds": 1.062
+      }
+    }
+  ]
+}

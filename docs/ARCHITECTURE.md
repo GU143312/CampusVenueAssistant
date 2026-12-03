@@ -1,5 +1,7 @@
 # 只读原型架构与接口
 
+> 本文保留 2026-10 的只读原型架构。下文“尚未实现/未验证”描述当时状态；当前预约、状态、确认、事务及多 Agent 入口见 [README](../README.md)，第二轮机制修复见 [ROUND2_EVALUATION](ROUND2_EVALUATION.md)。
+
 ## 已实现路径
 
 ```mermaid

@@ -31,7 +31,7 @@ def view(controller, sid):
     state = controller.service.snapshot(sid)
     choices = [(f"{c['room_id']} | {c['start_local'][11:16]}–{c['end_local'][11:16]} | capacity {c['capacity']}", c["candidate_id"])
                for c in state["candidates"]]
-    public = {key: state[key] for key in ("version", "requirements", "candidates", "bookings")}
+    public = {key: state[key] for key in ("version", "requirements", "unresolved", "candidates", "bookings")}
     return state["history"], gr.Dropdown(choices=choices, value=None), public, state["version"]
 
 

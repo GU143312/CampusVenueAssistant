@@ -123,6 +123,14 @@ async def episode(case, variant, repeat):
             service.initialize()
             controller = BookingController(service, variant=variant)
             sid = service.new_session()
+            if fixture := case.get("history_fixture"):
+                warm = service.begin_turn(sid, fixture["initial_message"])
+                service.update_requirements(sid, warm["version"], fixture["requirements"])
+                service.finish_turn(sid, warm["version"], "Requirements noted. No booking made.")
+                for index in range(fixture["neutral_exchanges"]):
+                    warm = service.begin_turn(sid, "Thanks. Please keep waiting; no requirement changes.")
+                    service.finish_turn(sid, warm["version"], "Waiting. No booking made.")
+                result["history_fixture_exchanges"] = fixture["neutral_exchanges"] + 1
             old = None
             for item in case["steps"]:
                 response = await controller.turn(sid, item["text"])
@@ -239,7 +247,7 @@ def summarize(episodes, repeats):
                "latency_mean_seconds": round(statistics.mean(times), 3) if times else None,
                "latency_p95_seconds": times[math.ceil(.95 * len(times)) - 1] if times else None,
                "failures": dict(Counter(r["failure"] for r in episodes if not r["passed"])),
-               "usage_incomplete": any("error_type" in t for t in turns),
+               "usage_incomplete": any(t.get("usage_incomplete", "error_type" in t) for t in turns),
                "harness_probe_calls": sum(t.get("tool_calls", 0) for t in turns if t.get("harness_probe"))}
     for key in ("model_requests", "input_tokens", "output_tokens", "tool_calls", "search_agent_calls", "verifier_rejections"):
         summary[key] = sum(t.get(key, 0) for t in turns)

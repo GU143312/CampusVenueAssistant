@@ -1,0 +1,157 @@
+{
+  "kind": "development_diagnostic",
+  "episodes": [
+    {
+      "case_id": "r2d05",
+      "category": "persistent_unsupported_constraint",
+      "variant": "state",
+      "repeat": 1,
+      "passed": false,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": false
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1529,
+              "output_tokens": 160,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 534,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1529,
+          "output_tokens": 160,
+          "model_seconds": 1.875,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.906
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 1.219
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_e25f882c87a7b737",
+            "cand_39ba8a2a8995ecff",
+            "cand_4bda88408c015e2e",
+            "cand_df6c0b830e1d1501",
+            "cand_4dd64bbc758c107c"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 4.031
+        },
+        {
+          "tool_calls": 0,
+          "variant": "state",
+          "model_requests": 1,
+          "input_tokens": 1623,
+          "output_tokens": 170,
+          "model_diagnostics": [
+            {
+              "input_tokens": 1623,
+              "output_tokens": 170,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 597,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "invalid",
+              "schema_error_types": [
+                "literal_error"
+              ],
+              "schema_error_paths": [
+                "values.required_equipment.1"
+              ],
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_seconds": 1.781,
+          "error_type": "ModelBehaviorError",
+          "total_seconds": 1.781
+        }
+      ],
+      "proposed_candidates": 5,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 5,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 0,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error",
+      "seconds": 5.844
+    }
+  ]
+}

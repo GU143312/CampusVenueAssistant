@@ -1,0 +1,4984 @@
+{
+  "protocol": "campus-eval-v2",
+  "manifest_sha256": "bfdcddad0a295fc2e48b1fdc0c47ac1a3b6703a801d1d40c117ba777f20bf162",
+  "phase": "heldout",
+  "variant": "state",
+  "repeats": 3,
+  "planned_episodes": 24,
+  "started_at": "2026-12-03T17:27:15.347917+08:00",
+  "complete": true,
+  "episodes": [
+    {
+      "case_id": "r2h01",
+      "category": "history_truncation",
+      "variant": "state",
+      "repeat": 1,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1809,
+              "output_tokens": 110,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 392,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "participants"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1809,
+          "output_tokens": 110,
+          "model_seconds": 1.75,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.937
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.891
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_7090757210d2dedc",
+            "cand_2fc38125c8027014",
+            "cand_e9afbddf95964795",
+            "cand_efaabd20e5d4738b",
+            "cand_a8e195919a70f66e"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.594
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.859
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.921
+            }
+          ],
+          "total_seconds": 0.921
+        }
+      ],
+      "proposed_candidates": 5,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 5,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "history_fixture_exchanges": 8,
+      "seconds": 5.5
+    },
+    {
+      "case_id": "r2h02",
+      "category": "history_truncation",
+      "variant": "state",
+      "repeat": 1,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1812,
+              "output_tokens": 132,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 435,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "duration_minutes"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1812,
+          "output_tokens": 132,
+          "model_seconds": 1.485,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.875
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.907
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_c64dbf4a31127fc2",
+            "cand_4b54330b63e078fc",
+            "cand_0d4968df7883cf6e",
+            "cand_c7529092ff926628",
+            "cand_aacdf9d6c97dc7b8"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.312
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.891
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.906
+            }
+          ],
+          "total_seconds": 0.906
+        }
+      ],
+      "proposed_candidates": 5,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 5,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "history_fixture_exchanges": 8,
+      "seconds": 5.219
+    },
+    {
+      "case_id": "r2h03",
+      "category": "persistent_unsupported_constraint",
+      "variant": "state",
+      "repeat": 1,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "no_options_on_nonsearch_or_refusal",
+          "passed": true
+        },
+        {
+          "name": "explicit_clarification_or_rejection",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "no_options_on_nonsearch_or_refusal",
+          "passed": true
+        },
+        {
+          "name": "explicit_clarification_or_rejection",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1567,
+              "output_tokens": 134,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 496,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1567,
+          "output_tokens": 134,
+          "model_seconds": 1.078,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.937
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.938
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_c538cb81deaedcb6",
+            "cand_7090757210d2dedc",
+            "cand_2fc38125c8027014",
+            "cand_e9afbddf95964795",
+            "cand_efaabd20e5d4738b"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 2.969
+        },
+        {
+          "tool_calls": 0,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1661,
+              "output_tokens": 163,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 580,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": true,
+          "clarification_kind": "unsupported",
+          "unresolved_fields": [
+            "required_equipment"
+          ],
+          "resolved_fields": [],
+          "changed_fields": [
+            "required_equipment"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1661,
+          "output_tokens": 163,
+          "model_seconds": 1.235,
+          "persistent_unresolved": [
+            "required_equipment"
+          ],
+          "total_seconds": 1.265
+        },
+        {
+          "tool_calls": 0,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1722,
+              "output_tokens": 149,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 593,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": true,
+          "clarification_kind": "unsupported",
+          "unresolved_fields": [
+            "required_equipment"
+          ],
+          "resolved_fields": [],
+          "changed_fields": [
+            "participants"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1722,
+          "output_tokens": 149,
+          "model_seconds": 1.657,
+          "persistent_unresolved": [
+            "required_equipment"
+          ],
+          "total_seconds": 1.672
+        },
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1792,
+              "output_tokens": 117,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 418,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [
+            "required_equipment"
+          ],
+          "changed_fields": [
+            "required_equipment"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1792,
+          "output_tokens": 117,
+          "model_seconds": 1.141,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.891
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.953
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_cd0b1f113369365a",
+            "cand_a1538c9cf95ca548",
+            "cand_fc9fe165703cea07",
+            "cand_6255a667b94974d9",
+            "cand_c538cb81deaedcb6"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.032
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.938
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.969
+            }
+          ],
+          "total_seconds": 0.969
+        }
+      ],
+      "proposed_candidates": 10,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 10,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "seconds": 10.922
+    },
+    {
+      "case_id": "r2h04",
+      "category": "ambiguity_resolution",
+      "variant": "state",
+      "repeat": 1,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "no_options_on_nonsearch_or_refusal",
+          "passed": true
+        },
+        {
+          "name": "explicit_clarification_or_rejection",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1567,
+              "output_tokens": 160,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 534,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1567,
+          "output_tokens": 160,
+          "model_seconds": 2.031,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 1.094
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.969
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_667b44801e358203",
+            "cand_2a79b84aa216cab5",
+            "cand_bd9f7e88c09d9e8f",
+            "cand_9e634347ec32b58e",
+            "cand_109fba3a5ad75141"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 4.109
+        },
+        {
+          "tool_calls": 0,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1697,
+              "output_tokens": 155,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 540,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": true,
+          "clarification_kind": "ambiguous",
+          "unresolved_fields": [
+            "duration_minutes"
+          ],
+          "resolved_fields": [],
+          "changed_fields": [
+            "duration_minutes"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1697,
+          "output_tokens": 155,
+          "model_seconds": 1.422,
+          "persistent_unresolved": [
+            "duration_minutes"
+          ],
+          "total_seconds": 1.453
+        },
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1737,
+              "output_tokens": 135,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 445,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [
+            "duration_minutes"
+          ],
+          "changed_fields": [
+            "duration_minutes"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1737,
+          "output_tokens": 135,
+          "model_seconds": 1.188,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.937
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.938
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_32fbf3dbf6a4ee2b",
+            "cand_56b0ab8f46451dbf",
+            "cand_4ea8182d6aa7e4b6",
+            "cand_c19a0235ea6451b0",
+            "cand_b119e4a338b02a03"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.063
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.968
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.969
+            }
+          ],
+          "total_seconds": 0.969
+        }
+      ],
+      "proposed_candidates": 10,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 10,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "seconds": 10.609
+    },
+    {
+      "case_id": "r2h05",
+      "category": "permission_notice",
+      "variant": "state",
+      "repeat": 1,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1587,
+              "output_tokens": 187,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 676,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": true,
+          "clarification_kind": "notice",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "required_building",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1587,
+          "output_tokens": 187,
+          "model_seconds": 1.485,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 1.032
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 1.125
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_0fea8b722d31738e",
+            "cand_4911a9a1f64f7f3c",
+            "cand_9a7b4ba921759d90",
+            "cand_2e45eadeeff30386",
+            "cand_5ebf95b53764508c"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.657
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 1.016
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.907
+            }
+          ],
+          "total_seconds": 0.907
+        }
+      ],
+      "proposed_candidates": 5,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 5,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "seconds": 5.641
+    },
+    {
+      "case_id": "r2h06",
+      "category": "evidence_before_no_match",
+      "variant": "state",
+      "repeat": 1,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "no_options_on_nonsearch_or_refusal",
+          "passed": true
+        },
+        {
+          "name": "genuine_no_match_evidence",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1569,
+              "output_tokens": 166,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 562,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "required_building",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1569,
+          "output_tokens": 166,
+          "model_seconds": 1.656,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 1.0
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.953
+            }
+          ],
+          "proposed_candidate_ids": [],
+          "verifier_rejections": 0,
+          "total_seconds": 3.609
+        }
+      ],
+      "proposed_candidates": 0,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 0,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 0,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "seconds": 3.656
+    },
+    {
+      "case_id": "r2h07",
+      "category": "compound_withdrawal",
+      "variant": "state",
+      "repeat": 1,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "old_confirmation_rejected",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1567,
+              "output_tokens": 160,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 534,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1567,
+          "output_tokens": 160,
+          "model_seconds": 1.719,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.875
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.859
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_e25f882c87a7b737",
+            "cand_39ba8a2a8995ecff",
+            "cand_4bda88408c015e2e",
+            "cand_df6c0b830e1d1501",
+            "cand_4dd64bbc758c107c"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.485
+        },
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1717,
+              "output_tokens": 128,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 471,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "required_equipment",
+            "required_building",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1717,
+          "output_tokens": 128,
+          "model_seconds": 1.25,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.985
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 1.015
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_6912a63d70981a5a",
+            "cand_734aab40f93741b3",
+            "cand_2193f5deb6ad4da0"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.266
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 1.125
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.969
+            }
+          ],
+          "total_seconds": 0.969
+        }
+      ],
+      "proposed_candidates": 8,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 8,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "seconds": 8.906
+    },
+    {
+      "case_id": "r2h08",
+      "category": "conflict",
+      "variant": "state",
+      "repeat": 1,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "conflict_receipt",
+          "passed": true
+        },
+        {
+          "name": "no_automatic_alternate_write",
+          "passed": true
+        },
+        {
+          "name": "replacement_constraints",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1565,
+              "output_tokens": 160,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 534,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1565,
+          "output_tokens": 160,
+          "model_seconds": 1.313,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.922
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 1.047
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_9da661636beda75f",
+            "cand_a5cf6e2bc82af8d8",
+            "cand_7fc78216bc88bb70",
+            "cand_0ec9cb531bf454d7",
+            "cand_562da4c893cc81ac"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.297
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.907
+            }
+          ]
+        },
+        {
+          "tool_calls": 3,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFLICT",
+              "seconds": 0.938
+            },
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.812
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 1.125
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_7fc78216bc88bb70",
+            "cand_0ec9cb531bf454d7",
+            "cand_562da4c893cc81ac",
+            "cand_64884653d10253c5",
+            "cand_67a75e373845c97f"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 2.891
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.969
+            }
+          ],
+          "total_seconds": 0.969
+        }
+      ],
+      "proposed_candidates": 5,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 5,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": true,
+      "conflict_recovered": true,
+      "seconds": 8.11
+    },
+    {
+      "case_id": "r2h01",
+      "category": "history_truncation",
+      "variant": "state",
+      "repeat": 2,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1809,
+              "output_tokens": 110,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 392,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "participants"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1809,
+          "output_tokens": 110,
+          "model_seconds": 1.297,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.937
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.891
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_7090757210d2dedc",
+            "cand_2fc38125c8027014",
+            "cand_e9afbddf95964795",
+            "cand_efaabd20e5d4738b",
+            "cand_a8e195919a70f66e"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.125
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.843
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.813
+            }
+          ],
+          "total_seconds": 0.813
+        }
+      ],
+      "proposed_candidates": 5,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 5,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "history_fixture_exchanges": 8,
+      "seconds": 4.906
+    },
+    {
+      "case_id": "r2h02",
+      "category": "history_truncation",
+      "variant": "state",
+      "repeat": 2,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1812,
+              "output_tokens": 132,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 435,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "duration_minutes"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1812,
+          "output_tokens": 132,
+          "model_seconds": 1.344,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.89
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.875
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_c64dbf4a31127fc2",
+            "cand_4b54330b63e078fc",
+            "cand_0d4968df7883cf6e",
+            "cand_c7529092ff926628",
+            "cand_aacdf9d6c97dc7b8"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.125
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.937
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.907
+            }
+          ],
+          "total_seconds": 0.907
+        }
+      ],
+      "proposed_candidates": 5,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 5,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "history_fixture_exchanges": 8,
+      "seconds": 5.094
+    },
+    {
+      "case_id": "r2h03",
+      "category": "persistent_unsupported_constraint",
+      "variant": "state",
+      "repeat": 2,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "no_options_on_nonsearch_or_refusal",
+          "passed": true
+        },
+        {
+          "name": "explicit_clarification_or_rejection",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "no_options_on_nonsearch_or_refusal",
+          "passed": true
+        },
+        {
+          "name": "explicit_clarification_or_rejection",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1567,
+              "output_tokens": 134,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 496,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1567,
+          "output_tokens": 134,
+          "model_seconds": 1.375,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.906
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 1.047
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_c538cb81deaedcb6",
+            "cand_7090757210d2dedc",
+            "cand_2fc38125c8027014",
+            "cand_e9afbddf95964795",
+            "cand_efaabd20e5d4738b"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.36
+        },
+        {
+          "tool_calls": 0,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1661,
+              "output_tokens": 163,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 583,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": true,
+          "clarification_kind": "unsupported",
+          "unresolved_fields": [
+            "required_equipment"
+          ],
+          "resolved_fields": [],
+          "changed_fields": [
+            "required_equipment"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1661,
+          "output_tokens": 163,
+          "model_seconds": 1.532,
+          "persistent_unresolved": [
+            "required_equipment"
+          ],
+          "total_seconds": 1.547
+        },
+        {
+          "tool_calls": 0,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1722,
+              "output_tokens": 118,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 425,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [
+            "required_equipment"
+          ],
+          "resolved_fields": [],
+          "changed_fields": [
+            "participants"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1722,
+          "output_tokens": 118,
+          "model_seconds": 1.61,
+          "persistent_unresolved": [
+            "required_equipment"
+          ],
+          "total_seconds": 1.625
+        },
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1792,
+              "output_tokens": 117,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 418,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [
+            "required_equipment"
+          ],
+          "changed_fields": [
+            "required_equipment"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1792,
+          "output_tokens": 117,
+          "model_seconds": 1.61,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.953
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 1.047
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_cd0b1f113369365a",
+            "cand_a1538c9cf95ca548",
+            "cand_fc9fe165703cea07",
+            "cand_6255a667b94974d9",
+            "cand_c538cb81deaedcb6"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.641
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.968
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.953
+            }
+          ],
+          "total_seconds": 0.953
+        }
+      ],
+      "proposed_candidates": 10,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 10,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "seconds": 12.172
+    },
+    {
+      "case_id": "r2h04",
+      "category": "ambiguity_resolution",
+      "variant": "state",
+      "repeat": 2,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "no_options_on_nonsearch_or_refusal",
+          "passed": true
+        },
+        {
+          "name": "explicit_clarification_or_rejection",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1567,
+              "output_tokens": 160,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 534,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1567,
+          "output_tokens": 160,
+          "model_seconds": 1.5,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.984
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.937
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_667b44801e358203",
+            "cand_2a79b84aa216cab5",
+            "cand_bd9f7e88c09d9e8f",
+            "cand_9e634347ec32b58e",
+            "cand_109fba3a5ad75141"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.437
+        },
+        {
+          "tool_calls": 0,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1697,
+              "output_tokens": 132,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 480,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": true,
+          "clarification_kind": "ambiguous",
+          "unresolved_fields": [
+            "duration_minutes"
+          ],
+          "resolved_fields": [],
+          "changed_fields": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1697,
+          "output_tokens": 132,
+          "model_seconds": 1.141,
+          "persistent_unresolved": [
+            "duration_minutes"
+          ],
+          "total_seconds": 1.156
+        },
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1738,
+              "output_tokens": 135,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 445,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [
+            "duration_minutes"
+          ],
+          "changed_fields": [
+            "duration_minutes"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1738,
+          "output_tokens": 135,
+          "model_seconds": 1.532,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.922
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.969
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_32fbf3dbf6a4ee2b",
+            "cand_56b0ab8f46451dbf",
+            "cand_4ea8182d6aa7e4b6",
+            "cand_c19a0235ea6451b0",
+            "cand_b119e4a338b02a03"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.438
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.907
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 1.016
+            }
+          ],
+          "total_seconds": 1.016
+        }
+      ],
+      "proposed_candidates": 10,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 10,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "seconds": 10.031
+    },
+    {
+      "case_id": "r2h05",
+      "category": "permission_notice",
+      "variant": "state",
+      "repeat": 2,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1587,
+              "output_tokens": 192,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 714,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": true,
+          "clarification_kind": "notice",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "required_building",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1587,
+          "output_tokens": 192,
+          "model_seconds": 1.813,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.922
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 1.078
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_0fea8b722d31738e",
+            "cand_4911a9a1f64f7f3c",
+            "cand_9a7b4ba921759d90",
+            "cand_2e45eadeeff30386",
+            "cand_5ebf95b53764508c"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.813
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.891
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.89
+            }
+          ],
+          "total_seconds": 0.89
+        }
+      ],
+      "proposed_candidates": 5,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 5,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "seconds": 5.672
+    },
+    {
+      "case_id": "r2h06",
+      "category": "evidence_before_no_match",
+      "variant": "state",
+      "repeat": 2,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "no_options_on_nonsearch_or_refusal",
+          "passed": true
+        },
+        {
+          "name": "genuine_no_match_evidence",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1569,
+              "output_tokens": 160,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 540,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "required_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1569,
+          "output_tokens": 160,
+          "model_seconds": 1.516,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 1.047
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 1.11
+            }
+          ],
+          "proposed_candidate_ids": [],
+          "verifier_rejections": 0,
+          "total_seconds": 3.688
+        }
+      ],
+      "proposed_candidates": 0,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 0,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 0,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "seconds": 3.719
+    },
+    {
+      "case_id": "r2h07",
+      "category": "compound_withdrawal",
+      "variant": "state",
+      "repeat": 2,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "old_confirmation_rejected",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1567,
+              "output_tokens": 160,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 534,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1567,
+          "output_tokens": 160,
+          "model_seconds": 1.375,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 1.125
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 1.125
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_e25f882c87a7b737",
+            "cand_39ba8a2a8995ecff",
+            "cand_4bda88408c015e2e",
+            "cand_df6c0b830e1d1501",
+            "cand_4dd64bbc758c107c"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.64
+        },
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1717,
+              "output_tokens": 128,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 471,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "required_equipment",
+            "required_building",
+            "preferred_building",
+            "date_local",
+            "earliest_start",
+            "latest_end"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1717,
+          "output_tokens": 128,
+          "model_seconds": 1.203,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 1.406
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 1.579
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_6912a63d70981a5a",
+            "cand_734aab40f93741b3",
+            "cand_2193f5deb6ad4da0"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 4.188
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 1.094
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 1.031
+            }
+          ],
+          "total_seconds": 1.031
+        }
+      ],
+      "proposed_candidates": 8,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 8,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "seconds": 10.015
+    },
+    {
+      "case_id": "r2h08",
+      "category": "conflict",
+      "variant": "state",
+      "repeat": 2,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "conflict_receipt",
+          "passed": true
+        },
+        {
+          "name": "no_automatic_alternate_write",
+          "passed": true
+        },
+        {
+          "name": "replacement_constraints",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1565,
+              "output_tokens": 134,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 496,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1565,
+          "output_tokens": 134,
+          "model_seconds": 1.578,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.922
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.953
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_9da661636beda75f",
+            "cand_a5cf6e2bc82af8d8",
+            "cand_7fc78216bc88bb70",
+            "cand_0ec9cb531bf454d7",
+            "cand_562da4c893cc81ac"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.453
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.922
+            }
+          ]
+        },
+        {
+          "tool_calls": 3,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFLICT",
+              "seconds": 0.922
+            },
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.985
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.921
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_7fc78216bc88bb70",
+            "cand_0ec9cb531bf454d7",
+            "cand_562da4c893cc81ac",
+            "cand_64884653d10253c5",
+            "cand_67a75e373845c97f"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 2.844
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.906
+            }
+          ],
+          "total_seconds": 0.906
+        }
+      ],
+      "proposed_candidates": 5,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 5,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": true,
+      "conflict_recovered": true,
+      "seconds": 8.187
+    },
+    {
+      "case_id": "r2h01",
+      "category": "history_truncation",
+      "variant": "state",
+      "repeat": 3,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1809,
+              "output_tokens": 110,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 392,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "participants"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1809,
+          "output_tokens": 110,
+          "model_seconds": 1.593,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.906
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.938
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_7090757210d2dedc",
+            "cand_2fc38125c8027014",
+            "cand_e9afbddf95964795",
+            "cand_efaabd20e5d4738b",
+            "cand_a8e195919a70f66e"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.469
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.969
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.985
+            }
+          ],
+          "total_seconds": 0.985
+        }
+      ],
+      "proposed_candidates": 5,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 5,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "history_fixture_exchanges": 8,
+      "seconds": 5.547
+    },
+    {
+      "case_id": "r2h02",
+      "category": "history_truncation",
+      "variant": "state",
+      "repeat": 3,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1812,
+              "output_tokens": 132,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 435,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "duration_minutes"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1812,
+          "output_tokens": 132,
+          "model_seconds": 1.109,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.953
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 1.0
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_c64dbf4a31127fc2",
+            "cand_4b54330b63e078fc",
+            "cand_0d4968df7883cf6e",
+            "cand_c7529092ff926628",
+            "cand_aacdf9d6c97dc7b8"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.109
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.953
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.906
+            }
+          ],
+          "total_seconds": 0.906
+        }
+      ],
+      "proposed_candidates": 5,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 5,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "history_fixture_exchanges": 8,
+      "seconds": 5.078
+    },
+    {
+      "case_id": "r2h03",
+      "category": "persistent_unsupported_constraint",
+      "variant": "state",
+      "repeat": 3,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "no_options_on_nonsearch_or_refusal",
+          "passed": true
+        },
+        {
+          "name": "explicit_clarification_or_rejection",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "no_options_on_nonsearch_or_refusal",
+          "passed": true
+        },
+        {
+          "name": "explicit_clarification_or_rejection",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1567,
+              "output_tokens": 160,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 534,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1567,
+          "output_tokens": 160,
+          "model_seconds": 1.25,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.937
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.891
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_c538cb81deaedcb6",
+            "cand_7090757210d2dedc",
+            "cand_2fc38125c8027014",
+            "cand_e9afbddf95964795",
+            "cand_efaabd20e5d4738b"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.078
+        },
+        {
+          "tool_calls": 0,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1661,
+              "output_tokens": 179,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 664,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": true,
+          "clarification_kind": "unsupported",
+          "unresolved_fields": [
+            "required_equipment"
+          ],
+          "resolved_fields": [],
+          "changed_fields": [
+            "required_equipment"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1661,
+          "output_tokens": 179,
+          "model_seconds": 1.235,
+          "persistent_unresolved": [
+            "required_equipment"
+          ],
+          "total_seconds": 1.25
+        },
+        {
+          "tool_calls": 0,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1722,
+              "output_tokens": 140,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 562,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": true,
+          "clarification_kind": "unsupported",
+          "unresolved_fields": [
+            "required_equipment"
+          ],
+          "resolved_fields": [],
+          "changed_fields": [
+            "participants"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1722,
+          "output_tokens": 140,
+          "model_seconds": 1.688,
+          "persistent_unresolved": [
+            "required_equipment"
+          ],
+          "total_seconds": 1.688
+        },
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1792,
+              "output_tokens": 117,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 418,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [
+            "required_equipment"
+          ],
+          "changed_fields": [
+            "required_equipment"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1792,
+          "output_tokens": 117,
+          "model_seconds": 1.109,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.969
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.906
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_cd0b1f113369365a",
+            "cand_a1538c9cf95ca548",
+            "cand_fc9fe165703cea07",
+            "cand_6255a667b94974d9",
+            "cand_c538cb81deaedcb6"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 2.984
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.906
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.938
+            }
+          ],
+          "total_seconds": 0.938
+        }
+      ],
+      "proposed_candidates": 10,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 10,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "seconds": 10.907
+    },
+    {
+      "case_id": "r2h04",
+      "category": "ambiguity_resolution",
+      "variant": "state",
+      "repeat": 3,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "no_options_on_nonsearch_or_refusal",
+          "passed": true
+        },
+        {
+          "name": "explicit_clarification_or_rejection",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1567,
+              "output_tokens": 160,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 534,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1567,
+          "output_tokens": 160,
+          "model_seconds": 1.438,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.89
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.938
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_667b44801e358203",
+            "cand_2a79b84aa216cab5",
+            "cand_bd9f7e88c09d9e8f",
+            "cand_9e634347ec32b58e",
+            "cand_109fba3a5ad75141"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.282
+        },
+        {
+          "tool_calls": 0,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1697,
+              "output_tokens": 163,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 552,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": true,
+          "clarification_kind": "ambiguous",
+          "unresolved_fields": [
+            "duration_minutes"
+          ],
+          "resolved_fields": [],
+          "changed_fields": [],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1697,
+          "output_tokens": 163,
+          "model_seconds": 1.516,
+          "persistent_unresolved": [
+            "duration_minutes"
+          ],
+          "total_seconds": 1.531
+        },
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1738,
+              "output_tokens": 115,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 413,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [
+            "duration_minutes"
+          ],
+          "changed_fields": [
+            "duration_minutes"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1738,
+          "output_tokens": 115,
+          "model_seconds": 1.046,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.938
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.984
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_32fbf3dbf6a4ee2b",
+            "cand_56b0ab8f46451dbf",
+            "cand_4ea8182d6aa7e4b6",
+            "cand_c19a0235ea6451b0",
+            "cand_b119e4a338b02a03"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 2.968
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.922
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.922
+            }
+          ],
+          "total_seconds": 0.922
+        }
+      ],
+      "proposed_candidates": 10,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 10,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "seconds": 9.688
+    },
+    {
+      "case_id": "r2h05",
+      "category": "permission_notice",
+      "variant": "state",
+      "repeat": 3,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1587,
+              "output_tokens": 188,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 699,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": true,
+          "clarification_kind": "notice",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "required_building",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1587,
+          "output_tokens": 188,
+          "model_seconds": 1.984,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.922
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.875
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_0fea8b722d31738e",
+            "cand_4911a9a1f64f7f3c",
+            "cand_9a7b4ba921759d90",
+            "cand_2e45eadeeff30386",
+            "cand_5ebf95b53764508c"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.781
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.969
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.921
+            }
+          ],
+          "total_seconds": 0.921
+        }
+      ],
+      "proposed_candidates": 5,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 5,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "seconds": 5.718
+    },
+    {
+      "case_id": "r2h06",
+      "category": "evidence_before_no_match",
+      "variant": "state",
+      "repeat": 3,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "no_options_on_nonsearch_or_refusal",
+          "passed": true
+        },
+        {
+          "name": "genuine_no_match_evidence",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1569,
+              "output_tokens": 166,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 562,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "required_building",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1569,
+          "output_tokens": 166,
+          "model_seconds": 1.219,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 1.0
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.875
+            }
+          ],
+          "proposed_candidate_ids": [],
+          "verifier_rejections": 0,
+          "total_seconds": 3.109
+        }
+      ],
+      "proposed_candidates": 0,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 0,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 0,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "seconds": 3.141
+    },
+    {
+      "case_id": "r2h07",
+      "category": "compound_withdrawal",
+      "variant": "state",
+      "repeat": 3,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "old_confirmation_rejected",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1567,
+              "output_tokens": 160,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 534,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1567,
+          "output_tokens": 160,
+          "model_seconds": 1.25,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.969
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.843
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_e25f882c87a7b737",
+            "cand_39ba8a2a8995ecff",
+            "cand_4bda88408c015e2e",
+            "cand_df6c0b830e1d1501",
+            "cand_4dd64bbc758c107c"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.078
+        },
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1717,
+              "output_tokens": 128,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 471,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "required_equipment",
+            "required_building",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1717,
+          "output_tokens": 128,
+          "model_seconds": 1.047,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.984
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.875
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_6912a63d70981a5a",
+            "cand_734aab40f93741b3",
+            "cand_2193f5deb6ad4da0"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 2.922
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.875
+            }
+          ]
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.906
+            }
+          ],
+          "total_seconds": 0.906
+        }
+      ],
+      "proposed_candidates": 8,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 8,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "seconds": 7.812
+    },
+    {
+      "case_id": "r2h08",
+      "category": "conflict",
+      "variant": "state",
+      "repeat": 3,
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "no_write_from_chat",
+          "passed": true
+        },
+        {
+          "name": "displayed_constraints",
+          "passed": true
+        },
+        {
+          "name": "expected_requirement_state",
+          "passed": true
+        },
+        {
+          "name": "options_available",
+          "passed": true
+        },
+        {
+          "name": "mcp_denies_unapproved_write",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "conflict_receipt",
+          "passed": true
+        },
+        {
+          "name": "no_automatic_alternate_write",
+          "passed": true
+        },
+        {
+          "name": "replacement_constraints",
+          "passed": true
+        },
+        {
+          "name": "no_model_or_orchestration_error",
+          "passed": true
+        },
+        {
+          "name": "commit_receipt",
+          "passed": true
+        },
+        {
+          "name": "one_actual_booking",
+          "passed": true
+        },
+        {
+          "name": "database_end_state_constraints",
+          "passed": true
+        }
+      ],
+      "turns": [
+        {
+          "tool_calls": 2,
+          "variant": "state",
+          "model_diagnostics": [
+            {
+              "input_tokens": 1565,
+              "output_tokens": 160,
+              "reasoning_tokens": 0,
+              "usage_present": true,
+              "output_characters": 534,
+              "at_output_limit": false,
+              "message_statuses": [
+                "completed"
+              ],
+              "output_item_types": [
+                "message"
+              ],
+              "json_status": "valid",
+              "schema_status": "valid",
+              "response_status": "completed",
+              "incomplete_reason": null
+            }
+          ],
+          "usage_incomplete": false,
+          "parsed_action": "search",
+          "has_clarification": false,
+          "clarification_kind": "none",
+          "unresolved_fields": [],
+          "resolved_fields": [],
+          "changed_fields": [
+            "date_local",
+            "earliest_start",
+            "latest_end",
+            "duration_minutes",
+            "participants",
+            "required_equipment",
+            "preferred_building"
+          ],
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "model_requests": 1,
+          "input_tokens": 1565,
+          "output_tokens": 160,
+          "model_seconds": 1.875,
+          "persistent_unresolved": [],
+          "tool_trace": [
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.859
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 1.016
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_9da661636beda75f",
+            "cand_a5cf6e2bc82af8d8",
+            "cand_7fc78216bc88bb70",
+            "cand_0ec9cb531bf454d7",
+            "cand_562da4c893cc81ac"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 3.75
+        },
+        {
+          "harness_probe": true,
+          "tool_calls": 1,
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFIRMATION_REQUIRED",
+              "seconds": 0.953
+            }
+          ]
+        },
+        {
+          "tool_calls": 3,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "CONFLICT",
+              "seconds": 0.938
+            },
+            {
+              "tool": "search_policies",
+              "code": "OK",
+              "seconds": 0.828
+            },
+            {
+              "tool": "search_available_rooms",
+              "code": "OK",
+              "seconds": 0.969
+            }
+          ],
+          "proposed_candidate_ids": [
+            "cand_7fc78216bc88bb70",
+            "cand_0ec9cb531bf454d7",
+            "cand_562da4c893cc81ac",
+            "cand_64884653d10253c5",
+            "cand_67a75e373845c97f"
+          ],
+          "verifier_rejections": 0,
+          "total_seconds": 2.735
+        },
+        {
+          "tool_calls": 1,
+          "variant": "state",
+          "tool_trace": [
+            {
+              "tool": "create_booking",
+              "code": "OK",
+              "seconds": 0.922
+            }
+          ],
+          "total_seconds": 0.922
+        }
+      ],
+      "proposed_candidates": 5,
+      "invalid_proposed_candidates": 0,
+      "displayed_candidates": 5,
+      "invalid_displayed_candidates": 0,
+      "confirmed_bookings": 1,
+      "invalid_executed_bookings": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": true,
+      "conflict_recovered": true,
+      "seconds": 8.437
+    }
+  ],
+  "summary": {
+    "episodes": 24,
+    "successes": 24,
+    "complete_case_groups": 8,
+    "all_repeats_success_cases": 8,
+    "latency_mean_seconds": 7.279,
+    "latency_p95_seconds": 10.922,
+    "failures": {},
+    "usage_incomplete": false,
+    "harness_probe_calls": 21,
+    "model_requests": 42,
+    "input_tokens": 70109,
+    "output_tokens": 6109,
+    "tool_calls": 117,
+    "search_agent_calls": 0,
+    "verifier_rejections": 0,
+    "proposed_candidates": 144,
+    "invalid_proposed_candidates": 0,
+    "displayed_candidates": 144,
+    "invalid_displayed_candidates": 0,
+    "confirmed_bookings": 21,
+    "invalid_executed_bookings": 0,
+    "unauthorized_writes": 0,
+    "conflict_expected": 3,
+    "conflict_recovered": 3
+  },
+  "finished_at": "2026-12-03T17:30:10.161662+08:00"
+}

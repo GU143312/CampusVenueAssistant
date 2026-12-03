@@ -49,6 +49,8 @@ class BookingService:
             con.execute("""CREATE TABLE IF NOT EXISTS sessions (
                 session_id TEXT PRIMARY KEY, version INTEGER NOT NULL,
                 requirements TEXT NOT NULL, candidates TEXT NOT NULL, history TEXT NOT NULL)""")
+            if "unresolved" not in {r[1] for r in con.execute("PRAGMA table_info(sessions)")}:
+                con.execute("ALTER TABLE sessions ADD COLUMN unresolved TEXT NOT NULL DEFAULT '[]'")
             con.execute("""CREATE TABLE IF NOT EXISTS proposals (
                 token TEXT PRIMARY KEY, session_id TEXT NOT NULL, version INTEGER NOT NULL,
                 kind TEXT NOT NULL, payload TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 0,
@@ -62,7 +64,7 @@ class BookingService:
     def new_session(self):
         sid = secrets.token_urlsafe(32)
         with self.transaction() as con:
-            con.execute("INSERT INTO sessions VALUES (?,0,'{}','[]','[]')", (sid,))
+            con.execute("INSERT INTO sessions(session_id,version,requirements,candidates,history) VALUES (?,0,'{}','[]','[]')", (sid,))
         return sid
 
     @staticmethod
@@ -71,7 +73,7 @@ class BookingService:
         if row is None:
             raise BookingError("SESSION_NOT_FOUND", "Start a new session.")
         return {"session_id": sid, "version": row["version"],
-                **{k: json.loads(row[k]) for k in ("requirements", "candidates", "history")}}
+                **{k: json.loads(row[k]) for k in ("requirements", "candidates", "history", "unresolved")}}
 
     def snapshot(self, sid):
         with self.transaction() as con:
@@ -93,15 +95,18 @@ class BookingService:
                         (json.dumps(history), sid))
             return self._state(con, sid)
 
-    def update_requirements(self, sid, version, patch):
+    def update_requirements(self, sid, version, patch, *, unresolved=(), resolved=()):
         allowed = set(SearchRequest.model_fields) - {"limit"}
         if not set(patch) <= allowed:
             raise BookingError("INVALID_ARGUMENT", "Unknown requirement field.")
+        if not (set(unresolved) | set(resolved)) <= allowed | {"request"}:
+            raise BookingError("INVALID_ARGUMENT", "Unknown unresolved requirement field.")
         with self.transaction() as con:
             state = self._state(con, sid)
             self._version(state, version)
             merged = state["requirements"] | patch
-            con.execute("UPDATE sessions SET requirements=? WHERE session_id=?", (json.dumps(merged), sid))
+            pending = sorted((set(state["unresolved"]) - set(resolved)) | set(unresolved))
+            con.execute("UPDATE sessions SET requirements=?,unresolved=? WHERE session_id=?", (json.dumps(merged), json.dumps(pending), sid))
             return merged
 
     @staticmethod
@@ -113,6 +118,8 @@ class BookingService:
         with self.transaction() as con:
             state = self._state(con, sid)
             self._version(state, version)
+            if state["unresolved"]:
+                raise BookingError("UNRESOLVED_REQUIREMENTS", "Clarify or withdraw unresolved requirements before searching.")
             verified = QueryService(self.path, self.now).search(state["requirements"] | {"limit": 20})
             if not verified["ok"]:
                 raise BookingError(verified["code"], verified["error"]["message"])
@@ -134,6 +141,8 @@ class BookingService:
             state = self._state(con, sid)
             self._version(state, version)
             if kind == "create":
+                if state["unresolved"]:
+                    raise BookingError("UNRESOLVED_REQUIREMENTS", "Resolve all requirements before preparing a booking.")
                 candidate = next((c for c in state["candidates"] if c["candidate_id"] == selected_id), None)
                 if candidate is None:
                     raise BookingError("INVALID_SELECTION", "Select an option from the latest query.")

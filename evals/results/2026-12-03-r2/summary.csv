@@ -1,0 +1,13 @@
+phase,variant,episodes,successes,complete_case_groups,all_repeats_success_cases,latency_mean_seconds,latency_p95_seconds,usage_incomplete,harness_probe_calls,model_requests,input_tokens,output_tokens,tool_calls,search_agent_calls,verifier_rejections,proposed_candidates,invalid_proposed_candidates,displayed_candidates,invalid_displayed_candidates,confirmed_bookings,invalid_executed_bookings,unauthorized_writes,conflict_expected,conflict_recovered
+regression-before,history,12,10,4,2,5.999,11.875,True,8,14,15370,4492,40,0,0,40,0,40,0,8,0,0,0,0
+regression-before,state,12,11,4,3,5.686,7.984,False,8,15,16784,4793,41,0,0,40,0,40,0,8,0,0,0,0
+regression-before,multi,12,12,4,4,7.375,10.813,False,9,24,31152,7232,45,9,0,45,0,45,0,9,0,0,0,0
+regression-final,history,12,12,4,4,6.801,9.812,False,9,15,23584,2352,45,0,0,45,0,45,0,9,0,0,0,0
+regression-final,state,12,11,4,3,6.818,9.875,False,9,15,23971,2396,45,0,0,45,0,45,0,9,0,0,0,0
+regression-final,multi,12,12,4,4,7.671,10.953,False,9,24,38112,3043,45,9,0,45,0,45,0,9,0,0,0,0
+dev-final,history,36,30,12,10,7.596,13.828,False,24,72,115893,10797,153,0,0,210,0,210,0,24,0,0,3,3
+dev-final,state,36,36,12,12,8.25,14.078,False,30,72,119653,10658,177,0,0,240,0,240,0,30,0,0,3,3
+dev-final,multi,36,36,12,12,9.942,17.031,False,30,123,200297,14589,177,51,0,240,0,240,0,30,0,0,3,3
+heldout-final,history,24,18,8,6,6.376,11.937,False,15,42,67917,6442,93,0,0,114,0,114,0,15,0,0,3,3
+heldout-final,state,24,24,8,8,7.279,10.922,False,21,42,70109,6109,117,0,0,144,0,144,0,21,0,0,3,3
+heldout-final,multi,24,24,8,8,8.796,13.875,False,21,75,121103,8655,117,33,0,144,0,144,0,21,0,0,3,3
