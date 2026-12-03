@@ -4,7 +4,7 @@
 
 BSAI408 课程项目，OpenAI Agents SDK + MCP 小组的前期原型。全部场地、预约和政策均为模拟数据，不连接学校系统。
 
-当前实现：结构化表单 → Agents SDK 的 MCPServerStdio → 本地 FastMCP → SQLite 只读查询 → 候选与条款展示。此路径不调用语言模型，也不需要 API Key。可用于 2026-10-23 proposal 演示技术可行性。
+Gradio 通过 Agents SDK 的 MCP 客户端查询两周课表。选择方案并点击确认后写入共享 SQLite。可选的语言模型查询入口只提供读工具。
 
 ## 本机启动
 
@@ -18,13 +18,13 @@ BSAI408 课程项目，OpenAI Agents SDK + MCP 小组的前期原型。全部场
 
 ```powershell
 $env:PYTHONUTF8 = '1'
-$env:CAMPUS_NOW = '2026-10-20T09:00:00+08:00'
+$env:CAMPUS_NOW = '2026-12-07T07:45:00+08:00'
 .\.venv\Scripts\python.exe -m app.ui
 ```
 
 打开终端打印的本地地址（通常为 http://127.0.0.1:7860）。Ctrl+C 停止。服务仅监听本机，share=False。
 
-固定演示时间是 2026-10-20 09:00 UTC+08，不是电脑当前时间。默认查询 2026-10-23。固定时钟可避免汇报当天演示数据失效。
+固定演示时间是 2026-12-07 07:45 UTC+08，不是电脑当前时间。默认查询 2026-12-07 的 B101 自习余位。固定时钟可避免汇报当天演示数据失效。
 
 ## 新机器安装
 
@@ -41,19 +41,17 @@ uv sync --locked
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
-$env:CAMPUS_NOW = '2026-10-20T09:00:00+08:00'
+$env:CAMPUS_NOW = '2026-12-07T07:45:00+08:00'
 .\.venv\Scripts\python.exe -m scripts.smoke
 ```
 
-smoke 固定使用 2026-10-23 的演示场景。测试使用临时库，检查硬约束、排序、相邻和重叠时段、取消记录、资格、隐私、错误分类和真实 MCP 往返。结果见 docs/VERIFICATION.md。
+smoke 固定使用 2026-12-11 的演示场景。测试使用临时库，检查硬约束、排序、相邻和重叠时段、取消记录、资格、隐私、错误分类和真实 MCP 往返。结果见 docs/VERIFICATION.md。
 
 ## 演示步骤
 
-1. 保持默认条件：10月23日、15:30–19:30、6人、120分钟、投影、偏好C栋。应找到16个房间时段，展示前5个，首选C301 17:30–19:30。
-2. 将“必须楼栋”改为C，“最晚结束”改为17:30。应显示无解，而不擅自换到B栋。
-3. 把“必须楼栋”改回不限。此时B201、B203、B204满足条件。
-4. 展开MCP返回，展示 searched_scope、truncated、排除原因和条款ID；检索“时长”，展示P001。
-5. 说明查询不创建预约；写入事务、多Agent和记忆属于后续里程碑。
+1. 保持表单默认条件，查询 12月7日 18:30–19:00 的 B101 自习座位。初始余位为 7。
+2. 选择方案并确认 2 席。第二组在同一库查询该时段时应显示 5 席。
+3. 换成小组讨论，同一间房在这段时间不能独占。其他场景见[英文课表](<../database/seed/Campus Timetable.xlsx>)。
 
 ## 后续真实模型联调
 
@@ -75,12 +73,12 @@ agent_layer/read_agent.py 是可选单Agent入口。Windows可用DPAPI加密保�
 此操作不联网、不调用模型。文件位于`%LOCALAPPDATA%\CampusVenueAssistant\credentials.dpapi`，在Git仓库之外，并限制为当前用户访问。重启后，同一Windows用户运行下方模型入口会自动解密读取。不要复制该文件给组员；每人保存自己的配置。完整说明见[DPAPI配置指南](docs/DPAPI_SETUP.md)。
 
 ```powershell
-.\.venv\Scripts\python.exe -m agent_layer.read_agent "2026-10-23，6人，15:30至19:30之间使用120分钟，必须有投影，偏好C座。请查可用场地和规则。"
+.\.venv\Scripts\python.exe -m agent_layer.read_agent "2026-12-11，6人，15:30至19:30之间使用120分钟，必须有投影，偏好C座。请查可用场地和规则。"
 ```
 
 该入口设置90秒整轮超时、8轮上限，默认关闭云端Trace；将模型说明与工具回执分别输出。它目前没有跨轮对话记忆或输出事实复核控制器，不用于自动确认业务事实。模型ID待账户验证，不硬编码或臆测。
 
-只读Gradio表单仍是离线模式，不读取加密密钥；保存配置不会把界面自动切换成聊天Agent。真实模型请求需要可用API额度。
+Gradio表单仍是离线模式，不读取加密密钥；保存配置不会把界面自动切换成聊天Agent。真实模型请求需要可用API额度。
 
 ## 项目结构
 
@@ -88,7 +86,7 @@ agent_layer/read_agent.py 是可选单Agent入口。Windows可用DPAPI加密保�
 |---|---|
 | app/ | Gradio表单、SDK MCP连接与信封解析 |
 | agent_layer/ | 可选真实模型单Agent入口 |
-| mcp_server/ | 三个只读工具，stdio传输 |
+| mcp_server/ | 三个只读工具及确认表单专用写入工具，stdio 传输 |
 | domain/ | 请求校验、排序、时段冲突和政策关键词检索 |
 | storage/ | SQLite只读连接 |
 | ../database/policies.json | 模拟政策文本和版本 |
@@ -104,7 +102,7 @@ agent_layer/read_agent.py 是可选单Agent入口。Windows可用DPAPI加密保�
 
 GitHub托管代码和自动测试，不会部署本机Gradio服务。组员获得私有仓库权限后，按上方步骤在各自电脑运行。成员名单尚未提供，因此未自动邀请协作者。
 
-建议功能开发使用独立分支和PR，检查CI后由成员审阅合并。当前没有配置自动合并。uv.lock是依赖更新的主依据；修改依赖后重新导出requirements.lock.txt：
+当前没有配置自动合并。uv.lock是依赖更新的主依据；修改依赖后重新导出requirements.lock.txt：
 
 ```powershell
 uv export --frozen --no-hashes --format requirements-txt --output-file requirements.lock.txt
@@ -114,6 +112,6 @@ Linux启动命令：
 
 ```bash
 uv sync --locked
-uv run --locked python -m scripts.seed --base-date 2026-10-20
-CAMPUS_NOW=2026-10-20T09:00:00+08:00 GRADIO_ANALYTICS_ENABLED=False uv run --locked python -m app.ui
+uv run --locked python -m scripts.seed --base-date 2026-12-07
+CAMPUS_NOW=2026-12-07T07:45:00+08:00 GRADIO_ANALYTICS_ENABLED=False uv run --locked python -m app.ui
 ```

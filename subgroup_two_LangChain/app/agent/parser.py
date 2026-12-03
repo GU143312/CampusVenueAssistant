@@ -69,7 +69,7 @@ def parse_intent(text: str) -> Intent:
     normalized = text.strip().lower()
     if any(word in normalized for word in ("帮助", "怎么用", "能做什么", "help")):
         return Intent.HELP
-    if "记住" in normalized and any(token in normalized.upper() for token in ("A座", "B座", "C座", "D座", "图书馆")):
+    if "记住" in normalized and any(token in normalized.upper() for token in ("A座", "B座", "C座", "D座", "图书馆","O座","N座")):
         return Intent.REMEMBER_PREFERENCE
     if any(word in normalized for word in ("我的预约", "查看预约", "预约记录", "已预约")):
         return Intent.LIST_BOOKINGS
@@ -112,7 +112,7 @@ def parse_date(text: str, today: date | None = None) -> date | None:
 
 def parse_times(text: str) -> tuple[time | None, time | None]:
     colon_range = re.search(
-        r"(?:(上午|下午|晚上|中午|早上)\s*)?(\d{1,2}):(\d{2})\s*(?:-|—|到|至)\s*"
+        r"(?:(上午|下午|晚上|中午|早上)\s*)?(\d{1,2}):(\d{2})\s*(?:-|–|—|到|至)\s*"
         r"(?:(上午|下午|晚上|中午|早上)\s*)?(\d{1,2}):(\d{2})",
         text,
     )
@@ -190,7 +190,7 @@ def parse_attendees(text: str) -> int | None:
 
 
 def parse_buildings(text: str) -> list[str]:
-    result = [f"{item.upper()}座" for item in re.findall(r"(?<![A-Za-z])([A-Fa-f])\s*(?:座|栋|楼)", text)]
+    result = [f"{item.upper()}座" for item in re.findall(r"(?<![A-Za-z])([A-Fa-fONon])\s*(?:座|栋|楼)", text)]
     if "图书馆" in text:
         result.append("图书馆")
     return list(dict.fromkeys(result))
@@ -206,12 +206,24 @@ def parse_features(text: str) -> list[str]:
 
 def parse_goal(text: str, prior: BookingGoal | None = None) -> BookingGoal:
     start, latest_end = parse_times(text)
+    origin_match = re.search(r"(?:从|现在在|我在|靠近)\s*(?:图书馆\s*([123一二三])楼|([BCON](?:\d{3})?)(?:座|栋)?)",text.upper())
+    origin = None
+    target_text = text
+    if origin_match:
+        floor, location = origin_match.groups()
+        origin = "LIB"+str(cn_number(floor)) if floor else location
+        target_text = text[:origin_match.start()]+text[origin_match.end():]
+    room = re.search(r"(?<![A-Za-z0-9])([BCON]\d{3})(?!\d)", target_text.upper())
+    hard = re.search(r"(?:必须|只要|只能在)\s*([BCON])座",text.upper())
     parsed = BookingGoal(
+        origin=origin,lift_only=any(x in text for x in ("只乘电梯","不爬楼","只坐电梯")),
+        room_id=room.group(1) if room else None, required_building=hard.group(1) if hard else None,
+        purpose="study" if "自习" in text or "self-study" in text.lower() else "discussion",
         intent=parse_intent(text),
         booking_date=parse_date(text),
         earliest_start=start,
         latest_end=latest_end,
-        duration_minutes=parse_duration(text),
+        duration_minutes=parse_duration(text) or ((latest_end.hour*60+latest_end.minute-start.hour*60-start.minute) if start and latest_end and re.search(r"\d:\d{2}\s*[-–—至到]",text) and latest_end>start else None),
         attendees=parse_attendees(text),
         required_features=parse_features(text),
         preferred_buildings=parse_buildings(text),
@@ -223,7 +235,7 @@ def parse_goal(text: str, prior: BookingGoal | None = None) -> BookingGoal:
         return parsed
     merged = prior.model_copy(deep=True)
     merged.intent = parsed.intent if parsed.intent not in {Intent.SEARCH, Intent.HELP} else prior.intent
-    for field in ("booking_date", "earliest_start", "latest_end", "duration_minutes", "attendees", "priority_note"):
+    for field in ("booking_date", "earliest_start", "latest_end", "duration_minutes", "attendees", "priority_note","room_id","required_building","origin"):
         value = getattr(parsed, field)
         if value is not None:
             setattr(merged, field, value)
@@ -231,6 +243,10 @@ def parse_goal(text: str, prior: BookingGoal | None = None) -> BookingGoal:
         merged.required_features = parsed.required_features
     if parsed.preferred_buildings:
         merged.preferred_buildings = parsed.preferred_buildings
+    if any(w in text.lower() for w in ("自习","self-study","讨论")):
+        merged.purpose = parsed.purpose
+    if parsed.lift_only:
+        merged.lift_only=True
     merged.flexible_time = parsed.flexible_time
     merged.source_text = f"{prior.source_text}\n{text}".strip()
     return merged

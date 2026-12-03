@@ -1,7 +1,6 @@
 import hashlib
 import sqlite3
 import uuid
-from collections import Counter
 from datetime import datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -10,6 +9,8 @@ from pydantic import ValidationError
 
 from domain.schemas import SearchRequest
 from storage.repository import campus_dataset, connect_readonly
+
+from availability import search as shared_search
 
 TZ = ZoneInfo("Asia/Macau")
 POLICY = campus_dataset.POLICY
@@ -36,60 +37,31 @@ class QueryService:
         except ValidationError as exc:
             return envelope(code="INVALID_ARGUMENT", message="; ".join(
                 f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in exc.errors()))
-        if not self.now.date() <= req.date_local < self.now.date() + timedelta(days=7):
-            return envelope(code="INVALID_ARGUMENT", message="Date must be within today and the next 6 days")
+        first = datetime.combine(req.date_local, req.earliest_start)
+        last = datetime.combine(req.date_local, req.latest_end)
+        from contextlib import closing
         try:
-            con = connect_readonly(self.db_path)
-            try:
+            with closing(connect_readonly(self.db_path)) as con:
+                con.execute("BEGIN")
                 metadata = dict(con.execute("SELECT key,value FROM metadata"))
-                base = datetime.fromisoformat(metadata["base_date"]).date()
                 if metadata["rule_version"] != POLICY["version"]:
-                    return envelope(code="RULE_MISMATCH", message="Fixture and policy versions differ; reseed demo")
-                if not base <= req.date_local < base + timedelta(days=int(metadata["horizon_days"])):
-                    return envelope(code="DATA_OUT_OF_RANGE", message="Requested date is outside the seeded data; reseed demo")
-                rooms = campus_dataset.read_rooms(con)
-                first = datetime.combine(req.date_local, req.earliest_start)
-                last = datetime.combine(req.date_local, req.latest_end)
-                bookings = campus_dataset.read_occupancy(con, first.isoformat(), last.isoformat())
-            finally:
-                con.close()
-        except (sqlite3.Error, KeyError, ValueError):
-            return envelope(code="DATA_UNAVAILABLE", message="Demo database is missing or invalid; run scripts.seed")
-
-        first = datetime.combine(req.date_local, req.earliest_start, TZ)
-        last = datetime.combine(req.date_local, req.latest_end, TZ)
-        candidates, excluded = [], Counter()
-        for room in rooms:
-            equipment = room["equipment"]
-            reason = (
-                "disabled" if not room["enabled"] else
-                "qualification" if room["requires_lab"] else
-                "capacity" if room["capacity"] < req.participants else
-                "equipment" if not set(req.required_equipment) <= set(equipment) else
-                "building" if req.required_building and room["building"] != req.required_building else None)
-            if reason:
-                excluded[reason] += 1
-                continue
-            start, feasible = first, 0
-            while start + timedelta(minutes=req.duration_minutes) <= last:
-                end = start + timedelta(minutes=req.duration_minutes)
-                start_ts, end_ts = int(start.timestamp()), int(end.timestamp())
-                local_start = start.replace(tzinfo=None).isoformat()
-                local_end = end.replace(tzinfo=None).isoformat()
-                conflict = any(b["room_id"] == room["room_id"] and b["start_at"] < local_end
-                               and b["end_at"] > local_start for b in bookings)
-                if start > self.now and not conflict:
-                    feasible += 1
-                    digest = hashlib.sha256(f"{room['room_id']}:{start_ts}:{end_ts}:{POLICY['version']}".encode()).hexdigest()[:16]
-                    candidates.append({**room, "candidate_id": f"cand_{digest}",
-                        "start_at": local_start, "end_at": local_end,
-                        "start_ts": start_ts, "end_ts": end_ts, "start_local": start.isoformat(), "end_local": end.isoformat(),
-                        "preferred_building_match": room["building"] == req.preferred_building,
-                        "rule_ids": [p["clause_id"] for p in POLICY["clauses"]]})
-                start += timedelta(minutes=30)
-            if not feasible:
-                excluded["no_free_future_slot_in_window"] += 1
-        candidates.sort(key=lambda c: (not c["preferred_building_match"], c["start_ts"], c["room_id"]))
+                    return envelope(code="RULE_MISMATCH", message="Fixture and policy versions differ")
+                candidates, excluded = shared_search(con, first=first,last=last,minutes=req.duration_minutes,
+                    people=req.participants,purpose=req.purpose,now=self.now.replace(tzinfo=None),
+                    equipment=req.required_equipment,building=req.required_building,room_id=req.room_id,origin=req.origin,lift_only=req.lift_only)
+        except ValueError as exc:
+            return envelope(code="INVALID_ARGUMENT",message=str(exc))
+        except (sqlite3.Error, KeyError):
+            return envelope(code="DATA_UNAVAILABLE",message="Demo database is missing or invalid")
+        for c in candidates:
+            start,end = (datetime.fromisoformat(c[k]).replace(tzinfo=TZ) for k in ("start_at","end_at"))
+            signature = [(l["room_id"],l["start_at"],l["end_at"]) for l in c["legs"]]
+            digest = hashlib.sha256(str((signature,req.purpose,req.participants)).encode()).hexdigest()[:16]
+            c.update(candidate_id=f"cand_{digest}", start_ts=int(start.timestamp()),end_ts=int(end.timestamp()),
+                start_local=start.isoformat(),end_local=end.isoformat(),
+                preferred_building_match=c["building"]==req.preferred_building,
+                rule_ids=[p["clause_id"] for p in POLICY["clauses"]])
+        candidates.sort(key=lambda c:(-c["usable_minutes"],not c["preferred_building_match"],c["start_ts"],c["room_id"]))
         return envelope({"candidates": candidates[:req.limit], "total_matches": len(candidates),
             "truncated": len(candidates) > req.limit, "searched_scope": req.model_dump(mode="json"),
             "excluded_rooms_by_first_reason": dict(excluded), "queried_at": self.now.isoformat(),
@@ -112,8 +84,8 @@ class QueryService:
         try:
             from datetime import date
             d = date.fromisoformat(date_local)
-            if not self.now.date() <= d < self.now.date() + timedelta(days=7):
-                return envelope(code="INVALID_ARGUMENT", message="Date outside seven-day query horizon")
+            if not self.now.date() <= d < self.now.date() + timedelta(days=POLICY["rules"]["horizon_days"]):
+                return envelope(code="INVALID_ARGUMENT", message="Date outside two-week query horizon")
             con = connect_readonly(self.db_path)
             try:
                 meta = dict(con.execute("SELECT key,value FROM metadata"))
@@ -130,7 +102,7 @@ class QueryService:
                 midnight = datetime.combine(d, time.min)
                 busy = campus_dataset.read_occupancy(con, midnight.isoformat(), (midnight + timedelta(days=1)).isoformat())
                 return envelope({"room_id": room_id, "date_local": d.isoformat(), "opening": ["08:00", "22:00"],
-                    "busy": [{"start_local": r["start_at"] + "+08:00", "end_local": r["end_at"] + "+08:00"}
+                    "busy": [{"kind":r["kind"], "seats":r["seats"], "start_local": r["start_at"] + "+08:00", "end_local": r["end_at"] + "+08:00"}
                              for r in busy if r["room_id"] == room_id]})
             finally:
                 con.close()

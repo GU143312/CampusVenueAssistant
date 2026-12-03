@@ -1,14 +1,14 @@
 # Agentic AI 期末项目 · 校园场地助手
 
-两组使用相同的模拟房间、预约和政策，比较两种 Agent 框架怎样处理同一个场地请求。第一组回答“哪些场地可用，依据是什么”，第二组继续处理“是否确认预约，发生冲突后怎么办”。
+两组使用相同的模拟房间、预约和政策，比较两种 Agent 框架怎样处理同一个场地请求。两组都可查余位和确认预约。第一组以结构化表单连接 MCP，第二组通过对话收集需求并确认。
 
 | 小组与分工 | 实现与启动入口 |
 | --- | --- |
-| Subgroup one · OpenAI Agents SDK + MCP | 维护只读查询、时段检索、政策引用和 Gradio 表单。[子项目说明](subgroup_one_OpenAI_SDK/README.md) |
+| Subgroup one · OpenAI Agents SDK + MCP | 维护场地查询、MCP 预约确认、政策引用和 Gradio 表单。[子项目说明](subgroup_one_OpenAI_SDK/README.md) |
 | Subgroup two · LangChain + MCP | 维护需求提取、候选排序、确认、预约和冲突恢复，以及 FastAPI 界面。[子项目说明](subgroup_two_LangChain/README.md) |
 | 两组共同维护 | 场地字典、种子预约、政策版本和跨框架对照场景。个人分工待组员补充。 |
 
-公共数据库字段已固定为 `campus_schema_v1`。编排实验数据时请使用[字段字典与录入格式](contracts/data-fields-v1.md)，目前的种子记录用于两组的回归验证。
+共同调整课表请打开[英文课表](<database/seed/Campus Timetable.xlsx>)。固定教学周为 2026-12-07 至 2026-12-20。编排方式、导入命令和字段见[公共数据库说明](database/README.md)。
 
 ## 从根目录启动
 
@@ -34,7 +34,7 @@ Pop-Location
 | 第一组 | `.\subgroup_one_OpenAI_SDK\Run-Demo.ps1` | Gradio，通常为 http://127.0.0.1:7860 |
 | 第二组 | `.\subgroup_two_LangChain\run.ps1` | FastAPI，http://127.0.0.1:8000 |
 
-默认演示时钟是 **2026-10-20 09:00（UTC+08）**。两组在同一台电脑上默认打开 `database/local/campus-v1.sqlite`。在第二组确认预约后，重新执行第一组查询即可看到更新。其他电脑可以生成相同的初始数据，各机后续写入只保存在本地。
+默认演示时钟是 **2026-12-07 07:45（UTC+08）**。两组在同一台电脑上默认打开 `database/local/campus-v2.sqlite`。第一组表单预填 B101 自习案例。确认 2 席后，在第二组输入“12月7日18:30–19:00，2人自习30分钟，只看B101”，候选显示余位 5。运行 `python evaluation/verify_shared.py` 可在临时库复现双向验证。其他电脑可以生成相同的初始数据，各机后续写入只保存在本地。
 
 ## 公共目录
 

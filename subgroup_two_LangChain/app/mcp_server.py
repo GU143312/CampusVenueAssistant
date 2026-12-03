@@ -37,6 +37,7 @@ async def search_available_rooms(
     attendees: int,
     required_features: list[str] | None = None,
     preferred_buildings: list[str] | None = None,
+    purpose: str = "discussion", room_id: str | None = None,
 ) -> list[dict[str, Any]]:
     """Search simulated seminar rooms. This is read-only and applies hard constraints first."""
     goal = BookingGoal(
@@ -46,7 +47,7 @@ async def search_available_rooms(
         duration_minutes=duration_minutes,
         attendees=attendees,
         required_features=required_features or [],
-        preferred_buildings=preferred_buildings or [],
+        preferred_buildings=preferred_buildings or [],purpose=purpose,room_id=room_id,
     )
     run_id = _run_id(user_id, Intent.SEARCH, goal)
     raw = await coordinator.tools.search_available_rooms(run_id, goal)

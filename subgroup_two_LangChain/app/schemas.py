@@ -33,8 +33,13 @@ class BookingGoal(BaseModel):
     booking_date: date | None = None
     earliest_start: time | None = None
     latest_end: time | None = None
-    duration_minutes: int | None = Field(default=None, ge=30, le=240)
-    attendees: int | None = Field(default=None, ge=1, le=50)
+    duration_minutes: int | None = Field(default=None, ge=30, le=840)
+    attendees: int | None = Field(default=None, ge=1, le=100)
+    purpose: Literal["study","discussion"] = "discussion"
+    origin: str | None = Field(default=None, pattern=r"^(?:[BCON](?:[1-8](?:[0-9]{2})?)?|LIB[1-3])$")
+    lift_only: bool = False
+    room_id: str | None = None
+    required_building: str | None = None
     required_features: list[str] = Field(default_factory=list)
     preferred_buildings: list[str] = Field(default_factory=list)
     flexible_time: bool = True
@@ -56,6 +61,8 @@ class BookingGoal(BaseModel):
             missing.append("使用时长")
         if self.attendees is None:
             missing.append("人数")
+        if self.origin is None and any(x in self.source_text for x in ("离我最近","离我近","从我这里")):
+            missing.append("当前位置或最近的楼栋（按一楼入口估算）")
         return missing
 
 
@@ -64,6 +71,10 @@ class RoomCandidate(BaseModel):
     room_name: str
     building: str
     capacity: int
+    remaining_seats: int
+    match_type: str
+    usable_minutes: int
+    legs: list[dict[str, Any]]
     features: list[str]
     start_at: str
     end_at: str

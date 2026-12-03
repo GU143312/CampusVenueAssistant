@@ -1,41 +1,35 @@
-# 公共模拟数据集
+# Shared campus timetable
 
-数据集 `campus_shared_v1`，规则 `shared_rules_v1`。默认从 2026-10-20 起连续 7 天。两组都从本目录初始化，并读取同一份政策文件。
+The two applications use the same SQLite schema and the same booking functions. The fixed demo clock starts at 07:45 on Monday 7 December 2026 (UTC+08). The timetable ends on Sunday 20 December.
 
-| 文件 | 维护内容 |
+## Editing the timetable
+
+Open [Campus Timetable.xlsx](<seed/Campus Timetable.xlsx>). The workbook is the editable source.
+
+| Sheet | What to edit |
 | --- | --- |
-| [seed/rooms.json](seed/rooms.json) | 10 间房的唯一编号、容量、设备、资格、距离及安静程度 |
-| [seed/daily_bookings.json](seed/daily_bookings.json) | 每天重复的 4 条模拟预约，7 天共 21 条有效、7 条已取消 |
-| [policies.json](policies.json) | P001–P006 条款、检索关键词和规则版本 |
-| [migrations/001_campus.sql](migrations/001_campus.sql) | 第一版公共 SQLite 表和索引 |
-| [campus_dataset.py](campus_dataset.py) | 单事务建表、装载种子、检查已有库版本 |
+| Weekly classes | Find a room and time block. Enter **Class** on each teaching day or clear the cell. A mark applies to both weeks. A regular class occupies all 170 minutes including both breaks. |
+| Dated events | Add one dated row for a meeting, maintenance, cleaning, closure, school event or shared study. Use the actual start and end times. Only shared study takes a seat count. |
+| Rooms | Set capacity, access, socket details and equipment. Socket information is advisory. Projector and whiteboard are editable demo assumptions. |
+| Demo cases | Read the expected outcomes for the original timetable. Review these examples after changing the data. |
 
-## 字段版本与样本来源
-
-字段版本为 `campus_schema_v1`。编排样本前请查看[字段字典](../contracts/data-fields-v1.md)。在根目录运行 `python database/campus_dataset.py --check` 可只读校验种子和数据库结构。
-
-- `rooms.room_id` 是两组关联场地的键。沿用第一组 B、C 两栋的房间、容量、设备和占用基线，以保留已有 16 个可行时段的对照案例。B205 停用，C304 需要实验室资格，普通用户可查询其余 8 间。
-- 设备编码 `projector`、`whiteboard`、`video_conference`，对应第二组界面的投影、白板、视频会议。楼栋编码 B、C 对应 B座、C座。
-- `distance_to_library` 的单位为米。`noise_level` 为 1–5，越小越安静。B201、B204、C305 沿用第二组同号房间的距离和噪声值，其余 7 间使用本版补充的模拟值，仅用于排序演示。
-- `bookings` 通过 `room_id` 引用房间。`start_at`、`end_at` 为 UTC+08 的本地 ISO 时间，`start_ts`、`end_ts` 由 SQLite 换算为 Unix 秒。有效状态为 `CONFIRMED`，取消为 `CANCELLED`。占用区间包含开始时刻、不包含结束时刻。
-- `metadata` 记录版本、起始日和覆盖天数。公共政策规定 08:00–22:00 开放，单次 30–120 分钟，步长 30 分钟。P006 保留第二组已有的写入前确认要求。
-- [第二份迁移](migrations/002_agent_state.sql)统一建立会话、待确认操作、偏好和审计表，由第二组应用写入。已有公共库首次升级时补齐缺失的表和版本记录，保留既有预约和会话。第一组通过只读连接查询公共业务数据。
-
-## 初始化与版本
-
-在工作区根目录执行。重复运行会复用有效实例，保留已确认的预约。
+After saving Excel, run from the repository root:
 
 ```powershell
-python database/campus_dataset.py
+uv run --no-project --with openpyxl python database/import_timetable.py
+python database/campus_dataset.py --refresh
+python database/campus_dataset.py --check
 ```
 
-对照实验可以指定新路径和起始日期，每组各建一份。例如使用以下命令创建两个独立的初始状态。
+The importer validates the workbook and generates `seed/timetable.json` so both applications can initialize offline with standard Python. Commit the workbook and generated seed together. Refresh updates the timetable in a transaction, preserves student bookings, and reports a conflict if an edit would invalidate a confirmed reservation. Resolve the conflict in the workbook and repeat. On another computer with an existing demo database, run the refresh command after pulling the updated seed.
 
-```powershell
-python database/campus_dataset.py --db database/local/sdk-trial.sqlite --base-date 2026-10-20
-python database/campus_dataset.py --db database/local/langchain-trial.sqlite --base-date 2026-10-20
-```
+## Database and booking rules
 
-从根目录在每组自己的终端中设置 `$env:CAMPUS_DB` 为对应文件的绝对路径。第二组若已配置 `AGENT_DB_PATH`，该变量优先。要使用其他日期，同时设定带 UTC 偏移的 `CAMPUS_NOW` 并建立覆盖该日期的新库。运行库和 SQLite 临时文件位于忽略目录 `local/`。旧子项目的库可保留作历史对照，联合演示使用本版初始化入口。
+The default local file is `database/local/campus-v2.sqlite`. Both processes must resolve the same path for a joint demo. Use the absolute path in `CAMPUS_DB` to override it. The LangChain-only `AGENT_DB_PATH` takes precedence when set. Existing v1 files keep their original records. `001_campus.sql`, `rooms.json` and `daily_bookings.json` describe the previous baseline.
 
-后续结构变化在 `migrations/` 追加有序脚本，同时更新初始化入口和版本检查。修改场地、种子或政策后更新相应版本并用新路径生成实例。
+- `rooms` holds building, capacity, access, equipment, socket information and route notes.
+- `timetable` holds dated intervals. A null seat count reserves the whole room. A positive count represents seeded shared study.
+- `bookings` records confirmed and cancelled student reservations, purpose, party size and plan identifier. A room change creates one row per leg under the same plan.
+- Time intervals are local and half-open. Bookings start on the quarter hour, last at least 30 minutes and finish within 08:00–22:00. Search uses the lowest remaining capacity during the entire requested interval. A discussion requires an empty room. Ordinary users cannot book B404.
+- Both apps call `availability.search` to find a full slot or offer a shorter or two-room plan. For a room change, the handover includes packing and estimated travel, rounded up to the next quarter hour (at least 15 minutes). A user must select and confirm the displayed plan. A written plan rechecks all legs in one SQLite transaction. Replaying the same confirmation does not consume more seats.
+- Travel estimates use reported stairs and lift waits. For demo routing, ground travel is two minutes between N and B/C, about one minute on other inter-building links, and 80 seconds between the library and teaching wings at ground level. Lift travel uses five seconds per floor, and packing takes two minutes. These are estimates and do not affect the seat counts.

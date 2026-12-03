@@ -1,13 +1,11 @@
-# 共同测试场景
+# Cross-group booking demonstration
 
-演示基准日为 2026-10-20。查询 10 月 23 日 15:30–19:30，6 人、连续 120 分钟、必须有投影、偏好 C 座。空闲基线包含 16 个可行的“房间、开始时刻”组合。C301 已有 15:30–17:30 的预约，17:30 可以接续使用。
+Run `python evaluation/verify_shared.py` from the repository root after installing both project environments. Each run creates a temporary SQLite database and uses the SDK MCP subprocess and FastAPI endpoints. The optional language models are disabled.
 
-从根目录运行，先按[总说明](../README.md)安装两组虚拟环境。
+| B101 on 7 Dec 2026, 18:30–19:00 | Remaining seats |
+| --- | ---: |
+| Timetable includes 3 shared study seats in a room of 10 | 7 |
+| Subgroup one confirms 2 seats. Retrying that confirmation returns the same reservation. Subgroup two queries B101. | 5 |
+| Subgroup two confirms another 2 seats. Subgroup one queries B101 again. | 3 |
 
-```powershell
-python evaluation/verify_shared.py
-```
-
-脚本在临时目录建库，通过第一组 SDK 的 MCP 客户端获取候选，再与第二组搜索工具排序前的候选逐项比较。两组从同一查询对象读取条件，按房间和开始时刻配对后比较 9 个场地字段与 2 个起止时间字段。接着通过第二组对话和确认流程提交一条预约，重新查询第一组，检查所选时段已被排除。每次运行都从新的初始状态开始。
-
-评估记录三个指标：初始候选集合是否相等、明确确认前该用户的预约数是否为零、确认后的时段是否从查询结果消失。该检查使用离线模式。各组的更多案例见[第一组查询用例](../subgroup_one_OpenAI_SDK/evals/readonly_cases.json)和[第二组预约流程测试](../subgroup_two_LangChain/tests/test_agent_flow.py)。
+A discussion cannot book the partially occupied room. The editable workbook's **Demo cases** sheet also covers a fully occupied period, week-two changes, insufficient capacity, a shorter booking and a two-room plan.

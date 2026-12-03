@@ -91,7 +91,7 @@ class BookingCoordinator:
             response = ChatResponse(
                 message=(
                     "你可以告诉我日期、开始时间、时长、人数和必需设备。"
-                    "我会先筛选硬约束，再按地点、容量、安静程度和已授权偏好排序；"
+                    "我会先筛选硬约束，再按地点、容量和已授权偏好排序；"
                     "任何预约或取消都要你再次确认。"
                 ),
                 intent=intent,
@@ -131,7 +131,13 @@ class BookingCoordinator:
         if open_run:
             prior = BookingGoal.model_validate(open_run["goal"])
             run_id = open_run["run_id"]
-        goal = await self._extract_goal(request.message, prior)
+        try:
+            goal = await self._extract_goal(request.message, prior)
+        except ValueError:
+            message = "请核对日期、时间和人数。最短预约 30 分钟，按 15 分钟递增。"
+            await self._save_assistant(request,message)
+            return ChatResponse(message=message,intent=parse_intent(request.message),status=RunStatus.COLLECTING)
+
         if goal.intent == Intent.SEARCH and "订" in request.message:
             goal.intent = Intent.BOOK
 
@@ -199,7 +205,14 @@ class BookingCoordinator:
                 reflection.notes.append("模型复核不可用，保留确定性复核结果")
             if not candidates or not reflection.approved:
                 await asyncio.to_thread(self.db.update_run, run_id, status=RunStatus.FAILED.value)
-                message = "没有找到同时满足全部硬约束的研讨室。你可以调整时间、人数、设备或地点偏好。"
+                rooms = await asyncio.to_thread(self.db.list_rooms)
+                eligible = any(r["capacity"]>=goal.attendees and (not goal.room_id or r["room_id"]==goal.room_id)
+                    and (not goal.required_building or r["building"]==goal.required_building+"座")
+                    and set(goal.required_features)<=set(r["features"]) for r in rooms)
+                message = ("场地条件满足，该时段没有可提供的余位。可以换一个时段。"
+                           if eligible else "没有教室满足场地条件。可以调整人数、教室或设备要求。")
+                if candidates and not reflection.approved:
+                    message = "候选未通过复核，请重新查询。"
                 response = ChatResponse(
                     message=message,
                     intent=goal.intent,
@@ -236,6 +249,8 @@ class BookingCoordinator:
                 f"首选是 {top.room_name}，时间 {self._format_slot(top.start_at, top.end_at)}。"
                 "请选择候选并明确确认后，我才会写入预约数据库。"
             )
+            if top.match_type != "full":
+                message = top.cautions[-1]
             response = ChatResponse(
                 message=message,
                 intent=goal.intent,
@@ -436,7 +451,7 @@ class BookingCoordinator:
                 room_id=selected["room_id"],
                 start_at=selected["start_at"],
                 end_at=selected["end_at"],
-                idempotency_key=f"{action_id}:{selected['room_id']}:{selected['start_at']}",
+                idempotency_key=action_id, purpose=goal.purpose, seats=goal.attendees, legs=selected["legs"], required_features=goal.required_features,
             )
             payload = action["payload"]
             payload["booking_result"] = booking

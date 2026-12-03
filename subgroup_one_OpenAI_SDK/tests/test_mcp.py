@@ -10,7 +10,7 @@ from app.mcp_client import decode_result, server_connection
 
 def test_sdk_stdio_actual_roundtrip(db, monkeypatch, request_data):
     monkeypatch.setenv("CAMPUS_DB", str(db))
-    monkeypatch.setenv("CAMPUS_NOW", "2026-10-20T09:00:00+08:00")
+    monkeypatch.setenv("CAMPUS_NOW", "2026-12-07T09:00:00+08:00")
     before = hashlib.sha256(db.read_bytes()).hexdigest()
 
     async def run():
@@ -19,11 +19,11 @@ def test_sdk_stdio_actual_roundtrip(db, monkeypatch, request_data):
             assert {t.name for t in tools} == {"search_available_rooms","search_policies","get_room_schedule"}
             assert all(t.annotations.readOnlyHint for t in tools)
             result = decode_result(await server.call_tool("search_available_rooms", {"request":request_data}))
-            assert result["data"]["total_matches"] == 16
+            assert result["data"]["total_matches"] == 59
             policies = decode_result(await server.call_tool("search_policies", {"query":"时长"}))
             assert policies["data"]["clauses"][0]["clause_id"] == "P001"
-            schedule = decode_result(await server.call_tool("get_room_schedule", {"room_id":"C301","date_local":"2026-10-23"}))
-            assert len(schedule["data"]["busy"]) == 1
+            schedule = decode_result(await server.call_tool("get_room_schedule", {"room_id":"C304","date_local":"2026-12-11"}))
+            assert len(schedule["data"]["busy"]) == 2
             denied = await server.call_tool("create_booking", {})
             assert denied.isError
             invalid = await server.call_tool("search_available_rooms", {"request":request_data | {"participants":True}})

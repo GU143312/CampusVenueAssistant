@@ -29,7 +29,7 @@ jobs:
     env:
       PYTHONUTF8: '1'
       GRADIO_ANALYTICS_ENABLED: 'False'
-      CAMPUS_NOW: '2026-10-20T09:00:00+08:00'
+      CAMPUS_NOW: '2026-12-07T09:00:00+08:00'
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -51,7 +51,7 @@ jobs:
       - name: Run business, MCP and UI callback tests
         run: uv run --locked python -m pytest -q
       - name: Seed simulated data
-        run: uv run --locked python -m scripts.seed --base-date 2026-10-20
+        run: uv run --locked python -m scripts.seed --base-date 2026-12-07
       - name: Verify SDK and MCP subprocess integration
         run: uv run --locked python -m scripts.smoke
       - name: Compile Python modules

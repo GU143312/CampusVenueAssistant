@@ -7,6 +7,6 @@ if (-not (Test-Path -LiteralPath $PythonExecutable)) {
 }
 
 Set-Location -LiteralPath $ProjectRoot
-if (-not $env:CAMPUS_NOW) { $env:CAMPUS_NOW = "2026-10-20T09:00:00+08:00" }
+if (-not $env:CAMPUS_NOW) { $env:CAMPUS_NOW = "2026-12-07T07:45:00+08:00" }
 & $PythonExecutable -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 

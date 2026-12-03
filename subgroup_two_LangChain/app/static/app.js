@@ -141,7 +141,7 @@ function renderCandidates(candidates, pendingAction) {
   elements.candidates.innerHTML = state.candidates.map((candidate, index) => `
     <article class="candidate-card">
       <div class="candidate-top">
-        <div><strong>${escapeHtml(candidate.room_name)}</strong><div class="candidate-meta">${escapeHtml(candidate.building)} · 容量 ${candidate.capacity} · ${escapeHtml(candidate.features.join(" / "))}</div></div>
+        <div><strong>${escapeHtml(candidate.room_name)}</strong><div class="candidate-meta">${escapeHtml(candidate.building)} · 余位 ${candidate.remaining_seats} / ${candidate.capacity} · ${escapeHtml(candidate.features.join(" / "))}</div></div>
         <span class="score">${candidate.score}</span>
       </div>
       <p class="candidate-meta">${formatDateTime(candidate.start_at)} – ${new Date(candidate.end_at).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", hour12: false })}</p>

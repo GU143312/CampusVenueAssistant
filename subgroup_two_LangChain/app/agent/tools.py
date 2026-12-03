@@ -9,6 +9,7 @@ from typing import Any, Awaitable, Callable, TypeVar
 
 from app.config import Settings, campus_dataset
 from app.db import Database
+from availability import search as shared_search
 from app.schemas import BookingGoal, ReflectionResult, RoomCandidate
 
 
@@ -63,51 +64,22 @@ class BookingTools:
 
     async def search_available_rooms(self, run_id: str, goal: BookingGoal) -> list[dict[str, Any]]:
         async def operation() -> list[dict[str, Any]]:
-            rooms, overlaps = await asyncio.gather(
-                asyncio.to_thread(self.db.query_rooms),
-                asyncio.to_thread(self._all_relevant_overlaps, goal),
-            )
-            if not goal.booking_date or not goal.earliest_start or not goal.duration_minutes or not goal.attendees:
+            if goal.missing_fields() or self._policy_violations(goal):
                 return []
-            if self._policy_violations(goal):
-                return []
-            now = campus_dataset.scenario_now().replace(tzinfo=None)
-            busy_by_room: dict[str, list[dict[str, Any]]] = {}
-            for booking in overlaps:
-                busy_by_room.setdefault(booking["room_id"], []).append(booking)
-            raw: list[dict[str, Any]] = []
             labels = campus_dataset.EQUIPMENT_LABELS
-            required_codes = {code for code, label in labels.items() if label in goal.required_features}
-            if set(goal.required_features) - set(labels.values()):
+            if set(goal.required_features)-set(labels.values()):
                 return []
-            rules = campus_dataset.POLICY["rules"]
-            for room in rooms:
-                if room["capacity"] < goal.attendees:
-                    continue
-                if not required_codes.issubset(room["equipment"]):
-                    continue
-                day_start = datetime.combine(goal.booking_date, goal.earliest_start)
-                latest_end = datetime.combine(
-                    goal.booking_date,
-                    goal.latest_end or time(min(rules["close_hour"], goal.earliest_start.hour + 6), 0),
-                )
-                room_open = datetime.combine(goal.booking_date, time(rules["open_hour"], 0))
-                room_close = datetime.combine(goal.booking_date, time(rules["close_hour"], 0))
-                cursor = max(day_start, room_open)
-                final_end = min(latest_end, room_close)
-                while cursor + timedelta(minutes=goal.duration_minutes) <= final_end:
-                    slot_end = cursor + timedelta(minutes=goal.duration_minutes)
-                    conflict = any(
-                        datetime.fromisoformat(item["start_at"]) < slot_end
-                        and datetime.fromisoformat(item["end_at"]) > cursor
-                        for item in busy_by_room.get(room["room_id"], [])
-                    )
-                    if cursor > now and not conflict:
-                        raw.append({**room, "start_at": cursor.isoformat(), "end_at": slot_end.isoformat()})
-                    if not goal.flexible_time:
-                        break
-                    cursor += timedelta(minutes=30)
-            return raw
+            first = datetime.combine(goal.booking_date, goal.earliest_start)
+            last = datetime.combine(goal.booking_date,goal.latest_end or time(22))
+            def read():
+                with self.db.connect() as con:
+                    con.execute("BEGIN")
+                    rows,_ = shared_search(con,first=first,last=last,minutes=goal.duration_minutes,people=goal.attendees,
+                        purpose=goal.purpose,now=campus_dataset.scenario_now().replace(tzinfo=None),
+                        equipment=[code for code,label in labels.items() if label in goal.required_features],
+                        room_id=goal.room_id,building=goal.required_building,flexible=goal.flexible_time,origin=goal.origin,lift_only=goal.lift_only)
+                return rows
+            return await asyncio.to_thread(read)
 
         return await self._invoke(
             run_id,
@@ -117,32 +89,25 @@ class BookingTools:
             operation,
         )
 
-    def _all_relevant_overlaps(self, goal: BookingGoal) -> list[dict[str, Any]]:
-        if not goal.booking_date or not goal.earliest_start:
-            return []
-        start = datetime.combine(goal.booking_date, goal.earliest_start)
-        latest = goal.latest_end or time(22, 0)
-        end = datetime.combine(goal.booking_date, latest)
-        with self.db.connect() as connection:
-            return campus_dataset.read_occupancy(connection, start.isoformat(), end.isoformat())
-
     def _policy_violations(self, goal: BookingGoal) -> list[str]:
         rules = campus_dataset.POLICY["rules"]
         violations = []
         duration = goal.duration_minutes
         step = rules["step_minutes"]
         if duration is not None and (not rules["min_duration"] <= duration <= rules["max_duration"] or duration % step):
-            violations.append("单次使用时长为 30 至 120 分钟，以 30 分钟为步长")
+            violations.append("单次使用时长为 30 分钟至当天开放时长，以 15 分钟为步长")
         for value in (goal.earliest_start, goal.latest_end):
-            if value and (value.minute % step or value.second or value.microsecond or
+            if value and (value.tzinfo is not None or value.minute % step or value.second or value.microsecond or
                           not time(rules["open_hour"]) <= value <= time(rules["close_hour"])):
-                violations.append("时间须在 08:00–22:00 内并对齐半小时")
+                violations.append("时间须在 08:00–22:00 内并对齐 15 分钟")
                 break
+        if goal.latest_end and goal.earliest_start and goal.latest_end <= goal.earliest_start:
+            violations.append("结束时间必须晚于开始时间")
         if goal.booking_date:
             today = campus_dataset.scenario_now().date()
             horizon = timedelta(days=rules["horizon_days"])
             if not today <= goal.booking_date < today + horizon:
-                violations.append("仅支持从今天起连续 7 天的预约")
+                violations.append("仅支持从今天起连续 14 天的预约")
             elif not self.db.base_date <= goal.booking_date < self.db.base_date + horizon:
                 violations.append("日期超出当前模拟数据集的覆盖范围")
         return violations
@@ -187,10 +152,13 @@ class BookingTools:
         def operation() -> list[RoomCandidate]:
             ranked: list[RoomCandidate] = []
             seen_rooms: dict[str, int] = {}
+            seen_plans = set()
             for candidate in raw_candidates:
                 raw = self.db.display_room(candidate)
-                if seen_rooms.get(raw["room_id"], 0) >= 2:
+                key = (raw["room_id"],raw["start_at"],raw["end_at"])
+                if key in seen_plans or seen_rooms.get(raw["room_id"], 0) >= 2:
                     continue
+                seen_plans.add(key)
                 score = 55.0
                 reasons = ["满足人数、设备、开放时间和空闲状态等硬约束"]
                 cautions: list[str] = []
@@ -208,17 +176,15 @@ class BookingTools:
                 reasons.append(f"容量 {raw['capacity']} 人，空间浪费较少")
                 source = goal.source_text
                 if "图书馆" in source or goal.priority_note == "距离优先":
-                    proximity = max(0, 12 - raw["distance_to_library"] / 50)
-                    score += proximity
-                    if raw["distance_to_library"] <= 200:
-                        reasons.append("距离图书馆较近")
-                if "安静" in source or goal.priority_note == "安静优先":
-                    quiet_score = (6 - raw["noise_level"]) * 3
-                    score += quiet_score
-                    if raw["noise_level"] <= 2:
-                        reasons.append("环境安静")
-                    elif raw["noise_level"] >= 4:
-                        cautions.append("环境可能较嘈杂")
+                    if raw["building"] in ("N座","O座"):
+                        score += 6
+                        reasons.append("位于图书馆所在楼或对面楼栋")
+                if goal.origin:
+                    cautions.append(f"从 {goal.origin} 预计 {raw['travel_minutes']} 分钟")
+                cautions.append(f"插座 {raw['socket_type']}，数量 {raw['socket_count']}")
+                if raw["match_type"] != "full":
+                    itinerary = " → ".join(f"{l['room_id']} {l['start_at'][11:16]}–{l['end_at'][11:16]}" for l in raw["legs"])
+                    cautions.append(f"{itinerary}。实际用房 {raw['usable_minutes']} 分钟；请确认是否接受。")
                 start_delay = (
                     datetime.fromisoformat(raw["start_at"])
                     - datetime.combine(goal.booking_date, goal.earliest_start)
@@ -232,7 +198,8 @@ class BookingTools:
                         room_name=raw["room_name"],
                         building=raw["building"],
                         capacity=raw["capacity"],
-                        features=raw["features"],
+                        features=raw["features"],remaining_seats=raw["remaining_seats"],
+                        legs=raw["legs"],match_type=raw["match_type"],usable_minutes=raw["usable_minutes"],
                         start_at=raw["start_at"],
                         end_at=raw["end_at"],
                         score=round(min(score, 100), 1),
@@ -241,7 +208,7 @@ class BookingTools:
                     )
                 )
                 seen_rooms[raw["room_id"]] = seen_rooms.get(raw["room_id"], 0) + 1
-            ranked.sort(key=lambda item: (-item.score, item.start_at, item.capacity))
+            ranked.sort(key=lambda item: (-item.usable_minutes,-item.score, item.start_at, item.capacity))
             return ranked[:6]
 
         return await self._invoke(
@@ -269,7 +236,7 @@ class BookingTools:
                     valid = False
                 if not set(goal.required_features).issubset(set(candidate.features)):
                     valid = False
-                if int((end - start).total_seconds() / 60) != goal.duration_minutes:
+                if candidate.remaining_seats < goal.attendees or (candidate.match_type == "full" and candidate.usable_minutes != goal.duration_minutes):
                     valid = False
                 if start.date() != goal.booking_date:
                     valid = False
@@ -311,6 +278,7 @@ class BookingTools:
         start_at: str,
         end_at: str,
         idempotency_key: str,
+        purpose: str, seats: int, legs: list, required_features: list[str],
     ) -> tuple[dict[str, Any], bool]:
         return await self._invoke(
             run_id,
@@ -328,7 +296,8 @@ class BookingTools:
                 room_id=room_id,
                 start_at=start_at,
                 end_at=end_at,
-                idempotency_key=idempotency_key,
+                idempotency_key=idempotency_key, purpose=purpose, seats=seats, legs=legs,
+                equipment=[code for code,label in campus_dataset.EQUIPMENT_LABELS.items() if label in required_features],
             ),
         )
 

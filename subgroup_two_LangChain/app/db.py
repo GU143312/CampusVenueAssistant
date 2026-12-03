@@ -18,8 +18,7 @@ def now_local() -> datetime:
     return datetime.now(CHINA_TZ).replace(tzinfo=None, microsecond=0)
 
 
-class BookingConflictError(RuntimeError):
-    pass
+BookingConflictError = campus_dataset.BookingConflictError
 
 
 class AuthorizationError(RuntimeError):
@@ -299,60 +298,11 @@ class Database:
         start_at: str,
         end_at: str,
         idempotency_key: str,
+        purpose: str = "discussion", seats: int = 1, legs: list | None = None, equipment=(),
     ) -> tuple[dict[str, Any], bool]:
-        booking_id = f"BK-{uuid.uuid4().hex[:8].upper()}"
-        with self.connect() as connection:
-            connection.execute("BEGIN IMMEDIATE")
-            try:
-                existing = connection.execute(
-                    "SELECT * FROM bookings WHERE idempotency_key = ?",
-                    (idempotency_key,),
-                ).fetchone()
-                if existing:
-                    connection.commit()
-                    return dict(existing), True
-                room = connection.execute(
-                    "SELECT room_id FROM rooms WHERE room_id = ? AND enabled = 1 AND requires_lab = 0",
-                    (room_id,),
-                ).fetchone()
-                if room is None:
-                    raise ValueError("研讨室不存在或不可用")
-                conflict = connection.execute(
-                    """
-                    SELECT booking_id FROM bookings
-                    WHERE room_id = ? AND status = 'CONFIRMED'
-                      AND start_at < ? AND end_at > ?
-                    LIMIT 1
-                    """,
-                    (room_id, end_at, start_at),
-                ).fetchone()
-                if conflict:
-                    raise BookingConflictError("该时段刚刚被其他用户预约")
-                connection.execute(
-                    """
-                    INSERT INTO bookings(
-                        booking_id, user_id, room_id, start_at, end_at,
-                        status, idempotency_key, created_at
-                    ) VALUES (?, ?, ?, ?, ?, 'CONFIRMED', ?, ?)
-                    """,
-                    (
-                        booking_id,
-                        user_id,
-                        room_id,
-                        start_at,
-                        end_at,
-                        idempotency_key,
-                        now_local().isoformat(),
-                    ),
-                )
-                connection.commit()
-            except Exception:
-                connection.rollback()
-                raise
-        booking = self.get_booking(booking_id)
-        if booking is None:
-            raise RuntimeError("预约写入后无法回读")
-        return booking, False
+        legs = legs or [dict(room_id=room_id,start_at=start_at,end_at=end_at)]
+        rows, replay = campus_dataset.reserve(self.path,user_id,legs,purpose,seats,idempotency_key,campus_dataset.scenario_now(),equipment=equipment)
+        return self.get_booking(rows[0]["booking_id"]), replay
 
     def get_booking(self, booking_id: str) -> dict[str, Any] | None:
         with self.connect() as connection:
@@ -379,8 +329,8 @@ class Database:
                 if row["user_id"] != user_id:
                     raise AuthorizationError("不能取消其他用户的预约")
                 connection.execute(
-                    "UPDATE bookings SET status = 'CANCELLED' WHERE booking_id = ?",
-                    (booking_id,),
+                    "UPDATE bookings SET status = 'CANCELLED' WHERE plan_id = ? AND user_id = ?",
+                    (row['plan_id'],user_id),
                 )
                 connection.commit()
             except Exception:
