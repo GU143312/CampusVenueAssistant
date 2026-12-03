@@ -94,7 +94,7 @@ class QueryService:
         return envelope({"candidates": candidates[:req.limit], "total_matches": len(candidates),
             "truncated": len(candidates) > req.limit, "searched_scope": req.model_dump(mode="json"),
             "excluded_rooms_by_first_reason": dict(excluded), "queried_at": self.now.isoformat(),
-            "dataset": metadata["dataset"], "notice": "模拟数据；查询不锁定场地，不会创建预约。"})
+            "dataset": metadata["dataset"], "notice": "Simulated data. Queries do not hold rooms or create bookings."})
 
     def policies(self, query: str, top_k=3):
         if not isinstance(query, str) or not query.strip() or len(query) > 500 or type(top_k) is not int or not 1 <= top_k <= 5:

@@ -10,8 +10,8 @@ from app.mcp_client import call_tool
 from domain.query_service import now_local
 from domain.schemas import SearchRequest
 
-HEADERS = ["房间", "楼栋", "容量", "开始 UTC+08", "结束 UTC+08", "设备", "偏好匹配"]
-EQUIPMENT_LABELS = {"projector":"投影", "whiteboard":"白板", "video_conference":"视频会议"}
+HEADERS = ["Room", "Building", "Capacity", "Start UTC+08", "End UTC+08", "Equipment", "Preference met"]
+EQUIPMENT_LABELS = {"projector":"Projector", "whiteboard":"Whiteboard", "video_conference":"Video conferencing"}
 
 
 async def query_rooms(day, start, end, duration, participants, equipment, required, preferred):
@@ -20,21 +20,22 @@ async def query_rooms(day, start, end, duration, participants, equipment, requir
             raise ValueError("Integer fields required")
         request = SearchRequest(date_local=day, earliest_start=start, latest_end=end,
             duration_minutes=int(duration), participants=int(participants), required_equipment=equipment,
-            required_building=None if required == "不限" else required,
-            preferred_building=None if preferred == "无偏好" else preferred)
+            # Accept previous labels for existing clients while displaying English.
+            required_building=None if required in ("Any building", "不限") else required,
+            preferred_building=None if preferred in ("No preference", "无偏好") else preferred)
         async with asyncio.timeout(25):
             receipt = await call_tool("search_available_rooms", {"request": request.model_dump(mode="json")})
         if not receipt["ok"]:
-            return f"查询失败 · {receipt['code']}：{receipt['error']['message']}", [], receipt
+            return f"Query failed - {receipt['code']}: {receipt['error']['message']}", [], receipt
         data = receipt["data"]
         rows = [[c["room_id"], c["building"], c["capacity"], c["start_local"][:16].replace("T"," "), c["end_local"][:16].replace("T"," "),
-                 ", ".join(EQUIPMENT_LABELS[e] for e in c["equipment"]), "是" if c["preferred_building_match"] else "否"] for c in data["candidates"]]
-        status = f"找到 {data['total_matches']} 个可用房间时段，展示 {len(rows)} 个。查询不锁定场地。" if rows else "没有满足全部硬约束的时段；请自行调整条件后重查。"
+                 ", ".join(EQUIPMENT_LABELS[e] for e in c["equipment"]), "Yes" if c["preferred_building_match"] else "No"] for c in data["candidates"]]
+        status = f"Found {data['total_matches']} available room slots. Showing {len(rows)}. This query does not reserve a room." if rows else "No slots satisfy all required constraints. Adjust your requirements and search again."
         return status, rows, receipt
     except (ValidationError, ValueError):
-        return "输入不完整或格式不正确：请检查日期、时间、人数和时长。", [], {"code": "INVALID_ARGUMENT"}
+        return "Missing or invalid input. Check the date, times, number of participants and duration.", [], {"code": "INVALID_ARGUMENT"}
     except Exception:
-        return "MCP 连接或查询失败，请检查种子数据库与运行环境；此结果不代表没有空位。", [], {"code": "TOOL_UNAVAILABLE"}
+        return "MCP connection or query failed. Check the demo database and runtime. This does not mean that no rooms are available.", [], {"code": "TOOL_UNAVAILABLE"}
 
 
 async def query_policy(query):
@@ -49,34 +50,34 @@ def build_ui():
     now = now_local()
     friday = now.date() + timedelta(days=(4 - now.weekday()) % 7)
     with gr.Blocks(title="Campus Venue Assistant") as demo:
-        gr.Markdown("# 校园场地查询助手\nBSAI408 · OpenAI Agents SDK + MCP · Proposal 原型")
-        gr.Markdown(f"**模拟数据 / 只读模式 / 无需 API Key**　时间基准：{now.isoformat()}\n\n本页以结构化表单验证 SDK MCP 连接与查询，不调用语言模型。")
+        gr.Markdown("# Campus Venue Assistant\nBSAI408 · OpenAI Agents SDK + MCP · Proposal prototype")
+        gr.Markdown(f"**Simulated data / Read-only mode / No API key required**\n\nReference time: {now.isoformat()}\n\nThis form demonstrates the SDK MCP connection and room queries. It does not call a language model.")
         with gr.Row():
             with gr.Column(scale=1):
-                day = gr.Textbox(label="日期 YYYY-MM-DD", value=friday.isoformat())
+                day = gr.Textbox(label="Date (YYYY-MM-DD)", value=friday.isoformat())
                 with gr.Row():
-                    start = gr.Dropdown([f"{h:02}:{m:02}" for h in range(8,22) for m in (0,30)], value="15:30", label="最早开始")
-                    end = gr.Dropdown([f"{h:02}:{m:02}" for h in range(8,22) for m in (0,30)] + ["22:00"], value="19:30", label="最晚结束")
-                participants = gr.Slider(1,100,value=6,step=1,label="人数（硬约束）")
-                duration = gr.Dropdown([30,60,90,120],value=120,label="时长（分钟）")
-                equipment = gr.CheckboxGroup(["projector","whiteboard","video_conference"], value=["projector"], label="必需设备（不选表示无要求）")
-                required = gr.Dropdown(["不限","B","C"],value="不限",label="必须楼栋（硬约束）")
-                preferred = gr.Dropdown(["无偏好","B","C"],value="C",label="偏好楼栋（只影响排序）")
-                submit = gr.Button("查询可用场地", variant="primary")
+                    start = gr.Dropdown([f"{h:02}:{m:02}" for h in range(8,22) for m in (0,30)], value="15:30", label="Earliest start")
+                    end = gr.Dropdown([f"{h:02}:{m:02}" for h in range(8,22) for m in (0,30)] + ["22:00"], value="19:30", label="Latest end")
+                participants = gr.Slider(1,100,value=6,step=1,label="Participants (required)")
+                duration = gr.Dropdown([30,60,90,120],value=120,label="Duration (minutes)")
+                equipment = gr.CheckboxGroup([(label, value) for value, label in EQUIPMENT_LABELS.items()], value=["projector"], label="Required equipment (leave empty for none)")
+                required = gr.Dropdown(["Any building","B","C"],value="Any building",label="Required building (hard constraint)")
+                preferred = gr.Dropdown(["No preference","B","C"],value="C",label="Preferred building (ranking only)")
+                submit = gr.Button("Find available rooms", variant="primary")
             with gr.Column(scale=2):
-                status = gr.Textbox(label="查询状态",interactive=False)
-                table = gr.Dataframe(headers=HEADERS,interactive=False,label="候选房间时段")
-                with gr.Accordion("MCP 真实返回与筛选依据",open=False):
+                status = gr.Textbox(label="Query status",interactive=False)
+                table = gr.Dataframe(headers=HEADERS,interactive=False,label="Available room slots")
+                with gr.Accordion("MCP response and filtering details",open=False):
                     receipt = gr.JSON()
         submit.click(query_rooms, [day,start,end,duration,participants,equipment,required,preferred], [status,table,receipt])
-        with gr.Accordion("模拟规则检索（关键词基线）",open=False):
-            policy_query = gr.Textbox(value="时长和投影设备要求",label="规则问题")
-            policy_button = gr.Button("检索条款")
+        with gr.Accordion("Simulated policy search (keyword baseline)",open=False):
+            policy_query = gr.Textbox(value="Duration and projector requirements",label="Policy question")
+            policy_button = gr.Button("Search policies")
             policy_result = gr.JSON()
             policy_button.click(query_policy,[policy_query],[policy_result])
-        gr.Markdown("当前不提供预约、取消或学校系统连接。自然语言 Agent 入口已预留，真实模型效果尚未验证。")
+        gr.Markdown("Booking, cancellation and university system integration are not available. A separate natural-language agent entry point exists, but real-model performance has not been validated.")
     return demo
 
 
 if __name__ == "__main__":
-    build_ui().launch(server_name="127.0.0.1", share=False, inbrowser=False)
+    build_ui().launch(server_name="127.0.0.1", share=False, inbrowser=False, footer_links=[])

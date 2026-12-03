@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   test:
-    name: Read-only prototype (${{ matrix.os }})
+    name: Campus venue assistant (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
@@ -51,5 +51,7 @@ jobs:
         run: uv run --locked python -m scripts.seed --base-date 2026-10-20
       - name: Verify SDK and MCP subprocess integration
         run: uv run --locked python -m scripts.smoke
+      - name: Verify booking, conflict recovery and cancellation (no model calls)
+        run: uv run --locked python -m scripts.check_booking
       - name: Compile Python modules
-        run: uv run --locked python -m compileall -q app agent_layer domain mcp_server storage scripts
+        run: uv run --locked python -m compileall -q app agent_layer domain mcp_server storage scripts evals

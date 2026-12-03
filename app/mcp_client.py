@@ -18,11 +18,11 @@ class Envelope(BaseModel):
     meta: dict
 
 
-def server_connection():
+def server_connection(*, booking=False):
     env = {k: os.environ[k] for k in ("CAMPUS_DB", "CAMPUS_NOW") if os.environ.get(k)}
     env.update({"PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
-    return MCPServerStdio(name="campus-readonly", params={
-        "command": sys.executable, "args": ["-m", "mcp_server.server"], "cwd": str(ROOT), "env": env,
+    return MCPServerStdio(name="campus-booking" if booking else "campus-readonly", params={
+        "command": sys.executable, "args": ["-m", "mcp_server.booking_server" if booking else "mcp_server.server"], "cwd": str(ROOT), "env": env,
     }, client_session_timeout_seconds=10, cache_tools_list=True)
 
 
@@ -41,6 +41,6 @@ def decode_result(result):
     return decoded.model_dump()
 
 
-async def call_tool(name, arguments):
-    async with server_connection() as server:
+async def call_tool(name, arguments, *, booking=False):
+    async with server_connection(booking=booking) as server:
         return decode_result(await server.call_tool(name, arguments))

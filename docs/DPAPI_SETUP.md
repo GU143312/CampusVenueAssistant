@@ -1,5 +1,7 @@
 # Windows API配置
 
+2026-12-03 更新：配置现已同时保存供应商、模型与密钥。当前预约入口使用 DeepSeek；执行 `set --provider deepseek`，或在设置 `DEEPSEEK_API_KEY`、`AGENT_MODEL` 后执行 `set --provider deepseek --from-env`。旧版配置视为 OpenAI；默认不带 `--provider` 的命令仍表示 OpenAI。不同供应商的密钥不会互相回退。以下 OpenAI 示例是保留的另一供应商配置方法；当前 DeepSeek 用户不要直接覆盖配置。最新预约运行与验收见 README。
+
 ## 首次配置
 
 在项目目录打开自己的PowerShell，运行以下命令。需要现有虚拟环境；新克隆先执行`uv sync --locked`。

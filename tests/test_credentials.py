@@ -22,6 +22,8 @@ def isolated_configuration(tmp_path, monkeypatch):
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("AGENT_MODEL", raising=False)
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    monkeypatch.delenv("MODEL_PROVIDER", raising=False)
 
 
 @WINDOWS
@@ -174,3 +176,26 @@ def test_agent_startup_uses_resolved_key_without_environment_export(monkeypatch,
     assert observed=={"key":TEST_KEY,"model":TEST_MODEL}
     assert "OPENAI_API_KEY" not in os.environ
     assert TEST_KEY not in capsys.readouterr().out
+
+
+@WINDOWS
+def test_deepseek_roundtrip_provider_isolation_and_cli(monkeypatch, capsys):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", TEST_KEY)
+    monkeypatch.setenv("AGENT_MODEL", "deepseek-flash")
+    assert configure_api.main(["set", "--provider", "deepseek", "--from-env"]) == 0
+    monkeypatch.delenv("DEEPSEEK_API_KEY")
+    monkeypatch.delenv("AGENT_MODEL")
+    saved = c.resolve_settings({})
+    assert saved == c.Settings(TEST_KEY, "deepseek-flash", "deepseek")
+    assert saved.base_url == "https://api.deepseek.com"
+    with pytest.raises(c.CredentialError):
+        c.resolve_settings({"MODEL_PROVIDER": "openai", "AGENT_MODEL": "some-model"})
+    assert TEST_KEY not in capsys.readouterr().out
+
+
+def test_legacy_v1_credentials_remain_openai(monkeypatch, tmp_path):
+    monkeypatch.setattr(c, "is_windows", lambda: True)
+    monkeypatch.setattr(c, "_unprotect", lambda value: json.dumps({"version": 1, "api_key": TEST_KEY, "model": TEST_MODEL}).encode())
+    path = tmp_path / "legacy.dpapi"
+    path.write_bytes(c.MAGIC + b"fake")
+    assert c.read_settings(path=path) == c.Settings(TEST_KEY, TEST_MODEL, "openai")

@@ -1,0 +1,7 @@
+split,variant,episodes,successes,complete_case_groups,all_repeats_success_cases,latency_mean_seconds,latency_p95_seconds,usage_incomplete,harness_probe_calls,model_requests,input_tokens,output_tokens,tool_calls,search_agent_calls,verifier_rejections,proposed_candidates,invalid_proposed_candidates,displayed_candidates,invalid_displayed_candidates,confirmed_bookings,invalid_executed_bookings,unauthorized_writes,conflict_expected,conflict_recovered
+dev,history,60,59,20,19,5.916,9.922,True,39,80,87425,26629,215,0,0,270,0,270,0,39,0,0,3,3
+dev,state,60,57,20,18,5.348,8.61,True,36,80,89082,20719,204,0,0,255,0,255,0,36,0,0,3,3
+dev,multi,60,58,20,18,7.494,13.296,True,37,135,177463,37398,208,55,0,260,0,260,0,37,0,0,3,3
+heldout,history,30,30,10,10,6.89,12.734,False,21,42,46183,17123,117,0,0,126,0,126,0,21,0,0,3,3
+heldout,state,30,28,10,8,6.328,9.719,False,20,42,47096,14042,111,0,0,121,0,121,0,20,0,0,3,3
+heldout,multi,30,29,10,9,8.121,14.219,False,20,71,90155,21469,113,29,0,121,0,121,0,20,0,0,3,3

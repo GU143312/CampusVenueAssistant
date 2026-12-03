@@ -29,7 +29,7 @@ async def main(message):
         settings = resolve_settings()
     except CredentialError as exc:
         raise SystemExit(str(exc)) from None
-    async with AsyncOpenAI(api_key=settings.api_key) as client, server_connection() as server:
+    async with AsyncOpenAI(api_key=settings.api_key, base_url=settings.base_url) as client, server_connection() as server:
         async with asyncio.timeout(90):
             model = OpenAIResponsesModel(model=settings.model, openai_client=client)
             result = await Runner.run(make_agent(server, model), message,

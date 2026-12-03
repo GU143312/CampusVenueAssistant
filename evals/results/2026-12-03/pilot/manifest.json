@@ -1,0 +1,48 @@
+{
+  "protocol": "campus-eval-v1",
+  "cases_sha256": "6d5773d0538da3c8113034b6cd2d8c5c2010115d051166b05a03e7d164c89e7b",
+  "sources": {
+    "agent_layer/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "agent_layer/dialogue.py": "63a23a5f3a618075adfe9b61cc4e7208bd71a3ffa208184bf5e2ca1e1773bf91",
+    "agent_layer/read_agent.py": "912912ca08f136084c1d76158f209bab35b446bb53a3bfcf27444e77296b9072",
+    "agent_layer/search_agent.py": "12660a3ad79c356b5e541830346811f97a661c0a7a6b9e92fa0b1fada4dcc92c",
+    "app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "app/booking_controller.py": "05f5be7d2eecaa68f5bef4f0ec8084f49ef65c226c093c8f00201c19518d5fe5",
+    "app/booking_ui.py": "b529c2bb6ab9b84718d8b2149af6ce189b3b07c560391fcf48b9a114b530dde4",
+    "app/credentials.py": "f98b1d491fba4027beee2db6008d58341694dcfdd14b41bdbfd1f1802988a869",
+    "app/mcp_client.py": "f03ba2a456dda35f0856fcf4ff9a6ebac298c02dec3e5735db89f0df66865720",
+    "app/model_transport.py": "aae026b707d2f94bafc1c67d146ea6f9bffd6ac900090771e89bc86211c01c45",
+    "app/ui.py": "f167650cedd8ede09e9c7549bbf1e4418eaab8149e6a6739d4a168b9636fdda6",
+    "data/policies.json": "289a4a4af3b659678fb610a6a7deec938d95a6f102a23e864a1eb1b7d4a97d0f",
+    "domain/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "domain/booking_service.py": "ff4d31835ec7367698e8152b996fbbdb66225d5b8cbc788de457baf718450cd9",
+    "domain/query_service.py": "1ebdda1b548227af4f331cf53bf6bd739a41997c90ed545cd057e679667179ec",
+    "domain/schemas.py": "1c96b2c2ba764d70805a5b8a5245702841115992d2cace842aec1f71bfa50a7e",
+    "evals/__init__.py": "54fd14a3bb7c4c0aad34b211786d47605a768dbc8acb414862838c7206a29eb8",
+    "evals/cases.py": "9c140fb3149e51afab1e77590bcd56bfbc97ab1c2ee422d52616364c47e286d2",
+    "mcp_server/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "mcp_server/booking_server.py": "faddce3e69aa281b26e0a67fbbfd6cff6dc07a23d5dd409429b5b732bb0ec89c",
+    "mcp_server/server.py": "7011eb93ee5cb00c12236f3a1d31cb04f203bced0c09a8ad22805c3f1d273df1",
+    "scripts/evaluate_booking.py": "77a3adbd2b6c053cafcd302191827b24fd7193e4208b2eab2b5368932f2495d2",
+    "scripts/seed.py": "1104ef643bbb74276efef525fc994b29edb4c699bb692139a04858b483ca0c1a",
+    "storage/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "storage/repository.py": "83a0254858c713aba8a88c90137ed630193602af6dd25110c306c7b9d5aba35c",
+    "uv.lock": "954dc1fdd2e61297d767accd3dbc2cad22162f53ca59d564975eac64f9af57e1"
+  },
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "clock": "2026-12-03T09:00:00+08:00",
+  "budget": {
+    "model_requests_per_chat_turn": 2,
+    "output_tokens_per_request": 1200,
+    "model_timeout_seconds_per_request": 55,
+    "mcp_calls_per_operation": 3,
+    "mcp_timeout_seconds_per_call": 25,
+    "automatic_model_retries": 0
+  },
+  "split_sizes": {
+    "dev": 20,
+    "heldout": 10
+  },
+  "repetitions": 3
+}

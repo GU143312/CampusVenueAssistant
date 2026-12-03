@@ -2,6 +2,7 @@
 import argparse
 import json
 import sqlite3
+from contextlib import closing
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -29,7 +30,7 @@ def seed(path: Path, base_date: date, reset=False):
         ("C304", "C", 10, 1, 1, ["projector"]),
         ("C305", "C", 4, 1, 0, ["projector"]),
     ]
-    with sqlite3.connect(path) as con:
+    with closing(sqlite3.connect(path)) as con, con:
         con.executescript("""
         DROP TABLE IF EXISTS bookings;
         DROP TABLE IF EXISTS rooms;
