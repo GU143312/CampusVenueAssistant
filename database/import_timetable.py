@@ -41,6 +41,56 @@ def clock(value):
     return value
 
 
+def lesson_start(day, start):
+    if isinstance(day, datetime):
+        day = day.date()
+    if not isinstance(day, date) or not FIRST_DAY <= day < FIRST_DAY + timedelta(
+        days=14
+    ):
+        raise ValueError(
+            f"Class change requires a date in the two teaching weeks: {day!r}"
+        )
+    return datetime.combine(day, clock(start))
+
+
+def apply_class_changes(sheet, classes, rooms):
+    """Resolve all sources against the original grid so even a room swap is order independent."""
+    originals = {(e["room_id"], e["start_at"]): e for e in classes}
+    if len(originals) != len(classes):
+        raise ValueError("Duplicate class in weekly timetable")
+    moved = set()
+    for day, rid, start, new_day, new_room, new_start in records(
+        sheet,
+        [
+            "Original date",
+            "Original room",
+            "Original start",
+            "New date",
+            "New room",
+            "New start",
+        ],
+    ):
+        key = rid, lesson_start(day, start).isoformat()
+        if key not in originals or key in moved:
+            raise ValueError(f"Missing or already moved weekly class: {key}")
+        replacement = lesson_start(new_day, new_start)
+        finish = replacement + timedelta(minutes=170)
+        if (
+            new_room not in rooms
+            or replacement.time() < time(8)
+            or finish.date() != replacement.date()
+            or finish.time() > time(22)
+            or (new_room, replacement.isoformat()) == key
+        ):
+            raise ValueError(f"Invalid class change for {key}")
+        originals[key].update(
+            room_id=new_room,
+            start_at=replacement.isoformat(),
+            end_at=finish.isoformat(),
+        )
+        moved.add(key)
+
+
 def compile_seed(path):
     wb = load_workbook(path, read_only=True, data_only=False)
     rooms, events = {}, []
@@ -121,6 +171,8 @@ def compile_seed(path):
                     raise ValueError(f"Expected a 170-minute Class in {rid}")
                 for offset in (weekday, weekday + 7):
                     add(FIRST_DAY + timedelta(days=offset), rid, start, end, "Class")
+        if "Class changes" in wb.sheetnames:
+            apply_class_changes(wb["Class changes"], events, rooms)
         for day, rid, start, end, kind, seats in records(
             wb["Dated events"], ["Date", "Room", "From", "Until", "Event", "Seats used"]
         ):

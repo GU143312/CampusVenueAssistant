@@ -9,6 +9,7 @@ Open [Campus Timetable.xlsx](<seed/Campus Timetable.xlsx>). The workbook is the 
 | Sheet | What to edit |
 | --- | --- |
 | Weekly classes | Find a room and time block. Enter **Class** on each teaching day or clear the cell. A mark applies to both weeks. A regular class occupies all 170 minutes including both breaks. |
+| Class changes | Enter the original date, room and start, then the replacement date, room and start. Each row moves one 170-minute class. The original slot is released only on the specified date. |
 | Dated events | Add one dated row for a meeting, maintenance, cleaning, closure, school event or shared study. Use the actual start and end times. Only shared study takes a seat count. |
 | Rooms | Set capacity, access, socket details and equipment. Socket information is advisory. Projector and whiteboard are editable demo assumptions. |
 | Demo cases | Read the expected outcomes for the original timetable. Review these examples after changing the data. |
