@@ -3,7 +3,7 @@ import argparse
 import asyncio
 import json
 
-from agents import Agent, Runner, RunConfig, OpenAIResponsesModel
+from agents import Agent, Runner, RunConfig, OpenAIResponsesModel, OpenAIChatCompletionsModel
 from openai import AsyncOpenAI
 
 from app.mcp_client import server_connection
@@ -29,9 +29,10 @@ async def main(message):
         settings = resolve_settings()
     except CredentialError as exc:
         raise SystemExit(str(exc)) from None
-    async with AsyncOpenAI(api_key=settings.api_key) as client, server_connection() as server:
+    async with AsyncOpenAI(api_key=settings.api_key, base_url=settings.base_url) as client, server_connection() as server:
         async with asyncio.timeout(90):
-            model = OpenAIResponsesModel(model=settings.model, openai_client=client)
+            model_class = OpenAIChatCompletionsModel if settings.provider=="deepseek" else OpenAIResponsesModel
+            model = model_class(model=settings.model, openai_client=client)
             result = await Runner.run(make_agent(server, model), message,
                 max_turns=8, run_config=RunConfig(tracing_disabled=True))
         # Receipts are shown independently of the model narrative for inspection.

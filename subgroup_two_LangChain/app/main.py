@@ -49,7 +49,19 @@ async def authorization_handler(_: Request, exc: AuthorizationError) -> JSONResp
 
 @app.get("/", include_in_schema=False)
 async def index() -> FileResponse:
+    from hybrid_api import page
+    return page()
+
+
+@app.get("/legacy", include_in_schema=False)
+async def legacy_index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
+
+
+from app.hybrid import execute as hybrid_execute
+from hybrid_api import install as install_hybrid
+from hybrid_model import ENABLED as HYBRID_MODEL_ENABLED
+install_hybrid(app, hybrid_execute, "langchain", HYBRID_MODEL_ENABLED)
 
 
 @app.get("/api/health")

@@ -18,3 +18,4 @@ __pycache__/
 # Local agent index and verification output
 .serena/
 work/
+node_modules/

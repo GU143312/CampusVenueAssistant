@@ -44,5 +44,5 @@ def decode_result(result):
 
 
 async def call_tool(name, arguments):
-    async with server_connection(booking=name in {"prepare_booking", "confirm_booking", "list_user_bookings", "prepare_cancel", "invalidate_actions"}) as server:
+    async with server_connection(booking=name in {"prepare_booking", "confirm_booking", "list_user_bookings", "prepare_cancel", "invalidate_actions", "hybrid_workflow"}) as server:
         return decode_result(await server.call_tool(name, arguments))

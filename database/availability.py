@@ -25,6 +25,10 @@ def search(
     flexible=True,
     origin=None,
     lift_only=False,
+    room_filter=None,
+    duration_mode="window",
+    allow_split=True,
+    candidate_filter=None,
 ):
     """Times are local naive datetimes. Return alternatives only if no single room fits."""
     rules = POLICY["rules"]
@@ -98,6 +102,8 @@ def search(
             if building and room["building"] != building
             else "room"
             if room_id and room_id != room["room_id"]
+            else "additional_requirements"
+            if room_filter is not None and not room_filter(room)
             else None
         )
         if reason:
@@ -122,7 +128,9 @@ def search(
                     t = start
                     while t + period <= cursor:
                         if flexible or t == first:
-                            full.append(offer([leg(room, t, t + period)], "full"))
+                            candidate = offer([leg(room, t, t + period)], "full")
+                            if candidate_filter is None or candidate_filter(candidate):
+                                full.append(candidate)
                         t += STEP
                 start = None
             cursor += STEP
@@ -134,14 +142,16 @@ def search(
         if not flexible and start != first:
             continue
         options.append(offer([leg(room, start, min(end, start + period))], "partial"))
+        if not allow_split:
+            continue
         for other, second_start, second_end in windows:
             if (
                 other["room_id"] == room["room_id"]
                 or second_end <= end
-                or second_start >= start + period
+                or second_start >= (last if duration_mode == "net" else start + period)
             ):
                 continue
-            first_end = min(end, start + period - MINIMUM - STEP)
+            first_end = min(end, start + period - MINIMUM - (timedelta(0) if duration_mode == "net" else STEP))
             while first_end >= start + MINIMUM:
                 move = timedelta(
                     minutes=transfer_minutes(
@@ -149,7 +159,7 @@ def search(
                     )
                 )
                 resume = max(first_end + move, second_start)
-                finish = min(second_end, start + period)
+                finish = min(second_end, last, resume + period - (first_end-start)) if duration_mode == "net" else min(second_end, start + period)
                 if finish - resume >= MINIMUM:
                     options.append(
                         offer(

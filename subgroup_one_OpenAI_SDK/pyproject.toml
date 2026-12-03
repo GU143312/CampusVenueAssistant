@@ -8,6 +8,8 @@ dependencies = [
     "mcp>=1.26,<2",
     "pydantic",
     "gradio",
+    "fastapi>=0.116,<1",
+    "uvicorn>=0.35,<1",
     "tzdata",
     "pywin32>=312 ; sys_platform == 'win32'",
 ]

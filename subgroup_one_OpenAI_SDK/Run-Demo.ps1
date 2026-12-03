@@ -10,4 +10,4 @@ if ($env:CAMPUS_DB) { $dbArgs = @('--db', $env:CAMPUS_DB) }
 & $pythonExe ../database/campus_dataset.py @dbArgs
 if ($LASTEXITCODE -ne 0) { throw 'Dataset initialization failed' }
 Write-Host 'Open the local URL printed below. Ctrl+C stops the demo. See CAMPUS_NOW for the demo clock.'
-& $pythonExe -m app.ui
+& $pythonExe -m uvicorn app.hybrid_api:app --host 127.0.0.1 --port 7860

@@ -20,6 +20,11 @@ class CredentialError(RuntimeError):
 class Settings:
     api_key: str = field(repr=False)
     model: str
+    provider: str = "openai"
+
+    @property
+    def base_url(self):
+        return {"openai":"https://api.openai.com/v1","deepseek":"https://api.deepseek.com"}[self.provider]
 
 
 def is_windows():
@@ -39,13 +44,15 @@ def credential_path():
     return Path(base) / "CampusVenueAssistant" / "credentials.dpapi"
 
 
-def _validate(api_key, model):
+def _validate(api_key, model, provider="openai"):
+    if provider not in ("openai","deepseek"):
+        raise CredentialError("Provider must be openai or deepseek.")
     for name, value, maximum in (("API key", api_key, 8192), ("model ID", model, 256)):
         if not isinstance(value, str) or not value.strip() or len(value) > maximum or any(ord(c) < 32 for c in value):
             raise CredentialError(f"Provide a non-empty, single-line {name}.")
     if any(c.isspace() for c in api_key.strip()) or any(c.isspace() for c in model.strip()):
         raise CredentialError("API key and model ID cannot contain whitespace.")
-    return Settings(api_key.strip(), model.strip())
+    return Settings(api_key.strip(), model.strip(), provider)
 
 
 def _protect(plaintext):
@@ -85,10 +92,10 @@ def _restrict_to_current_user(path):
         None, None, acl, None)
 
 
-def save_settings(api_key, model, *, path=None):
+def save_settings(api_key, model, *, provider="openai", path=None):
     _require_windows()
-    settings = _validate(api_key, model)
-    payload = json.dumps({"version": 1, "api_key": settings.api_key, "model": settings.model}).encode("utf-8")
+    settings = _validate(api_key, model, provider)
+    payload = json.dumps({"version": 2, "api_key": settings.api_key, "model": settings.model,"provider":settings.provider}).encode("utf-8")
     encrypted = MAGIC + _protect(payload)
     target = Path(path) if path is not None else credential_path()
     temporary = None
@@ -127,24 +134,30 @@ def read_settings(*, path=None):
     plaintext = _unprotect(data[len(MAGIC):])
     try:
         payload = json.loads(plaintext)
-        if not isinstance(payload, dict) or set(payload) != {"version", "api_key", "model"} or type(payload["version"]) is not int or payload["version"] != 1:
+        expected = {1:{"version","api_key","model"},2:{"version","api_key","model","provider"}}
+        if not isinstance(payload, dict) or type(payload.get("version")) is not int or payload["version"] not in expected or set(payload) != expected[payload["version"]]:
             raise ValueError
-        return _validate(payload["api_key"], payload["model"])
+        return _validate(payload["api_key"], payload["model"],payload.get("provider","openai"))
     except (ValueError, TypeError, CredentialError):
         raise CredentialError("Decrypted configuration has an unsupported or invalid format. Save it again.") from None
 
 
 def resolve_settings(environ: Mapping[str, str] | None = None, *, path=None):
     env = os.environ if environ is None else environ
-    key, model = env.get("OPENAI_API_KEY", ""), env.get("AGENT_MODEL", "")
+    provider = env.get("MODEL_PROVIDER") or ("deepseek" if env.get("DEEPSEEK_API_KEY") else "openai" if env.get("OPENAI_API_KEY") else None)
+    if provider and provider not in ("openai","deepseek"):
+        raise CredentialError("Provider must be openai or deepseek.")
+    key, model = env.get("DEEPSEEK_API_KEY" if provider=="deepseek" else "OPENAI_API_KEY", ""), env.get("AGENT_MODEL", "")
     if key and model:
-        return _validate(key, model)
+        return _validate(key, model, provider or "openai")
     saved = read_settings(path=path) if is_windows() else None
-    key = key or (saved.api_key if saved else "")
-    model = model or (saved.model if saved else "")
+    provider = provider or (saved.provider if saved else "openai")
+    compatible = saved is not None and saved.provider == provider
+    key = key or (saved.api_key if compatible else "")
+    model = model or (saved.model if compatible else "")
     if not key or not model:
         raise CredentialError("Configure API key and model: python -m scripts.configure_api set (Windows), or set OPENAI_API_KEY and AGENT_MODEL.")
-    return _validate(key, model)
+    return _validate(key, model, provider)
 
 
 def delete_settings(*, path=None):

@@ -1,13 +1,15 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>校园场地助手 · 共同入口</title>
-<style>
-body{margin:0;background:#f3f5f8;color:#203047;font:17px/1.7 system-ui,sans-serif}main{max-width:950px;margin:8vh auto;padding:28px}h1{font-size:36px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}article{background:white;border:1px solid #d9e2ed;border-radius:16px;padding:28px}a{display:inline-block;background:#174d83;color:white;text-decoration:none;padding:12px 22px;border-radius:8px}small{color:#536477}code{background:#e2e9f0;padding:3px}li{margin:8px 0}
-</style>
-<main><small>Agentic AI · 校园场地预约</small><h1>同一份课表，两条技术路线</h1>
-<p>查询可用场地、查看整日课表、确认预约、查看和取消自己的预约。任何预约或取消均需明确确认。</p>
-<section><article><h2>OpenAI Agents SDK + MCP</h2><p>结构化表单入口：明确填写用途、人数、时间及位置，核对方案后确认。</p><a href="http://127.0.0.1:7860/" target="_blank" rel="noopener">进入表单预约</a></article>
-<article><h2>LangChain + MCP</h2><p>对话入口：描述需求，补充缺失条件，核对候选方案后确认。</p><a href="http://127.0.0.1:8000/" target="_blank" rel="noopener">进入对话预约</a></article></section>
-<h2>共同演示起点</h2><p><code>12月7日18:30–19:00，2人自习30分钟，只看B101。</code></p>
-<ul><li>固定课表覆盖 2026-12-07 至 2026-12-20；两边共享本机数据库，先预约的一边会改变另一边余位。</li><li>普通查询不限房间，用途须明确选择或说明。B101 是可选示例。</li><li>确认前不占座。冲突后需要重新确认。取消分段方案会取消它的全部分段。</li><li>两边的演示用户身份独立；统一入口不代表统一登录。可用场地应按相同条件比较，推荐排序可以不同。</li></ul>
-<small>退出启动终端会同时停止两个服务。</small></main></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf9f6" />
+    <title>校园空间 · 预约助手</title>
+    <script type="module" crossorigin src="/app/assets/index-DlGRcIMU.js"></script>
+    <link rel="stylesheet" crossorigin href="/app/assets/index-BCIdtc_y.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>需求清单需要启用 JavaScript。</noscript>
+  </body>
+</html>

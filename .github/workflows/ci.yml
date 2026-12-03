@@ -65,6 +65,30 @@ jobs:
       - name: Verify cross-project booking, cancellation and schedules
         working-directory: .
         run: python evaluation/verify_shared.py
-      - name: Compile shared modules
+      - name: Verify common hybrid dialogue through both frameworks
+        working-directory: .
+        run: python evaluation/verify_hybrid.py
+      - name: Compile shared and hybrid modules
         working-directory: .
         run: python -m compileall -q database scripts subgroup_two_LangChain/app
+
+  frontend:
+    name: Frontend source and reproducible build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Check committed browser assets match source
+        run: git diff --exit-code -- ../web/app ../web/index.html

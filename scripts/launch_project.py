@@ -29,7 +29,7 @@ def launch(no_browser=False, smoke=False):
     db = env.get("CAMPUS_DB") or str(ROOT / "database/local/campus-v2.sqlite")
     env["CAMPUS_DB"] = env["AGENT_DB_PATH"] = str(Path(db).resolve())
     subprocess.run([executables[0], ROOT / "database/campus_dataset.py", "--db", env["CAMPUS_DB"]], env=env, check=True)
-    commands = [[executables[0], "-m", "app.ui"], [executables[1], "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000"]]
+    commands = [[executables[0], "-m", "uvicorn", "app.hybrid_api:app", "--host", "127.0.0.1", "--port", "7860"], [executables[1], "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000"]]
     children = []
     server = None
     try:
@@ -54,7 +54,7 @@ def launch(no_browser=False, smoke=False):
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
             with urllib.request.urlopen("http://127.0.0.1:8080/") as response:
-                assert response.status == 200 and "OpenAI" in response.read().decode()
+                assert response.status == 200 and "校园空间" in response.read().decode()
             server.shutdown()
             print("PASS: both app pages and shared portal returned HTTP 200", flush=True)
         else:

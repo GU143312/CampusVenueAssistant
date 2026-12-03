@@ -60,7 +60,7 @@ def journey(source, dest, departure, lift_only=False):
         return code[0], int(code[1]) if len(code) > 1 else 1, False
 
     a, af, library = point(source)
-    b, bf, _ = point(dest)
+    b, bf, dest_library = point(dest)
     minute = departure.hour * 60 + departure.minute
     peak = any(t - 15 <= minute <= t for t in (530, 540, 750, 930, 1140)) or any(
         t <= minute <= t + 15 for t in (700, 710, 920, 1100, 1310)
@@ -78,7 +78,7 @@ def journey(source, dest, departure, lift_only=False):
         lift = wait + 5 * (high - low)
         return lift if lift_only else min(stairs, lift)
 
-    if a == b and not library:
+    if a == b and library == dest_library:
         seconds = vertical(a, min(af, bf), max(af, bf))
     else:
         ground = 80 if a == b else (120 if "N" in (a, b) and "O" not in (a, b) else 60)
@@ -91,7 +91,7 @@ def transfer_minutes(source, dest, departure, lift_only=False):
     return max(15, 15 * ceil((travel + 2) / 15))
 
 
-def reserve(path, user_id, legs, purpose, seats, request_id, now, *, equipment=(), connection=None):
+def reserve(path, user_id, legs, purpose, seats, request_id, now, *, equipment=(), connection=None, lift_only=False):
     """Revalidate every leg under one SQLite writer lock. Replay by immutable request key."""
     from campus_dataset import POLICY
 
@@ -177,7 +177,7 @@ def reserve(path, user_id, legs, purpose, seats, request_id, now, *, equipment=(
                         or rid == last_room
                         or start
                         < last_end
-                        + timedelta(minutes=transfer_minutes(last_room, rid, last_end))
+                        + timedelta(minutes=transfer_minutes(last_room, rid, last_end, lift_only))
                     ):
                         raise ValueError("Insufficient transfer time between rooms")
                 previous = rid, end

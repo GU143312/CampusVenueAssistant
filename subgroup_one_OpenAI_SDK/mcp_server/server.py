@@ -36,6 +36,30 @@ if os.environ.get("CAMPUS_CONFIRM_TOOL") == "1":
     from domain.booking_service import BookingService
 
     @mcp.tool()
+    def hybrid_workflow(operation: str, arguments: dict) -> dict:
+        """Trusted UI only. Versioned dialogue, edits, and explicit confirmation."""
+        from hybrid_service import HybridService
+        from hybrid_contract import MessageRequest, EditRequest, ConfirmRequest, Extraction
+        if operation not in ("snapshot", "turn", "edit", "confirm", "begin_extraction"):
+            return envelope(code="INVALID_ARGUMENT",message="不支持的操作")
+        try:
+            arguments = dict(arguments)
+            proposal = arguments.pop("proposal", None)
+            failed = arguments.pop("extraction_error", False)
+            if operation != "snapshot":
+                schema = {"turn":MessageRequest,"begin_extraction":MessageRequest,"edit":EditRequest,"confirm":ConfirmRequest}[operation]
+                arguments = schema.model_validate(arguments).model_dump()
+            elif set(arguments) != {"session_id","user_id"}:
+                raise ValueError("缺少会话标识")
+            if operation == "turn":
+                arguments.update(proposal=Extraction.model_validate(proposal).model_dump() if proposal else None,extraction_error=bool(failed))
+            return envelope(getattr(HybridService(database_path(),"sdk"),operation)(**arguments))
+        except PermissionError:
+            return envelope(code="FORBIDDEN",message="操作不属于当前会话或用户")
+        except ValueError as exc:
+            return envelope(code="INVALID_ARGUMENT",message=str(exc)[:240])
+
+    @mcp.tool()
     def prepare_booking(request: SearchRequest, session_id: str, user_id: str) -> dict:
         return BookingService().prepare_booking(request.model_dump(mode="json"), session_id, user_id)
 
