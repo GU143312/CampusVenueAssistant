@@ -16,4 +16,4 @@
 
 最新共享功能、统一入口和验证边界见 [功能对齐表](FUNCTION_ALIGNMENT.md)。
 
-下一阶段的[混合交互约定（讨论稿 v0.1）](HYBRID_INTERACTION_AGREEMENT.md)供组员确认后实施，另有可转发的 [Word 版本](agreements/校园预约助手_混合交互约定_讨论稿_v0.1.docx)。讨论稿中的验收场景不是已完成结果。
+下一阶段的[混合交互约定（讨论稿 v0.2）](HYBRID_INTERACTION_AGREEMENT.md)供组员确认后实施，另有可转发的 [Word 版本](agreements/校园预约助手_混合交互约定_讨论稿_v0.2.docx)。讨论稿中的验收场景不是已完成结果。
