@@ -31,32 +31,30 @@ def get_room_schedule(room_id: str, date_local: str) -> dict:
     return QueryService().schedule(room_id, date_local)
 
 
-# The optional language-model client only connects to the read-only tool set.
+# The language-model connection remains read-only. These tools are UI-only.
 if os.environ.get("CAMPUS_CONFIRM_TOOL") == "1":
+    from domain.booking_service import BookingService
+
     @mcp.tool()
-    def confirm_booking(request: SearchRequest, candidate_id: str, user_id: str, request_id: str, legs: list[dict]) -> dict:
-        """Commit the exact candidate explicitly selected in the form."""
-        try:
-            from contextlib import closing
-            from storage.repository import connect_readonly
-            with closing(connect_readonly()) as con:
-                replay = con.execute("SELECT 1 FROM bookings WHERE plan_id=? AND user_id=?",(request_id,user_id)).fetchone()
-            if not replay:
-                result = QueryService().search(request.model_dump(mode="json"))
-                if not result["ok"]:
-                    return result
-                keys = ("room_id","start_at","end_at")
-                candidate = next((c for c in result["data"]["candidates"] if
-                    c["candidate_id"]==candidate_id and [{k:l[k] for k in keys} for l in c["legs"]] == legs),None)
-                if candidate is None:
-                    return envelope(code="CONFLICT",message="所选时段已变化，请重新查询。")
-            bookings, duplicate = campus_dataset.reserve(database_path(),user_id,legs,request.purpose,
-                request.participants,request_id,campus_dataset.scenario_now(),equipment=request.required_equipment)
-            return envelope({"bookings":bookings,"replayed":duplicate})
-        except (ValueError,KeyError) as exc:
-            return envelope(code="CONFLICT",message=str(exc))
+    def prepare_booking(request: SearchRequest, session_id: str, user_id: str) -> dict:
+        return BookingService().prepare_booking(request.model_dump(mode="json"), session_id, user_id)
+
+    @mcp.tool()
+    def confirm_booking(action_id: str, session_id: str, user_id: str, candidate_id: str | None = None) -> dict:
+        return BookingService().confirm(action_id, session_id, user_id, candidate_id)
+
+    @mcp.tool(annotations=READ)
+    def list_user_bookings(user_id: str) -> dict:
+        return BookingService().list_bookings(user_id)
+
+    @mcp.tool()
+    def prepare_cancel(booking_id: str, session_id: str, user_id: str) -> dict:
+        return BookingService().prepare_cancel(booking_id, session_id, user_id)
+
+    @mcp.tool()
+    def invalidate_actions(session_id: str, user_id: str) -> dict:
+        return BookingService().invalidate(session_id, user_id)
 
 
 if __name__ == "__main__":
-    # stdout belongs exclusively to MCP protocol traffic.
     mcp.run(transport="stdio")

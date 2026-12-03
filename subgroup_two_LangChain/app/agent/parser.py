@@ -160,7 +160,7 @@ def parse_times(text: str) -> tuple[time | None, time | None]:
     end: time | None = None
     if len(clocks) >= 2:
         between = text[clocks[0][2] : clocks[1][1]]
-        if any(separator in between for separator in ("-", "—", "到", "至", "~")):
+        if any(separator in between for separator in ("-", "–", "—", "到", "至", "~")):
             end = clocks[1][0]
     latest_match = re.search(r"最晚.{0,8}(?:结束|之前|前)", text)
     if latest_match and len(clocks) >= 2:
@@ -172,12 +172,17 @@ def parse_times(text: str) -> tuple[time | None, time | None]:
 
 
 def parse_duration(text: str) -> int | None:
+    mixed = re.search(r"(?<![A-Za-z0-9])(\d+|[一二三四五六七八九十两]+)\s*个?半小时", text)
+    if mixed:
+        return cn_number(mixed.group(1)) * 60 + 30
+    if re.search(r"半\s*个?小时", text):
+        return 30
     hour_match = re.search(r"(\d+(?:\.5)?|[一二三四五六七八九十两]+)\s*个?小时", text)
     if hour_match:
         raw = hour_match.group(1)
         if raw.endswith(".5"):
             return int(float(raw) * 60)
-        return cn_number(raw) * 60
+        return cn_number(raw) * 60 + (30 if text[hour_match.end():].lstrip().startswith("半") else 0)
     minute_match = re.search(r"(\d+|[一二三四五六七八九十两]+)\s*分钟", text)
     if minute_match:
         return cn_number(minute_match.group(1))
@@ -218,7 +223,7 @@ def parse_goal(text: str, prior: BookingGoal | None = None) -> BookingGoal:
     parsed = BookingGoal(
         origin=origin,lift_only=any(x in text for x in ("只乘电梯","不爬楼","只坐电梯")),
         room_id=room.group(1) if room else None, required_building=hard.group(1) if hard else None,
-        purpose="study" if "自习" in text or "self-study" in text.lower() else "discussion",
+        purpose="study" if "自习" in text or "self-study" in text.lower() else ("discussion" if any(w in text for w in ("讨论", "开会", "会议")) else None),
         intent=parse_intent(text),
         booking_date=parse_date(text),
         earliest_start=start,
@@ -243,11 +248,16 @@ def parse_goal(text: str, prior: BookingGoal | None = None) -> BookingGoal:
         merged.required_features = parsed.required_features
     if parsed.preferred_buildings:
         merged.preferred_buildings = parsed.preferred_buildings
-    if any(w in text.lower() for w in ("自习","self-study","讨论")):
+    if parsed.purpose is not None:
         merged.purpose = parsed.purpose
-    if parsed.lift_only:
-        merged.lift_only=True
-    merged.flexible_time = parsed.flexible_time
+    if any(w in text for w in ("可以走楼梯", "可以爬楼", "不用只坐电梯", "不必只乘电梯", "不再只坐电梯")):
+        merged.lift_only = False
+    elif parsed.lift_only:
+        merged.lift_only = True
+    if any(w in text for w in ("时间可以调整", "时间灵活")):
+        merged.flexible_time = True
+    elif not parsed.flexible_time:
+        merged.flexible_time = False
     merged.source_text = f"{prior.source_text}\n{text}".strip()
     return merged
 

@@ -35,7 +35,7 @@ class BookingGoal(BaseModel):
     latest_end: time | None = None
     duration_minutes: int | None = Field(default=None, ge=30, le=840)
     attendees: int | None = Field(default=None, ge=1, le=100)
-    purpose: Literal["study","discussion"] = "discussion"
+    purpose: Literal["study","discussion"] | None = None
     origin: str | None = Field(default=None, pattern=r"^(?:[BCON](?:[1-8](?:[0-9]{2})?)?|LIB[1-3])$")
     lift_only: bool = False
     room_id: str | None = None
@@ -53,6 +53,8 @@ class BookingGoal(BaseModel):
 
     def missing_fields(self) -> list[str]:
         missing: list[str] = []
+        if self.purpose is None:
+            missing.append("用途（自习还是讨论）")
         if self.booking_date is None:
             missing.append("日期")
         if self.earliest_start is None:

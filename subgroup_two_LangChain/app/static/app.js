@@ -116,7 +116,7 @@ function renderGoal(goal, status) {
     <dl class="goal-item wide"><dt>目标监控</dt><dd>${missing.length ? `还需：${escapeHtml(missing.join("、"))}` : "信息完整，可进入工具阶段"}</dd></dl>`;
 }
 
-function renderCandidates(candidates, pendingAction) {
+function renderCandidates(candidates, pendingAction, bookings = []) {
   state.candidates = candidates || [];
   state.pendingAction = pendingAction || null;
   elements.candidateCount.textContent = String(state.candidates.length);
@@ -125,7 +125,8 @@ function renderCandidates(candidates, pendingAction) {
     elements.candidates.innerHTML = `
       <article class="candidate-card">
         <strong>取消操作等待确认</strong>
-        <p class="candidate-meta">该写操作尚未执行，确认后才会修改数据库。</p>
+        <p class="candidate-meta">将取消以下完整方案的所有分段，尚未执行：</p>
+        <ul>${bookings.map(b => `<li>${escapeHtml(b.room_id)} ${escapeHtml(b.start_at)} – ${escapeHtml(b.end_at)} · ${escapeHtml(b.booking_id)}</li>`).join("")}</ul>
         <div class="candidate-actions"><button class="primary-button" id="confirmCancel">确认取消</button></div>
       </article>`;
     document.querySelector("#confirmCancel").addEventListener("click", () => confirmAction(null));
@@ -192,7 +193,7 @@ function applyResponse(data) {
   state.runId = data.run_id;
   appendMessage("assistant", data.message, `${data.status}${data.reflection ? " · 已完成一次有界复核" : ""}`);
   renderGoal(data.goal, data.status);
-  renderCandidates(data.candidates, data.pending_action);
+  renderCandidates(data.candidates, data.pending_action, data.bookings || []);
   if (data.bookings) renderBookings(data.bookings);
   renderTrace(data.trace);
   if (data.status === "succeeded") switchTab("bookings");
@@ -296,3 +297,16 @@ async function bootstrap() {
 
 bootstrap();
 
+
+
+document.querySelector("#scheduleButton").addEventListener("click", async () => {
+  const target = document.querySelector("#scheduleResult");
+  target.textContent = "查询中…";
+  try {
+    const query = new URLSearchParams({room_id: document.querySelector("#scheduleRoom").value,
+      date_local: document.querySelector("#scheduleDate").value});
+    const data = await requestJson(`/api/room-schedule?${query}`);
+    const labels = {teaching:"教学", class:"教学", cleaning:"清洁", maintenance:"维护", study:"自习", discussion:"讨论"};
+    target.textContent = data.busy.map(e => `${e.start_local.slice(11,16)}–${e.end_local.slice(11,16)} ${labels[e.kind] || e.kind}${e.seats == null ? "（占用整间）" : `（${e.seats}席）`}`).join("\n") + "\n" + data.notice;
+  } catch (error) { target.textContent = `查询失败：${error.message}`; }
+});

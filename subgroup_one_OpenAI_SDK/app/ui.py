@@ -14,13 +14,13 @@ HEADERS = ["房间", "楼栋", "容量", "开始 UTC+08", "结束 UTC+08", "设�
 EQUIPMENT_LABELS = {"projector":"投影", "whiteboard":"白板"}
 
 
-async def query_rooms(day, start, end, duration, participants, equipment, required, preferred, purpose="discussion", room_id=None,origin=None,lift_only=False):
+async def query_rooms(day, start, end, duration, participants, equipment, required, preferred, purpose="discussion", room_id=None,origin=None,lift_only=False,flexible_time=True):
     try:
         if any(isinstance(n, bool) or not isinstance(n, (int,float)) or not float(n).is_integer() for n in (duration,participants)):
             raise ValueError("Integer fields required")
         request = SearchRequest(date_local=day, earliest_start=start, latest_end=end,
             duration_minutes=int(duration), participants=int(participants), required_equipment=equipment,
-            purpose=purpose,origin=(origin or "").strip().upper() or None,lift_only=lift_only,room_id=(room_id or "").strip().upper() or None,
+            purpose=purpose,origin=(origin or "").strip().upper() or None,lift_only=lift_only,flexible_time=flexible_time,room_id=(room_id or "").strip().upper() or None,
             required_building=None if required == "不限" else required,
             preferred_building=None if preferred == "无偏好" else preferred)
         async with asyncio.timeout(25):
@@ -52,31 +52,90 @@ async def query_policy(query):
         return {"ok": False, "code": "TOOL_UNAVAILABLE"}
 
 
-async def search_form(*args):
-    status,rows,receipt = await query_rooms(*args)
+def candidate_view(receipt):
     candidates = (receipt.get("data") or {}).get("candidates", [])
-    choices = [(f"{i+1}. {row[-1]}",c["candidate_id"]) for i,(row,c) in enumerate(zip(rows,candidates))]
-    return status,rows,receipt,gr.update(choices=choices,value=choices[0][1] if choices else None), (receipt,uuid.uuid4().hex)
+    rows = [[c["room_id"], c["building"], c["capacity"], c["start_local"][:16].replace("T", " "),
+             c["end_local"][:16].replace("T", " "), ", ".join(EQUIPMENT_LABELS[e] for e in c["equipment"]),
+             c["remaining_seats"], f"{c['socket_type']} / {c['socket_count']}", c["travel_minutes"],
+             " → ".join(f"{l['room_id']} {l['start_at'][11:16]}–{l['end_at'][11:16]}" for l in c["legs"])
+             + f"（实用 {c['usable_minutes']} 分钟）"] for c in candidates]
+    choices = [(f"{i+1}. {row[-1]}", c["candidate_id"]) for i, (row, c) in enumerate(zip(rows, candidates))]
+    return rows, gr.update(choices=choices, value=choices[0][1] if choices else None)
 
 
-async def confirm_form(state, candidate_id, user):
-    if not state:
-        return "请先查询并选择方案。"
-    receipt,key = state
-    data = receipt.get("data") or {}
-    candidate = next((c for c in data.get("candidates",[]) if c["candidate_id"]==candidate_id),None)
-    if candidate is None:
-        return "请重新查询并选择方案。"
-    fields = ("room_id","start_at","end_at")
-    result = await call_tool("confirm_booking",dict(request=data["searched_scope"], candidate_id=candidate_id,
-        user_id=user, request_id=key,legs=[{k:l[k] for k in fields} for l in candidate["legs"]]))
-    return ("预约成功 " + ", ".join(r["booking_id"] for r in result["data"]["bookings"])) if result["ok"] else result["error"]["message"]
+async def safe_tool(name, arguments):
+    try:
+        async with asyncio.timeout(25):
+            return await call_tool(name, arguments)
+    except Exception:
+        return {"ok": False, "code": "TOOL_UNAVAILABLE", "data": None,
+                "error": {"message": "连接中断，执行结果暂时未知。请刷新预约或重试同一操作；不要据此认为没有写入。"}}
+
+
+async def invalidate_form(session, user):
+    await safe_tool("invalidate_actions", dict(session_id=session, user_id=user))
+    return None, None, "条件已改变，请重新查询；旧确认已失效。", gr.update(choices=[], value=None)
+
+
+async def search_form(session, user, *args):
+    await safe_tool("invalidate_actions", dict(session_id=session, user_id=user))
+    status, _, receipt = await query_rooms(*args)
+    if receipt.get("ok"):
+        receipt = await safe_tool("prepare_booking", dict(request=receipt["data"]["searched_scope"], session_id=session, user_id=user))
+        status = ("请核对所选方案（包括全部分段）后确认；查询不会预约。" if (receipt.get("data") or {}).get("candidates")
+                  else "没有满足条件的方案，请调整需求后重查。") if receipt["ok"] else receipt["error"]["message"]
+    rows, selection = candidate_view(receipt)
+    return status, rows, receipt, selection, receipt, None
+
+
+async def confirm_form(state, candidate_id, user, session):
+    action = ((state or {}).get("data") or {}).get("pending_action")
+    if not action:
+        return "请先查询并选择方案。", [], gr.update(choices=[], value=None), state
+    result = await safe_tool("confirm_booking", dict(action_id=action["action_id"], session_id=session,
+                                                    user_id=user, candidate_id=candidate_id))
+    if result["code"] == "CONFLICT":
+        recovery = result["data"]["recovery"]
+        rows, selection = candidate_view(recovery)
+        return result["error"]["message"], rows, selection, recovery
+    rows, selection = candidate_view(state)
+    if result["ok"]:
+        bookings = result["data"]["bookings"]
+        message = "操作回执：" + "; ".join(f"{r['booking_id']} {r['status']}" for r in bookings)
+        if result["data"]["replayed"]:
+            message += "（重复确认，未重复写入）"
+    else:
+        message = result["error"]["message"]
+    return message, rows, selection, state
+
+
+async def refresh_bookings(user):
+    result = await safe_tool("list_user_bookings", dict(user_id=user))
+    if not result["ok"]:
+        return gr.skip(), gr.skip(), result["error"]["message"]
+    rows = (result.get("data") or {}).get("bookings", [])
+    choices = [(f"{r['booking_id']} · {r['room_id']} · {r['start_at']} · {r['seats']}人", r["booking_id"]) for r in rows]
+    return rows, gr.update(choices=choices, value=choices[0][1] if choices else None), f"当前有 {len(rows)} 条有效预约分段。"
+
+
+async def prepare_cancel_form(booking_id, session, user):
+    result = await safe_tool("prepare_cancel", dict(booking_id=booking_id or "", session_id=session, user_id=user))
+    data = result.get("data") or {}
+    message = data.get("notice") if result["ok"] else result["error"]["message"]
+    return message, data.get("bookings", []), data.get("pending_action"), None
+
+
+async def confirm_cancel_form(action, session, user):
+    if not action:
+        return "请先选择预约并查看取消预览。"
+    result = await safe_tool("confirm_booking", dict(action_id=action["action_id"], session_id=session, user_id=user))
+    return ("已取消整个方案的全部分段。" if result["ok"] else result["error"]["message"])
 
 
 def build_ui():
     now = now_local()
     with gr.Blocks(title="Campus Venue Assistant") as demo:
-        gr.Markdown("# 校园场地查询助手\nBSAI408 · OpenAI Agents SDK + MCP · Proposal 原型")
+        gr.Markdown("# 校园场地预约助手\nBSAI408 · OpenAI Agents SDK + MCP")
         gr.Markdown(f"**模拟数据 / 共享预约 / 无需 API Key**　时间基准：{now.isoformat()}\n\n本页通过 MCP 查询余位；选择并确认后写入预约。")
         with gr.Row():
             with gr.Column(scale=1):
@@ -89,10 +148,11 @@ def build_ui():
                 equipment = gr.CheckboxGroup(["projector","whiteboard"], value=[], label="必需设备（不选表示无要求）")
                 required = gr.Dropdown(["不限","B","C","O","N"],value="不限",label="必须楼栋（硬约束）")
                 preferred = gr.Dropdown(["无偏好","B","C","O","N"],value="无偏好",label="偏好楼栋（只影响排序）")
-                purpose = gr.Radio([("小组讨论（独占）","discussion"),("自习（拼用）","study")],value="study",label="用途")
-                room = gr.Textbox(label="指定教室（可选）",value="B101")
+                purpose = gr.Radio([("小组讨论（独占）","discussion"),("自习（拼用）","study")],value=None,label="用途（必选）")
+                room = gr.Textbox(label="指定教室（可选，留空表示不限）",value="")
                 origin = gr.Textbox(label="出发位置（可填最近楼栋 B/C/O/N、房号或 LIB3）")
                 lift = gr.Checkbox(label="只乘电梯",value=False)
+                flexible = gr.Checkbox(label="允许在时间窗内调整开始时间",value=True)
                 submit = gr.Button("查询可用场地", variant="primary")
             with gr.Column(scale=2):
                 status = gr.Textbox(label="查询状态",interactive=False)
@@ -101,11 +161,42 @@ def build_ui():
                     receipt = gr.JSON()
         selection = gr.Dropdown(choices=[],label="选择预约方案")
         state = gr.State()
+        cancel_state = gr.State()
+        session = gr.State(value=lambda: uuid.uuid4().hex)
         user = gr.State(value=lambda: "sdk-"+uuid.uuid4().hex)
         confirm = gr.Button("接受所选方案并确认预约")
-        submit.click(search_form,[day,start,end,duration,participants,equipment,required,preferred,purpose,room,origin,lift],
-                     [status,table,receipt,selection,state])
-        confirm.click(confirm_form,[state,selection,user],[status])
+        inputs = [day,start,end,duration,participants,equipment,required,preferred,purpose,room,origin,lift,flexible]
+        example = gr.Button("填入共同示例：12月7日 B101 2人自习半小时")
+        example.click(lambda: ("2026-12-07", "18:30", "19:00", 30, 2, [], "不限", "无偏好", "study", "B101", "", False, True),
+                      [], inputs).then(invalidate_form,[session,user],[state,cancel_state,status,selection])
+        submit.click(search_form,[session,user,*inputs], [status,table,receipt,selection,state,cancel_state])
+        for field in inputs:
+            field.input(invalidate_form,[session,user],[state,cancel_state,status,selection])
+        with gr.Accordion("我的预约与取消", open=True):
+            gr.Markdown("当前页面使用独立演示身份；关闭页面后不会自动恢复身份。取消一个分段将取消所属方案的全部分段。")
+            refresh = gr.Button("刷新我的有效预约")
+            bookings_status = gr.Textbox(label="预约列表状态",interactive=False)
+            bookings = gr.JSON(label="有效预约（含方案编号与分段）")
+            cancel_choice = gr.Dropdown(choices=[], label="选择要取消的预约")
+            preview_cancel = gr.Button("查看取消预览（尚不执行）")
+            cancel_preview = gr.JSON(label="将取消的全部分段")
+            cancel_status = gr.Textbox(label="取消状态",interactive=False)
+            cancel_button = gr.Button("确认取消上述完整方案",variant="stop")
+            refresh.click(refresh_bookings,[user],[bookings,cancel_choice,bookings_status])
+            preview_cancel.click(prepare_cancel_form,[cancel_choice,session,user],[cancel_status,cancel_preview,cancel_state,state])
+            cancel_choice.input(lambda: (None, [], "选择已改变，请重新查看取消预览。"), [], [cancel_state,cancel_preview,cancel_status])
+            cancel_button.click(confirm_cancel_form,[cancel_state,session,user],[cancel_status]).then(
+                refresh_bookings,[user],[bookings,cancel_choice,bookings_status])
+        confirm.click(confirm_form,[state,selection,user,session],[status,table,selection,state]).then(
+            refresh_bookings,[user],[bookings,cancel_choice,bookings_status])
+        with gr.Accordion("单间教室整日课表", open=False):
+            schedule_day = gr.Textbox(label="课表日期",value=now.date().isoformat())
+            schedule_room = gr.Textbox(label="房间号",value="C508")
+            schedule_button = gr.Button("查看整日课表与占用原因")
+            schedule_result = gr.JSON(label="教学、清洁与预约占用（不含个人信息）")
+            async def show_schedule(room_id, date_local):
+                return await safe_tool("get_room_schedule", dict(room_id=room_id.strip().upper(),date_local=date_local))
+            schedule_button.click(show_schedule,[schedule_room,schedule_day],[schedule_result])
         with gr.Accordion("模拟规则检索（关键词基线）",open=False):
             policy_query = gr.Textbox(value="时长和投影设备要求",label="规则问题")
             policy_button = gr.Button("检索条款")

@@ -162,6 +162,8 @@ class BookingTools:
                 score = 55.0
                 reasons = ["满足人数、设备、开放时间和空闲状态等硬约束"]
                 cautions: list[str] = []
+                if goal.priority_note == "安静优先":
+                    cautions.append("当前数据没有噪声字段，无法验证安静程度；请现场确认。")
                 if raw["building"] in goal.preferred_buildings:
                     score += 18
                     reasons.append(f"符合地点偏好：{raw['building']}")
@@ -301,13 +303,13 @@ class BookingTools:
             ),
         )
 
-    async def cancel_booking(self, run_id: str, booking_id: str, user_id: str) -> dict[str, Any]:
+    async def cancel_booking(self, run_id: str, booking_id: str, user_id: str, action_id: str) -> dict[str, Any]:
         return await self._invoke(
             run_id,
             "cancel_booking",
             "confirmed-write",
             {"booking_id": booking_id, "user_id": user_id},
-            lambda: self.db.cancel_booking(booking_id, user_id),
+            lambda: self.db.cancel_booking(booking_id, user_id, action_id),
         )
 
     async def inject_conflict(

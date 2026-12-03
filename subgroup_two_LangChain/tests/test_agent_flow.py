@@ -35,7 +35,7 @@ async def test_prompt_chain_collects_missing_fields_across_turns(app_core):
 
     second = await coordinator.chat(
         ChatRequest(
-            message="明天下午三点半，六个人，用两小时。",
+            message="明天下午三点半，六个人，讨论用两小时。",
             session_id="session-chain",
             user_id="u-chain",
         )
@@ -90,7 +90,7 @@ async def test_conflict_recovery_requires_new_confirmation(app_core):
     database, coordinator = app_core
     result = await coordinator.chat(
         ChatRequest(
-            message="明天下午三点半以后帮我预约两小时，4个人，要白板。",
+            message="明天下午三点半以后帮我预约两小时，4个人讨论，要白板。",
             session_id="session-conflict",
             user_id="u-conflict",
         )
@@ -156,7 +156,7 @@ async def test_long_term_preference_influences_ranking(app_core):
 
     result = await coordinator.chat(
         ChatRequest(
-            message="明天下午三点半，六个人，用两小时，要投影。",
+            message="明天下午三点半，六个人，讨论用两小时，要投影。",
             session_id="session-memory-search",
             user_id="u-memory",
         )
@@ -171,7 +171,7 @@ async def test_cancel_is_guarded_by_confirmation(app_core):
     database, coordinator = app_core
     search = await coordinator.chat(
         ChatRequest(
-            message="明天下午三点半帮我预约一小时，4个人，要白板。",
+            message="明天下午三点半帮我预约一小时，4个人讨论，要白板。",
             session_id="session-cancel-book",
             user_id="u-cancel",
         )

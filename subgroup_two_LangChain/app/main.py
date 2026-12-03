@@ -109,3 +109,11 @@ async def simulate_conflict(action_id: str, payload: SimulateConflictRequest) ->
 async def run_events(run_id: str) -> list[dict[str, Any]]:
     return database.list_tool_events(run_id)
 
+
+
+@app.get("/api/room-schedule")
+async def room_schedule(room_id: str, date_local: str):
+    try:
+        return database.room_schedule(room_id.strip().upper(), date_local)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc

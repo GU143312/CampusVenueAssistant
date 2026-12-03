@@ -68,6 +68,15 @@ class Database:
     def list_rooms(self) -> list[dict[str, Any]]:
         return [self.display_room(room) for room in self.query_rooms()]
 
+    def room_schedule(self, room_id: str, date_local: str):
+        from room_schedule import room_schedule
+        with self.connect() as con:
+            con.execute("BEGIN")
+            code, data = room_schedule(con, room_id, date_local, campus_dataset.scenario_now())
+        if code != "OK":
+            raise ValueError(code)
+        return data
+
     def list_policies(self) -> list[dict[str, Any]]:
         return [{"policy_id": item["clause_id"], "title": item["title"],
                  "body": item["text"], "severity": "hard"} for item in campus_dataset.POLICY["clauses"]]
@@ -171,15 +180,15 @@ class Database:
             result["goal"] = json.loads(result.pop("goal_json"))
         return result
 
-    def latest_open_run(self, session_id: str) -> dict[str, Any] | None:
+    def latest_open_run(self, session_id: str, user_id: str) -> dict[str, Any] | None:
         with self.connect() as connection:
             row = connection.execute(
                 """
                 SELECT * FROM task_runs
-                WHERE session_id = ? AND status IN ('collecting', 'awaiting_confirmation', 'recovering')
+                WHERE session_id = ? AND user_id = ? AND intent IN ('search', 'book') AND status IN ('collecting', 'awaiting_confirmation', 'recovering')
                 ORDER BY updated_at DESC LIMIT 1
                 """,
-                (session_id,),
+                (session_id, user_id),
             ).fetchone()
         result = self._row(row)
         if result:
@@ -246,6 +255,11 @@ class Database:
         with self.connect() as connection:
             connection.execute(f"UPDATE pending_actions SET {', '.join(fields)} WHERE action_id = ?", values)
 
+    def supersede_session_actions(self, session_id: str, user_id: str) -> None:
+        with self.connect() as connection:
+            connection.execute("UPDATE pending_actions SET status='SUPERSEDED' WHERE session_id=? AND user_id=? AND status='PENDING'",
+                               (session_id, user_id))
+
     def supersede_pending_actions(self, run_id: str) -> None:
         with self.connect() as connection:
             connection.execute(
@@ -301,7 +315,31 @@ class Database:
         purpose: str = "discussion", seats: int = 1, legs: list | None = None, equipment=(),
     ) -> tuple[dict[str, Any], bool]:
         legs = legs or [dict(room_id=room_id,start_at=start_at,end_at=end_at)]
-        rows, replay = campus_dataset.reserve(self.path,user_id,legs,purpose,seats,idempotency_key,campus_dataset.scenario_now(),equipment=equipment)
+        with self.connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            try:
+                action = connection.execute("SELECT * FROM pending_actions WHERE action_id=?", (idempotency_key,)).fetchone()
+                if action:
+                    if action["user_id"] != user_id or action["action_type"] != "CREATE_BOOKING":
+                        raise AuthorizationError("预约操作不属于当前用户")
+                    if action["status"] not in ("PENDING", "CONFIRMED"):
+                        raise ValueError("旧确认操作已失效")
+                    if action["status"] == "PENDING" and datetime.fromisoformat(action["expires_at"]) <= now_local():
+                        raise ValueError("确认操作已过期")
+                    payload = json.loads(action["payload_json"])
+                    if not any(c["legs"] == legs for c in payload.get("candidates", [])):
+                        raise ValueError("所选方案已更新，需要再次确认")
+                rows, replay = campus_dataset.reserve(self.path,user_id,legs,purpose,seats,idempotency_key,
+                    campus_dataset.scenario_now(),equipment=equipment,connection=connection)
+                if action:
+                    payload["booking_result"] = rows[0]
+                    payload["selected_legs"] = legs
+                    connection.execute("UPDATE pending_actions SET status='CONFIRMED',payload_json=?,confirmed_at=? WHERE action_id=?",
+                                       (json.dumps(payload), now_local().isoformat(), idempotency_key))
+                connection.commit()
+            except Exception:
+                connection.rollback()
+                raise
         return self.get_booking(rows[0]["booking_id"]), replay
 
     def get_booking(self, booking_id: str) -> dict[str, Any] | None:
@@ -316,25 +354,30 @@ class Database:
             ).fetchone()
         return self._row(row)
 
-    def cancel_booking(self, booking_id: str, user_id: str) -> dict[str, Any]:
+    def cancel_booking(self, booking_id: str, user_id: str, action_id: str | None = None) -> dict[str, Any]:
+        from booking_rules import cancel_plan
         with self.connect() as connection:
             connection.execute("BEGIN IMMEDIATE")
             try:
-                row = connection.execute(
-                    "SELECT * FROM bookings WHERE booking_id = ?",
-                    (booking_id,),
-                ).fetchone()
-                if row is None:
-                    raise ValueError("预约编号不存在")
-                if row["user_id"] != user_id:
-                    raise AuthorizationError("不能取消其他用户的预约")
-                connection.execute(
-                    "UPDATE bookings SET status = 'CANCELLED' WHERE plan_id = ? AND user_id = ?",
-                    (row['plan_id'],user_id),
-                )
+                if action_id:
+                    action = connection.execute("SELECT * FROM pending_actions WHERE action_id=?", (action_id,)).fetchone()
+                    if not action or action["user_id"] != user_id or action["action_type"] != "CANCEL_BOOKING":
+                        raise AuthorizationError("取消操作不属于当前用户")
+                    if action["status"] not in ("PENDING", "CONFIRMED"):
+                        raise ValueError("旧取消操作已失效")
+                    if action["status"] == "PENDING" and datetime.fromisoformat(action["expires_at"]) <= now_local():
+                        raise ValueError("取消操作已过期")
+                    if json.loads(action["payload_json"])["booking_id"] != booking_id:
+                        raise ValueError("取消目标不一致")
+                cancel_plan(connection, booking_id, user_id)
+                if action_id:
+                    connection.execute("UPDATE pending_actions SET status='CONFIRMED',confirmed_at=? WHERE action_id=?",
+                                       (now_local().isoformat(), action_id))
                 connection.commit()
+            except PermissionError as exc:
+                connection.rollback()
+                raise AuthorizationError(str(exc)) from exc
             except Exception:
                 connection.rollback()
                 raise
-        return self.get_booking(booking_id) or {"booking_id": booking_id, "status": "CANCELLED"}
-
+        return self.get_booking(booking_id)

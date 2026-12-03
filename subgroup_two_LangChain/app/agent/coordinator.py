@@ -87,6 +87,8 @@ class BookingCoordinator:
             return response
 
         intent = parse_intent(message)
+        if intent in {Intent.SEARCH, Intent.BOOK, Intent.CANCEL}:
+            await asyncio.to_thread(self.db.supersede_session_actions, request.session_id, request.user_id)
         if intent == Intent.HELP:
             response = ChatResponse(
                 message=(
@@ -125,7 +127,7 @@ class BookingCoordinator:
         return parse_goal(message, prior)
 
     async def _search_flow(self, request: ChatRequest) -> ChatResponse:
-        open_run = await asyncio.to_thread(self.db.latest_open_run, request.session_id)
+        open_run = await asyncio.to_thread(self.db.latest_open_run, request.session_id, request.user_id)
         prior: BookingGoal | None = None
         run_id: str | None = None
         if open_run:
@@ -347,14 +349,15 @@ class BookingCoordinator:
             self.settings.action_ttl_minutes,
         )
         await asyncio.to_thread(self.db.update_run, run_id, status=RunStatus.AWAITING_CONFIRMATION.value)
-        message = f"准备取消预约 {booking_id}。该操作尚未执行，请再次确认。"
+        plan = [item for item in bookings if item["plan_id"] == booking["plan_id"]]
+        message = f"准备取消预约 {booking_id} 所属完整方案，共 {len(plan)} 个分段。该操作尚未执行，请核对全部分段后再次确认。"
         response = ChatResponse(
             message=message,
             intent=Intent.CANCEL,
             status=RunStatus.AWAITING_CONFIRMATION,
             run_id=run_id,
             pending_action=self._pending_view(action),
-            bookings=[booking],
+            bookings=plan,
             trace=await self._trace(run_id),
         )
         await self._save_assistant(request, message)
@@ -408,6 +411,10 @@ class BookingCoordinator:
             raise ValueError("任务状态不存在")
         goal = BookingGoal.model_validate(run["goal"])
         if action["status"] == "CONFIRMED":
+            if action["action_type"] == "CREATE_BOOKING":
+                chosen = self._select_candidate(action["payload"].get("candidates", []), room_id, start_at, end_at)
+                if not chosen or chosen["legs"] != action["payload"].get("selected_legs"):
+                    raise ValueError("已确认操作不能更换方案")
             bookings = await asyncio.to_thread(self.db.list_user_bookings, user_id)
             return ChatResponse(
                 message="该操作已经确认并执行，幂等保护阻止了重复写入。",
@@ -427,7 +434,7 @@ class BookingCoordinator:
 
         await asyncio.to_thread(self.db.update_run, run["run_id"], status=RunStatus.COMMITTING.value)
         if action["action_type"] == "CANCEL_BOOKING":
-            booking = await self.tools.cancel_booking(run["run_id"], action["payload"]["booking_id"], user_id)
+            booking = await self.tools.cancel_booking(run["run_id"], action["payload"]["booking_id"], user_id, action_id)
             await asyncio.to_thread(self.db.update_pending_action, action_id, status="CONFIRMED")
             await asyncio.to_thread(self.db.update_run, run["run_id"], status=RunStatus.SUCCEEDED.value)
             return ChatResponse(
@@ -453,9 +460,6 @@ class BookingCoordinator:
                 end_at=selected["end_at"],
                 idempotency_key=action_id, purpose=goal.purpose, seats=goal.attendees, legs=selected["legs"], required_features=goal.required_features,
             )
-            payload = action["payload"]
-            payload["booking_result"] = booking
-            await asyncio.to_thread(self.db.update_pending_action, action_id, payload=payload, status="CONFIRMED")
             await asyncio.to_thread(self.db.update_run, run["run_id"], status=RunStatus.SUCCEEDED.value)
             duplicate_note = "（检测到重复确认，返回原预约）" if was_existing else ""
             return ChatResponse(
@@ -518,9 +522,10 @@ class BookingCoordinator:
                 trace=await self._trace(run["run_id"]),
             )
         payload = {"goal": goal.model_dump(mode="json"), "candidates": [item.model_dump(mode="json") for item in candidates]}
-        await asyncio.to_thread(self.db.update_pending_action, action["action_id"], payload=payload, status="PENDING")
+        await asyncio.to_thread(self.db.update_pending_action, action["action_id"], status="SUPERSEDED")
+        refreshed = await asyncio.to_thread(self.db.create_pending_action, run["run_id"], action["session_id"],
+            action["user_id"], "CREATE_BOOKING", payload, self.settings.action_ttl_minutes)
         await asyncio.to_thread(self.db.update_run, run["run_id"], status=RunStatus.AWAITING_CONFIRMATION.value)
-        refreshed = await asyncio.to_thread(self.db.get_pending_action, action["action_id"])
         return ChatResponse(
             message="提交时该方案刚被其他用户抢订。我已自动重新查询并给出替代方案；由于方案发生变化，需要你再次确认。",
             intent=Intent.BOOK,

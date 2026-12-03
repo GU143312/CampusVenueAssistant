@@ -37,11 +37,19 @@
           <button class="prompt-chip" data-prompt="记住我更喜欢 C 座。">
             保存长期偏好
           </button>
+          <button class="prompt-chip" data-prompt="12月7日18:30–19:00，2人自习30分钟，只看B101。">共同 B101 示例</button>
           <button class="prompt-chip" data-prompt="查看我的预约。">
             查看预约记录
           </button>
         </nav>
 
+        <section class="status-card">
+          <h3>单间整日课表</h3>
+          <label>日期 <input id="scheduleDate" type="date" value="2026-12-07"></label>
+          <label>房间 <input id="scheduleRoom" value="C508" maxlength="10"></label>
+          <button id="scheduleButton" type="button">查看课表</button>
+          <pre id="scheduleResult" style="white-space:pre-wrap" aria-live="polite"></pre>
+        </section>
         <div class="pattern-stack">
           <p class="section-label">当前实现</p>
           <div class="pattern-tags">

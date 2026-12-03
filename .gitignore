@@ -14,3 +14,7 @@ __pycache__/
 *.key
 *.p12
 *.pfx
+
+# Local agent index and verification output
+.serena/
+work/

@@ -3,6 +3,7 @@
 import json
 import sqlite3
 import uuid
+from contextlib import nullcontext
 from collections import Counter
 from datetime import datetime, time, timedelta
 from math import ceil
@@ -90,7 +91,7 @@ def transfer_minutes(source, dest, departure, lift_only=False):
     return max(15, 15 * ceil((travel + 2) / 15))
 
 
-def reserve(path, user_id, legs, purpose, seats, request_id, now, *, equipment=()):
+def reserve(path, user_id, legs, purpose, seats, request_id, now, *, equipment=(), connection=None):
     """Revalidate every leg under one SQLite writer lock. Replay by immutable request key."""
     from campus_dataset import POLICY
 
@@ -104,12 +105,13 @@ def reserve(path, user_id, legs, purpose, seats, request_id, now, *, equipment=(
     ):
         raise ValueError("Invalid reservation")
     rules = POLICY["rules"]
-    con = sqlite3.connect(path.resolve().as_uri() + "?mode=rw", uri=True, timeout=10)
+    con = connection or sqlite3.connect(path.resolve().as_uri() + "?mode=rw", uri=True, timeout=10)
     con.row_factory = sqlite3.Row
     try:
-        with con:
-            con.execute("PRAGMA foreign_keys=ON")
-            con.execute("BEGIN IMMEDIATE")
+        with (con if connection is None else nullcontext()):
+            if connection is None:
+                con.execute("PRAGMA foreign_keys=ON")
+                con.execute("BEGIN IMMEDIATE")
             old = [
                 dict(row)
                 for row in con.execute(
@@ -216,4 +218,18 @@ def reserve(path, user_id, legs, purpose, seats, request_id, now, *, equipment=(
                 for bid in ids
             ], False
     finally:
-        con.close()
+        if connection is None:
+            con.close()
+
+
+def cancel_plan(con, booking_id, user_id):
+    """Cancel every leg of the selected owned plan; caller owns the write transaction."""
+    row = con.execute("SELECT * FROM bookings WHERE booking_id=? AND user_id=?",
+                      (booking_id, user_id)).fetchone()
+    if row is None:
+        raise PermissionError("没有找到属于当前用户的该预约")
+    con.execute("UPDATE bookings SET status='CANCELLED' WHERE plan_id=? AND user_id=?",
+                (row["plan_id"], user_id))
+    return [dict(r) for r in con.execute(
+        "SELECT * FROM bookings WHERE plan_id=? AND user_id=? ORDER BY start_at",
+        (row["plan_id"], user_id))]

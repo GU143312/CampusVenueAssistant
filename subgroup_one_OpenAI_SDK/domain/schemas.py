@@ -17,9 +17,10 @@ class SearchRequest(BaseModel):
     required_equipment: list[Equipment]
     required_building: Building | None = None
     preferred_building: Building | None = None
-    purpose: Literal["study","discussion"] = "discussion"
+    purpose: Literal["study","discussion"]
     origin: str | None = None
     lift_only: bool = False
+    flexible_time: bool = True
     room_id: str | None = None
     limit: StrictInt = Field(default=5, ge=1, le=20)
 

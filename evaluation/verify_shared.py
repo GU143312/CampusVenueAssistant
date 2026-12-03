@@ -1,6 +1,7 @@
 """Exercise the SDK MCP client and the FastAPI chat/confirmation endpoints on a fresh shared DB."""
 
 import asyncio
+import json
 import os
 import subprocess
 import sys
@@ -23,9 +24,14 @@ QUERY = dict(
 )
 
 
-async def sdk(write):
+async def sdk(write, cancel=False):
     from app.mcp_client import call_tool
 
+    if cancel:
+        identity = dict(session_id="sdk-session", user_id="sdk-student")
+        bookings = (await call_tool("list_user_bookings", {"user_id": "sdk-student"}))["data"]["bookings"]
+        proposal = (await call_tool("prepare_cancel", dict(**identity, booking_id=bookings[0]["booking_id"])))["data"]
+        assert (await call_tool("confirm_booking", dict(**identity, action_id=proposal["pending_action"]["action_id"])))["ok"]
     reply = await call_tool("search_available_rooms", {"request": QUERY})
     first = reply["data"]["candidates"][0]
     discussion = await call_tool(
@@ -33,28 +39,27 @@ async def sdk(write):
     )
     assert not discussion["data"]["candidates"]
     if write:
-        args = dict(
-            request=QUERY,
-            candidate_id=first["candidate_id"],
-            user_id="sdk-student",
-            request_id="sdk-b101-test",
-            legs=[
-                {k: l[k] for k in ("room_id", "start_at", "end_at")}
-                for l in first["legs"]
-            ],
-        )
+        data = (await call_tool("prepare_booking", dict(request=QUERY, session_id="sdk-session", user_id="sdk-student")))["data"]
+        args = dict(action_id=data["pending_action"]["action_id"], candidate_id=data["candidates"][0]["candidate_id"],
+                    user_id="sdk-student", session_id="sdk-session")
         result = await call_tool("confirm_booking", args)
         assert result["ok"], result
         assert (await call_tool("confirm_booking", args))["data"]["replayed"]
     return first["remaining_seats"]
 
 
-def langchain(write):
+def langchain(write, cancel=False):
     from fastapi.testclient import TestClient
     from app.main import app
 
     with TestClient(app) as client:
         identity = dict(session_id="langchain-test", user_id="langchain-student")
+        if cancel:
+            records = client.post("/api/chat", json={**identity, "message": "查看我的预约"}).json()["bookings"]
+            proposal = client.post("/api/chat", json={**identity, "message": "取消预约 " + records[0]["booking_id"]}).json()
+            assert proposal["status"] == "awaiting_confirmation"
+            result = client.post(f"/api/actions/{proposal['pending_action']['action_id']}/confirm", json=identity)
+            assert result.json()["status"] == "succeeded"
         resp = client.post(
             "/api/chat",
             json={
@@ -87,7 +92,7 @@ def worker(project, role, env):
     result = subprocess.check_output(
         [exe, __file__, role], cwd=project, env=env, encoding="utf-8"
     )
-    return int(result.strip().splitlines()[-1])
+    return json.loads(result.strip().splitlines()[-1])
 
 
 def verify():
@@ -110,8 +115,11 @@ def verify():
             worker(one, "sdk-read", env),
         ]
         assert result == [7, 5, 5, 3], result
+        assert worker(one, "sdk-cancel", env) == 5
+        assert worker(two, "langchain-cancel", env) == 7
+        assert worker(one, "sdk-schedule", env) == worker(two, "langchain-schedule", env)
         print(
-            "B101 2026-12-07 18:30–19:00 | SDK reads 7 and books 2 | LangChain reads 5 and books 2 | SDK reads 3"
+            "B101 2026-12-07 18:30–19:00 | SDK reads 7 and books 2 | LangChain reads 5 and books 2 | SDK reads 3 | SDK cancels: 5 | LangChain cancels: 7 | public schedules equal"
         )
 
 
@@ -121,8 +129,18 @@ if __name__ == "__main__":
     else:
         sys.path.insert(0, os.getcwd())
         role = sys.argv[1]
-        print(
-            asyncio.run(sdk(role.endswith("write")))
-            if role.startswith("sdk")
-            else langchain(role.endswith("write"))
-        )
+        if role.endswith("schedule"):
+            if role.startswith("sdk"):
+                from app.mcp_client import call_tool
+                data = asyncio.run(call_tool("get_room_schedule", {"room_id": "C508", "date_local": "2026-12-08"}))["data"]
+            else:
+                from fastapi.testclient import TestClient
+                from app.main import app
+                with TestClient(app) as client:
+                    response = client.get("/api/room-schedule", params={"room_id":"C508", "date_local":"2026-12-08"})
+                    response.raise_for_status()
+                    data = response.json()
+            print(json.dumps(data))
+        else:
+            print(asyncio.run(sdk(role.endswith("write"), role.endswith("cancel"))) if role.startswith("sdk")
+                  else langchain(role.endswith("write"), role.endswith("cancel")))

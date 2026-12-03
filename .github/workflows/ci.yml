@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, codex/align-shared-workflows]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   test:
-    name: Read-only prototype (${{ matrix.os }})
+    name: Shared booking workflows (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     defaults:
@@ -56,3 +56,15 @@ jobs:
         run: uv run --locked python -m scripts.smoke
       - name: Compile Python modules
         run: uv run --locked python -m compileall -q app agent_layer domain mcp_server storage scripts
+      - name: Install locked LangChain dependencies
+        working-directory: subgroup_two_LangChain
+        run: uv sync --locked --extra dev
+      - name: Test LangChain dialogue and confirmation
+        working-directory: subgroup_two_LangChain
+        run: uv run --locked --extra dev python -m pytest -q
+      - name: Verify cross-project booking, cancellation and schedules
+        working-directory: .
+        run: python evaluation/verify_shared.py
+      - name: Compile shared modules
+        working-directory: .
+        run: python -m compileall -q database scripts subgroup_two_LangChain/app

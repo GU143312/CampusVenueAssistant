@@ -48,7 +48,7 @@ class QueryService:
                     return envelope(code="RULE_MISMATCH", message="Fixture and policy versions differ")
                 candidates, excluded = shared_search(con, first=first,last=last,minutes=req.duration_minutes,
                     people=req.participants,purpose=req.purpose,now=self.now.replace(tzinfo=None),
-                    equipment=req.required_equipment,building=req.required_building,room_id=req.room_id,origin=req.origin,lift_only=req.lift_only)
+                    equipment=req.required_equipment,building=req.required_building,room_id=req.room_id,origin=req.origin,lift_only=req.lift_only,flexible=req.flexible_time)
         except ValueError as exc:
             return envelope(code="INVALID_ARGUMENT",message=str(exc))
         except (sqlite3.Error, KeyError):
@@ -81,31 +81,13 @@ class QueryService:
         return envelope({"clauses": hits[:top_k], "retrieval": "keyword_baseline", "matched": bool(hits)})
 
     def schedule(self, room_id, date_local):
+        from contextlib import closing
+        from room_schedule import room_schedule
         try:
-            from datetime import date
-            d = date.fromisoformat(date_local)
-            if not self.now.date() <= d < self.now.date() + timedelta(days=POLICY["rules"]["horizon_days"]):
-                return envelope(code="INVALID_ARGUMENT", message="Date outside two-week query horizon")
-            con = connect_readonly(self.db_path)
-            try:
-                meta = dict(con.execute("SELECT key,value FROM metadata"))
-                base = date.fromisoformat(meta["base_date"])
-                if meta["rule_version"] != POLICY["version"]:
-                    return envelope(code="RULE_MISMATCH", message="Fixture and policy versions differ")
-                if not base <= d < base + timedelta(days=int(meta["horizon_days"])):
-                    return envelope(code="DATA_OUT_OF_RANGE", message="Date outside seeded data")
-                room = con.execute("SELECT room_id,enabled,requires_lab FROM rooms WHERE room_id=?", (room_id,)).fetchone()
-                if room is None:
-                    return envelope(code="NOT_FOUND", message="Unknown room")
-                if not room["enabled"] or room["requires_lab"]:
-                    return envelope(code="FORBIDDEN", message="Room unavailable to the ordinary demo user")
-                midnight = datetime.combine(d, time.min)
-                busy = campus_dataset.read_occupancy(con, midnight.isoformat(), (midnight + timedelta(days=1)).isoformat())
-                return envelope({"room_id": room_id, "date_local": d.isoformat(), "opening": ["08:00", "22:00"],
-                    "busy": [{"kind":r["kind"], "seats":r["seats"], "start_local": r["start_at"] + "+08:00", "end_local": r["end_at"] + "+08:00"}
-                             for r in busy if r["room_id"] == room_id]})
-            finally:
-                con.close()
+            with closing(connect_readonly(self.db_path)) as con:
+                con.execute("BEGIN")
+                code, data = room_schedule(con, room_id, date_local, self.now)
+            return envelope(data, code=code, message=None if code == "OK" else "房间、日期或数据版本不可用")
         except ValueError:
             return envelope(code="INVALID_ARGUMENT", message="Use a valid ISO date YYYY-MM-DD")
         except (sqlite3.Error, KeyError):

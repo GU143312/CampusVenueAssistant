@@ -37,7 +37,9 @@ async def search_available_rooms(
     attendees: int,
     required_features: list[str] | None = None,
     preferred_buildings: list[str] | None = None,
-    purpose: str = "discussion", room_id: str | None = None,
+    purpose: str | None = None, room_id: str | None = None,
+    latest_end: str | None = None, required_building: str | None = None,
+    origin: str | None = None, lift_only: bool = False, flexible_time: bool = True,
 ) -> list[dict[str, Any]]:
     """Search simulated seminar rooms. This is read-only and applies hard constraints first."""
     goal = BookingGoal(
@@ -48,7 +50,10 @@ async def search_available_rooms(
         attendees=attendees,
         required_features=required_features or [],
         preferred_buildings=preferred_buildings or [],purpose=purpose,room_id=room_id,
+        latest_end=latest_end, required_building=required_building, origin=origin, lift_only=lift_only, flexible_time=flexible_time,
     )
+    if goal.missing_fields():
+        raise ValueError("请补充：" + "、".join(goal.missing_fields()))
     run_id = _run_id(user_id, Intent.SEARCH, goal)
     raw = await coordinator.tools.search_available_rooms(run_id, goal)
     preference = await coordinator.tools.get_user_preference(run_id, user_id)
@@ -101,6 +106,12 @@ async def confirm_pending_action(
         end_at=end_at,
     )
     return result.model_dump(mode="json")
+
+
+@mcp.tool
+async def get_room_schedule(room_id: str, date_local: str) -> dict[str, Any]:
+    """Read a public full-day timetable with occupancy reasons; excludes owner identities."""
+    return database.room_schedule(room_id.strip().upper(), date_local)
 
 
 if __name__ == "__main__":
