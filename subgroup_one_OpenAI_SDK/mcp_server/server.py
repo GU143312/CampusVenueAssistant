@@ -36,8 +36,8 @@ if os.environ.get("CAMPUS_CONFIRM_TOOL") == "1":
     from domain.booking_service import BookingService
 
     @mcp.tool()
-    def prepare_booking(request: SearchRequest, session_id: str, user_id: str) -> dict:
-        return BookingService().prepare_booking(request.model_dump(mode="json"), session_id, user_id)
+    def prepare_booking(request: SearchRequest, session_id: str, user_id: str, revision: int | None = None) -> dict:
+        return BookingService().prepare_booking(request.model_dump(mode="json"), session_id, user_id, revision)
 
     @mcp.tool()
     def confirm_booking(action_id: str, session_id: str, user_id: str, candidate_id: str | None = None) -> dict:
