@@ -40,10 +40,10 @@ def build(directory):
                     detail = f" ({', '.join(errors)})" if errors else ""
                     failures.append(f"- {split}/{variant}/{row['case_id']} repeat {row['repeat']}: `{row['failure']}`{detail}")
     csv_buffer = io.StringIO(newline="")
-    writer = csv.DictWriter(csv_buffer, fieldnames=list(rows[0]))
+    writer = csv.DictWriter(csv_buffer, fieldnames=list(rows[0]), lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
-    (directory / "summary.csv").write_text(csv_buffer.getvalue(), encoding="utf-8")
+    (directory / "summary.csv").write_text(csv_buffer.getvalue(), encoding="utf-8", newline="\n")
     text = ["# D4–D5 measured results", "", "Gu LanTian (1230003640) · Sun HaoJun (1230017538) · Liu Chang (1230003652)", "",
             f"Provider/model: **{frozen['provider']} / {frozen['model']}**. Fixed clock: `{frozen['clock']}`.",
             f"Manifest SHA-256: `{fingerprints}`. All six reports complete: **270 episodes**.", "",
