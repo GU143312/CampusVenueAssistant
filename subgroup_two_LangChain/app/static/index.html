@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="受约束、可确认、能恢复冲突的研讨室预约 Agent" />
+    <title>研讨室 Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">A</div>
+          <div>
+            <p class="eyebrow">Agentic Campus</p>
+            <h1>研讨室 Agent</h1>
+          </div>
+        </div>
+
+        <section class="status-card" aria-label="系统状态">
+          <div class="status-row">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="systemStatus">正在连接本地服务</span>
+          </div>
+          <p id="modelMode" class="muted">检查运行模式…</p>
+        </section>
+
+        <nav class="quick-prompts" aria-label="演示场景">
+          <p class="section-label">演示场景</p>
+          <button class="prompt-chip" data-prompt="我们六个人周五下午三点半以后讨论项目，要两小时和投影，最好在 C 座。">
+            完整预约请求
+          </button>
+          <button class="prompt-chip" data-prompt="帮我找一间有白板的研讨室。">
+            缺失信息追问
+          </button>
+          <button class="prompt-chip" data-prompt="记住我更喜欢 C 座。">
+            保存长期偏好
+          </button>
+          <button class="prompt-chip" data-prompt="查看我的预约。">
+            查看预约记录
+          </button>
+        </nav>
+
+        <div class="pattern-stack">
+          <p class="section-label">当前实现</p>
+          <div class="pattern-tags">
+            <span>工具</span><span>确认门</span><span>护栏</span><span>恢复</span>
+            <span>提示链</span><span>路由</span><span>并行</span><span>记忆</span><span>反思</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="conversation-panel">
+        <header class="panel-header">
+          <div>
+            <p class="eyebrow">受控执行会话</p>
+            <h2>把自然语言目标变成可验证的预约</h2>
+          </div>
+          <button id="clearConversation" class="ghost-button" type="button">新会话</button>
+        </header>
+
+        <section id="messages" class="messages" aria-live="polite">
+          <article class="message assistant-message">
+            <div class="message-avatar">AI</div>
+            <div class="message-body">
+              <p>你好。我会先整理人数、日期、时长和设备等硬约束，再查询、排序和复核候选。</p>
+              <p>在你明确确认之前，我不会创建或取消任何预约。</p>
+            </div>
+          </article>
+        </section>
+
+        <form id="chatForm" class="composer">
+          <label class="sr-only" for="messageInput">预约需求</label>
+          <textarea
+            id="messageInput"
+            rows="2"
+            maxlength="1200"
+            placeholder="例如：我们 6 个人周五下午 3:30 开会两小时，要投影，最好在 C 座…"
+            required
+          ></textarea>
+          <div class="composer-footer">
+            <span class="muted">Enter 发送，Shift + Enter 换行</span>
+            <button id="sendButton" class="primary-button" type="submit">发送需求</button>
+          </div>
+        </form>
+      </main>
+
+      <aside class="context-panel">
+        <div class="tabs" role="tablist" aria-label="任务上下文">
+          <button class="tab active" data-tab="goal" role="tab" aria-selected="true">目标</button>
+          <button class="tab" data-tab="candidates" role="tab" aria-selected="false">候选</button>
+          <button class="tab" data-tab="bookings" role="tab" aria-selected="false">预约</button>
+          <button class="tab" data-tab="trace" role="tab" aria-selected="false">轨迹</button>
+        </div>
+
+        <section id="goalTab" class="tab-panel active" data-panel="goal">
+          <div class="context-heading">
+            <div>
+              <p class="section-label">Goal monitor</p>
+              <h3>结构化目标</h3>
+            </div>
+            <span id="runStatus" class="status-pill neutral">等待输入</span>
+          </div>
+          <div id="goalContent" class="empty-state">
+            <p>发送请求后，这里会展示 Agent 当前理解的目标和缺失字段。</p>
+          </div>
+        </section>
+
+        <section id="candidatesTab" class="tab-panel" data-panel="candidates">
+          <div class="context-heading">
+            <div>
+              <p class="section-label">Ranked options</p>
+              <h3>候选方案</h3>
+            </div>
+            <span id="candidateCount" class="count-badge">0</span>
+          </div>
+          <div id="candidateContent" class="empty-state">
+            <p>符合硬约束并通过复核的方案会显示在这里。</p>
+          </div>
+        </section>
+
+        <section id="bookingsTab" class="tab-panel" data-panel="bookings">
+          <div class="context-heading">
+            <div>
+              <p class="section-label">Source of truth</p>
+              <h3>实际预约记录</h3>
+            </div>
+          </div>
+          <div id="bookingContent" class="empty-state"><p>当前没有预约记录。</p></div>
+        </section>
+
+        <section id="traceTab" class="tab-panel" data-panel="trace">
+          <div class="context-heading">
+            <div>
+              <p class="section-label">Audit trail</p>
+              <h3>工具与恢复轨迹</h3>
+            </div>
+          </div>
+          <div id="traceContent" class="empty-state"><p>每次工具调用都会留下可审计记录。</p></div>
+        </section>
+      </aside>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
+

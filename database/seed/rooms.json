@@ -1,0 +1,12 @@
+[
+  {"room_id": "B201", "room_name": "研讨室 B201", "building": "B", "capacity": 8, "enabled": true, "requires_lab": false, "equipment": ["projector", "whiteboard"], "distance_to_library": 160, "noise_level": 3},
+  {"room_id": "B202", "room_name": "研讨室 B202", "building": "B", "capacity": 4, "enabled": true, "requires_lab": false, "equipment": ["whiteboard"], "distance_to_library": 165, "noise_level": 2},
+  {"room_id": "B203", "room_name": "研讨室 B203", "building": "B", "capacity": 12, "enabled": true, "requires_lab": false, "equipment": ["projector"], "distance_to_library": 170, "noise_level": 3},
+  {"room_id": "B204", "room_name": "研讨室 B204", "building": "B", "capacity": 20, "enabled": true, "requires_lab": false, "equipment": ["projector", "video_conference"], "distance_to_library": 180, "noise_level": 2},
+  {"room_id": "B205", "room_name": "研讨室 B205", "building": "B", "capacity": 8, "enabled": false, "requires_lab": false, "equipment": ["projector"], "distance_to_library": 185, "noise_level": 3},
+  {"room_id": "C301", "room_name": "研讨室 C301", "building": "C", "capacity": 8, "enabled": true, "requires_lab": false, "equipment": ["projector", "whiteboard"], "distance_to_library": 200, "noise_level": 2},
+  {"room_id": "C302", "room_name": "研讨室 C302", "building": "C", "capacity": 6, "enabled": true, "requires_lab": false, "equipment": ["whiteboard"], "distance_to_library": 205, "noise_level": 1},
+  {"room_id": "C303", "room_name": "研讨室 C303", "building": "C", "capacity": 16, "enabled": true, "requires_lab": false, "equipment": ["projector", "video_conference"], "distance_to_library": 210, "noise_level": 3},
+  {"room_id": "C304", "room_name": "研讨室 C304", "building": "C", "capacity": 10, "enabled": true, "requires_lab": true, "equipment": ["projector"], "distance_to_library": 215, "noise_level": 2},
+  {"room_id": "C305", "room_name": "研讨室 C305", "building": "C", "capacity": 4, "enabled": true, "requires_lab": false, "equipment": ["projector"], "distance_to_library": 220, "noise_level": 2}
+]

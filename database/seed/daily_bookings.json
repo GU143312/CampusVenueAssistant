@@ -1,0 +1,6 @@
+[
+  {"room_id": "C301", "start": "15:30", "end": "17:30", "status": "CONFIRMED"},
+  {"room_id": "C303", "start": "17:00", "end": "18:00", "status": "CONFIRMED"},
+  {"room_id": "B201", "start": "14:00", "end": "15:30", "status": "CONFIRMED"},
+  {"room_id": "B203", "start": "15:30", "end": "17:30", "status": "CANCELLED"}
+]

@@ -115,7 +115,7 @@ def test_schedule_privacy_and_qualification(service):
 def test_policy_citations_and_no_match(service):
     hits = service.policies("时长多久")
     assert hits["data"]["clauses"][0]["clause_id"] == "P001"
-    assert hits["data"]["clauses"][0]["source"] == "data/policies.json#P001"
+    assert hits["data"]["clauses"][0]["source"] == "database/policies.json#P001"
     assert not service.policies("xyz-unrelated")["data"]["matched"]
     assert service.policies("", 3)["code"] == "INVALID_ARGUMENT"
 

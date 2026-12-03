@@ -1,7 +1,7 @@
 {
   "status":"planned_natural_language_evaluation_not_executed",
   "clock":"2026-10-20T09:00:00+08:00",
-  "dataset":"simulated_campus_v1",
+  "dataset":"campus_shared_v1",
   "repeats_per_case":3,
   "cases":[
     {"id":"R01","input":"2026-10-23，6人，15:30至19:30之间使用120分钟，必须有投影，偏好C座。","expected":"查询16个候选，前5个中首选C301 17:30-19:30；不创建预约"},

@@ -1,6 +1,4 @@
 import hashlib
-import json
-import os
 import sqlite3
 import uuid
 from collections import Counter
@@ -11,18 +9,14 @@ from zoneinfo import ZoneInfo
 from pydantic import ValidationError
 
 from domain.schemas import SearchRequest
-from storage.repository import ROOT, connect_readonly
+from storage.repository import campus_dataset, connect_readonly
 
 TZ = ZoneInfo("Asia/Macau")
-POLICY = json.loads((ROOT / "data/policies.json").read_text(encoding="utf-8"))
+POLICY = campus_dataset.POLICY
 
 
 def now_local():
-    raw = os.environ.get("CAMPUS_NOW")
-    now = datetime.fromisoformat(raw) if raw else datetime.now(TZ)
-    if now.tzinfo is None:
-        raise ValueError("CAMPUS_NOW must include a timezone offset")
-    return now.astimezone(TZ)
+    return campus_dataset.scenario_now()
 
 
 def envelope(data=None, code="OK", message=None):
@@ -53,8 +47,10 @@ class QueryService:
                     return envelope(code="RULE_MISMATCH", message="Fixture and policy versions differ; reseed demo")
                 if not base <= req.date_local < base + timedelta(days=int(metadata["horizon_days"])):
                     return envelope(code="DATA_OUT_OF_RANGE", message="Requested date is outside the seeded data; reseed demo")
-                rooms = [dict(r) for r in con.execute("SELECT * FROM rooms ORDER BY room_id")]
-                bookings = [dict(r) for r in con.execute("SELECT room_id,start_ts,end_ts FROM bookings WHERE status='confirmed'")]
+                rooms = campus_dataset.read_rooms(con)
+                first = datetime.combine(req.date_local, req.earliest_start)
+                last = datetime.combine(req.date_local, req.latest_end)
+                bookings = campus_dataset.read_occupancy(con, first.isoformat(), last.isoformat())
             finally:
                 con.close()
         except (sqlite3.Error, KeyError, ValueError):
@@ -64,7 +60,7 @@ class QueryService:
         last = datetime.combine(req.date_local, req.latest_end, TZ)
         candidates, excluded = [], Counter()
         for room in rooms:
-            equipment = json.loads(room["equipment"])
+            equipment = room["equipment"]
             reason = (
                 "disabled" if not room["enabled"] else
                 "qualification" if room["requires_lab"] else
@@ -78,12 +74,15 @@ class QueryService:
             while start + timedelta(minutes=req.duration_minutes) <= last:
                 end = start + timedelta(minutes=req.duration_minutes)
                 start_ts, end_ts = int(start.timestamp()), int(end.timestamp())
-                conflict = any(b["room_id"] == room["room_id"] and b["start_ts"] < end_ts and b["end_ts"] > start_ts for b in bookings)
+                local_start = start.replace(tzinfo=None).isoformat()
+                local_end = end.replace(tzinfo=None).isoformat()
+                conflict = any(b["room_id"] == room["room_id"] and b["start_at"] < local_end
+                               and b["end_at"] > local_start for b in bookings)
                 if start > self.now and not conflict:
                     feasible += 1
                     digest = hashlib.sha256(f"{room['room_id']}:{start_ts}:{end_ts}:{POLICY['version']}".encode()).hexdigest()[:16]
-                    candidates.append({"candidate_id": f"cand_{digest}", "room_id": room["room_id"],
-                        "building": room["building"], "capacity": room["capacity"], "equipment": equipment,
+                    candidates.append({**room, "candidate_id": f"cand_{digest}",
+                        "start_at": local_start, "end_at": local_end,
                         "start_ts": start_ts, "end_ts": end_ts, "start_local": start.isoformat(), "end_local": end.isoformat(),
                         "preferred_building_match": room["building"] == req.preferred_building,
                         "rule_ids": [p["clause_id"] for p in POLICY["clauses"]]})
@@ -128,10 +127,11 @@ class QueryService:
                     return envelope(code="NOT_FOUND", message="Unknown room")
                 if not room["enabled"] or room["requires_lab"]:
                     return envelope(code="FORBIDDEN", message="Room unavailable to the ordinary demo user")
-                start = int(datetime.combine(d, time.min, TZ).timestamp())
-                rows = con.execute("SELECT start_ts,end_ts FROM bookings WHERE room_id=? AND status='confirmed' AND start_ts<? AND end_ts>? ORDER BY start_ts", (room_id, start + 86400, start)).fetchall()
+                midnight = datetime.combine(d, time.min)
+                busy = campus_dataset.read_occupancy(con, midnight.isoformat(), (midnight + timedelta(days=1)).isoformat())
                 return envelope({"room_id": room_id, "date_local": d.isoformat(), "opening": ["08:00", "22:00"],
-                    "busy": [{"start_local": datetime.fromtimestamp(r[0], TZ).isoformat(), "end_local": datetime.fromtimestamp(r[1], TZ).isoformat()} for r in rows]})
+                    "busy": [{"start_local": r["start_at"] + "+08:00", "end_local": r["end_at"] + "+08:00"}
+                             for r in busy if r["room_id"] == room_id]})
             finally:
                 con.close()
         except ValueError:

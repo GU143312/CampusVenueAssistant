@@ -1,12 +1,16 @@
 import os
 import sqlite3
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+sys.path.insert(0, str(ROOT.parent / "database"))
+import campus_dataset
+
 
 def database_path():
-    return Path(os.environ.get("CAMPUS_DB") or ROOT / "data" / "demo.sqlite").resolve()
+    return Path(os.environ.get("CAMPUS_DB") or campus_dataset.DEFAULT_DB).resolve()
 
 
 def connect_readonly(path=None):
