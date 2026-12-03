@@ -52,6 +52,8 @@
 
 ## 边界与下一步
 
+12月4日提交前整合：保留远端 `39c497e` 的旧 Gradio 多轮预约与 revision 检查；解决 `mcp_server/server.py` 相邻工具声明冲突，同时保留新版 `hybrid_workflow` 与旧版 `prepare_booking(..., revision)`。合并后的第一组完整 `pytest -q` 为112 passed（26.72秒），第二组为15 passed（3.72秒）；`evaluation/verify_shared.py`、`evaluation/verify_hybrid.py` 均通过。前端 `npm run lint`、`npm run build` 通过；许可证生成器清除末尾多余空行。
+
 - 默认规则解析、可选真实模型；页面显示实际模式。真实API冒烟不代表自然语言覆盖率、稳定性、延迟/成本或框架优劣的正式对照结论。
 - 设施记录不是实时空闲插座；Mixed未注明各类型数量，约数未知不保证最低数；通勤为模拟估算，未接校园导航或实时电梯。
 - 用户随机标识用于本机演示，不能替代生产身份认证；没有新增统一登录、语音或复杂长期记忆。

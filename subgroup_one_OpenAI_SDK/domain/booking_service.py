@@ -28,33 +28,54 @@ class BookingService:
                     action_id TEXT PRIMARY KEY, session_id TEXT NOT NULL, user_id TEXT NOT NULL,
                     kind TEXT NOT NULL, payload TEXT NOT NULL, status TEXT NOT NULL,
                     expires REAL NOT NULL, result TEXT)""")
+                con.execute("""CREATE TABLE IF NOT EXISTS sdk_revisions (
+                    session_id TEXT NOT NULL, user_id TEXT NOT NULL, revision INTEGER NOT NULL,
+                    PRIMARY KEY(session_id,user_id))""")
                 yield con
         finally:
             con.close()
+
+    @staticmethod
+    def revision(con, session_id, user_id):
+        row = con.execute("SELECT revision FROM sdk_revisions WHERE session_id=? AND user_id=?",
+                          (session_id, user_id)).fetchone()
+        return row[0] if row else 0
+
+    def advance(self, con, session_id, user_id):
+        con.execute("""INSERT INTO sdk_revisions VALUES(?,?,1) ON CONFLICT(session_id,user_id)
+                    DO UPDATE SET revision=revision+1""", (session_id, user_id))
+        con.execute("UPDATE sdk_actions SET status='SUPERSEDED' WHERE session_id=? AND user_id=? AND status='PENDING'",
+                    (session_id, user_id))
+        return self.revision(con, session_id, user_id)
 
     def _action(self, con, session_id, user_id, kind, payload):
         if not session_id or not user_id:
             raise ValueError("缺少演示用户或会话")
         con.execute("UPDATE sdk_actions SET status='SUPERSEDED' WHERE session_id=? AND user_id=? AND status='PENDING'",
                     (session_id, user_id))
+        revision = self.revision(con, session_id, user_id)
+        payload = {**payload, "revision": revision}
         action_id = uuid.uuid4().hex
         expires = self.clock() + 20 * 60
         con.execute("INSERT INTO sdk_actions VALUES(?,?,?,?,?,'PENDING',?,NULL)",
                     (action_id, session_id, user_id, kind, json.dumps(payload), expires))
-        return dict(action_id=action_id, action_type=kind, status="PENDING", expires_at=expires)
+        return dict(action_id=action_id, action_type=kind, status="PENDING", expires_at=expires, revision=revision)
 
     def invalidate(self, session_id, user_id):
         with self.transaction() as con:
-            con.execute("UPDATE sdk_actions SET status='SUPERSEDED' WHERE session_id=? AND user_id=? AND status='PENDING'",
-                        (session_id, user_id))
-        return envelope({"invalidated": True})
+            revision = self.advance(con, session_id, user_id)
+        return envelope({"invalidated": True, "revision": revision})
 
-    def prepare_booking(self, request, session_id, user_id):
-        # Even an invalid/empty replacement request invalidates the previous approval.
-        self.invalidate(session_id, user_id)
+    def prepare_booking(self, request, session_id, user_id, revision=None):
+        # Take the revision before the potentially slow search. Never publish an
+        # older completion over a newer edit, even for empty results or recovery.
+        if revision is None:
+            revision = self.invalidate(session_id, user_id)["data"]["revision"]
         result = QueryService(self.path).search(request)
-        if result["ok"] and result["data"]["candidates"]:
-            with self.transaction() as con:
+        with self.transaction() as con:
+            if self.revision(con, session_id, user_id) != revision or revision < 1:
+                return envelope(code="STALE_REQUIREMENTS", message="需求已更新，本次查询结果已丢弃。")
+            if result["ok"] and result["data"]["candidates"]:
                 result["data"]["pending_action"] = self._action(
                     con, session_id, user_id, "CREATE_BOOKING", result["data"])
         return result
@@ -66,8 +87,8 @@ class BookingService:
         return envelope({"bookings": rows})
 
     def prepare_cancel(self, booking_id, session_id, user_id):
-        self.invalidate(session_id, user_id)
         with self.transaction() as con:
+            self.advance(con, session_id, user_id)
             row = con.execute("SELECT * FROM bookings WHERE booking_id=? AND user_id=? AND status='CONFIRMED'",
                               (booking_id, user_id)).fetchone()
             if row is None:
@@ -99,6 +120,9 @@ class BookingService:
                 con.execute("UPDATE sdk_actions SET status='EXPIRED' WHERE action_id=?", (action_id,))
                 return envelope(code="EXPIRED", message="确认已过期，请重新发起")
             payload = json.loads(action["payload"])
+            revision = payload.get("revision")
+            if revision != self.revision(con, session_id, user_id):
+                return envelope(code="INVALID_ACTION", message="旧需求不能执行，请重新查询。")
             if action["kind"] == "CANCEL_BOOKING":
                 if candidate_id is not None:
                     return envelope(code="INVALID_ACTION", message="取消操作不接受预约候选")
@@ -129,6 +153,6 @@ class BookingService:
                 con.execute("UPDATE sdk_actions SET status='CONFIRMED',result=? WHERE action_id=?",
                             (json.dumps(result), action_id))
                 return envelope(result)
-        recovery = self.prepare_booking(recover_request, session_id, user_id)
+        recovery = self.prepare_booking(recover_request, session_id, user_id, revision)
         return {**envelope(code="CONFLICT", message="原方案已变化，已重新查询；替代方案需要再次确认。"),
                 "data": {"recovery": recovery}}

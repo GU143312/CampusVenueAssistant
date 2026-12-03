@@ -31,5 +31,5 @@ async function include(dependency) {
 for (const dependency of dependencies) await include(dependency);
 await writeFile(
   new URL("../../web/app/THIRD_PARTY_NOTICES.txt", import.meta.url),
-  notices,
+  notices.trimEnd() + "\n",
 );
