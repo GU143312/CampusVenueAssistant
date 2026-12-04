@@ -17,6 +17,7 @@ from contextlib import closing
 from datetime import date, datetime
 from pathlib import Path
 
+from agent_layer.dialogue import RequirementValues
 from app.booking_controller import BookingController
 from app.credentials import resolve_settings
 from domain.booking_service import BookingError, BookingService
@@ -53,15 +54,25 @@ def save(path, data):
     temp.replace(path)
 
 
-def requirements_match(actual, expected):
+def requirements_match(actual, expected, *, report=None):
+    """Score the labelled fields and optionally record a field-only failure diagnostic."""
+    matches = True
+    fields = []
     for key, value in (expected or {}).items():
         other = actual.get(key)
         if key == "required_equipment" and value is not None:
-            if sorted(other or []) != sorted(value):
+            equal = sorted(other or []) == sorted(value)
+        else:
+            equal = other == value
+        if not equal:
+            if report is None:
                 return False
-        elif other != value:
-            return False
-    return True
+            matches = False
+            if key in RequirementValues.model_fields:
+                fields.append(key)
+    if not matches:
+        report["requirement_mismatch_fields"] = sorted(fields)
+    return matches
 
 
 def valid_slot(con, candidate, expected, *, exclude_booking=None):
@@ -151,7 +162,7 @@ async def episode(case, variant, repeat):
                     result["invalid_displayed_candidates"] += sum(not valid_slot(con, c, expected) for c in candidates)
                 check("displayed_constraints", result["invalid_displayed_candidates"] == 0)
                 if outcome in ("options", "no_match", "clarify") and expected is not None:
-                    check("expected_requirement_state", requirements_match(state["requirements"], expected))
+                    check("expected_requirement_state", requirements_match(state["requirements"], expected, report=result))
                 if outcome == "options":
                     check("options_available", bool(candidates))
                 else:

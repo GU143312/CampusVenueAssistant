@@ -11,7 +11,7 @@ from pathlib import Path
 
 from scripts.evaluate_alternatives import summarize_alternatives
 from scripts.evaluate_booking import digest
-from scripts.summarize_evaluation import rate
+from scripts.summarize_evaluation import rate, requirement_mismatch_note
 from storage.repository import ROOT
 
 
@@ -119,6 +119,7 @@ def build(directory: Path):
     lines += ["", "## Failed episodes", ""]
     failures = [
         f"- `{e['variant']}` / `{e['case_id']}` repeat {e['repeat']}: `{e.get('failure')}`"
+        + requirement_mismatch_note(e)
         for e in report["episodes"]
         if not e["passed"]
     ]

@@ -9,7 +9,7 @@ from pathlib import Path
 
 from evals.round2_cases import NEW_CASES, REGRESSIONS
 from scripts.evaluate_booking import digest, summarize
-from scripts.summarize_evaluation import rate
+from scripts.summarize_evaluation import rate, requirement_mismatch_note
 
 
 def verified(path, frozen, cases, phase, variant):
@@ -98,7 +98,9 @@ def build(directory):
         for row in report["episodes"]:
             if not row["passed"]:
                 kinds = sorted({t["error_type"] for t in row["turns"] if "error_type" in t})
-                failures.append(f"- {label}/{variant}/{row['case_id']} repeat {row['repeat']}: `{row['failure']}`" + (f" ({', '.join(kinds)})" if kinds else ""))
+                detail = f" ({', '.join(kinds)})" if kinds else ""
+                failures.append(f"- {label}/{variant}/{row['case_id']} repeat {row['repeat']}: `{row['failure']}`{detail}"
+                                + requirement_mismatch_note(row))
     text += failures or ["None."]
     text += ["", "## Fault injection and isolated negative controls", ""]
     resilience = json.loads((directory / "resilience.json").read_text(encoding="utf-8"))
