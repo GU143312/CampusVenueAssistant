@@ -11,6 +11,7 @@ from domain.schemas import SearchRequest
 from storage.repository import campus_dataset, connect_readonly
 
 from availability import search as shared_search
+from rule_retrieval import retrieve
 
 TZ = ZoneInfo("Asia/Macau")
 POLICY = campus_dataset.POLICY
@@ -70,15 +71,8 @@ class QueryService:
     def policies(self, query: str, top_k=3):
         if not isinstance(query, str) or not query.strip() or len(query) > 500 or type(top_k) is not int or not 1 <= top_k <= 5:
             return envelope(code="INVALID_ARGUMENT", message="Provide a query (1-500 characters) and top_k (1-5)")
-        q = query.casefold()
-        # Transparent lexical baseline, not embedding search or a confidence probability.
-        hits = []
-        for clause in POLICY["clauses"]:
-            score = sum(word in q for word in clause["keywords"])
-            if score:
-                hits.append({k: v for k, v in clause.items() if k != "keywords"} | {"score": score, "version": POLICY["version"]})
-        hits.sort(key=lambda p: (-p["score"], p["clause_id"]))
-        return envelope({"clauses": hits[:top_k], "retrieval": "keyword_baseline", "matched": bool(hits)})
+        hits = retrieve(query, "keyword", top_k)
+        return envelope({"clauses": hits, "retrieval": "keyword_baseline", "matched": bool(hits)})
 
     def schedule(self, room_id, date_local):
         from contextlib import closing

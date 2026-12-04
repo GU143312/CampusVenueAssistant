@@ -1,5 +1,7 @@
 # Cross-group booking demonstration
 
+The shared chat also has two default-off offline experiments. Run `python evaluation/verify_experiments.py` for the paired rule retrieval and returning-user preference measurements on both HTTP adapters. [Methods, commands and results](EXPERIMENTS.md)
+
 Run `python evaluation/verify_shared.py` from the repository root after installing both project environments. Each run creates a temporary SQLite database and uses the SDK MCP subprocess and FastAPI endpoints. The optional language models are disabled.
 
 | B101 on 7 Dec 2026, 18:30–19:00 | Remaining seats |

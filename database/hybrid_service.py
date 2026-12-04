@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+import os
 import sqlite3
 import time
 import uuid
@@ -16,6 +17,8 @@ from hybrid_contract import empty_state, values, checklist, validate_value, LABE
 from hybrid_parser import intent, extract
 from hybrid_rules import validate_requirements, socket_evidence, travel_details, qualify
 from room_schedule import room_schedule
+import preference_memory
+from rule_retrieval import clarification_citations, excerpts, retrieve
 
 
 class StaleVersion(ValueError):
@@ -25,6 +28,8 @@ class StaleVersion(ValueError):
 class HybridService:
     def __init__(self, path, route, clock=time.time):
         self.path, self.route, self.clock = Path(path).resolve(), route, clock
+        self.rule_mode = os.getenv("CAMPUS_RULE_RETRIEVAL", "off").lower()
+        self.memory_enabled = os.getenv("CAMPUS_PREFERENCE_MEMORY", "0") == "1"
 
     @contextmanager
     def transaction(self):
@@ -170,8 +175,10 @@ class HybridService:
                 return self._view(con,session_id,user_id,state,"该消息已处理；显示当前状态，未重复执行。")
             if version != state["version"]:
                 raise StaleVersion("需求已在其他操作中更新，请刷新后重试。")
-            state.pop("pending_extraction",None)
             kind = "booking" if edit is not None else intent(message,state)
+            if kind == "experiment":
+                return self._experiment(con, session_id, user_id, state, message, request_id, fingerprint)
+            state.pop("pending_extraction",None)
             state["history"].append({"role":"user","content":message})
             if kind in ("sockets","travel","schedule") and not extraction_error:
                 result = self._information(con,state,kind,message)
@@ -179,6 +186,10 @@ class HybridService:
                 result = {"kind":"list","message":"下面是当前用户的有效预约。","candidates":[],"action":None}
             elif kind == "help":
                 result = {"kind":"help","message":"可以描述预约需求，或直接问插座、通勤、课表。需求明确后仍需独立确认预约。","action":None,"candidates":[]}
+                if self.rule_mode in ("keyword", "tfidf"):
+                    result["message"] += " 输入「/规则 自习冲突」可查阅相关条款与出处。"
+                if self.memory_enabled:
+                    result["message"] += " " + preference_memory.HELP
             elif message.strip() in ("好的","好","确认","确认预约","是的") and edit is None:
                 result = copy.deepcopy(state.get("last_response") or {})
                 result["message"] = "文字回复不会执行预约；请核对候选卡后点击明确的确认按钮。"
@@ -212,6 +223,10 @@ class HybridService:
                         keys = sorted(issues,key=lambda k: (issues[k]["status"]!="有歧义", list(LABELS).index(k) if k in LABELS else -1))[:2]
                         result = {"kind":"clarify","message":" ".join(issues[k]["reason"] for k in keys),
                             "questions":[{"field":k, **issues[k]} for k in keys],"candidates":[],"action":None}
+                        hits = clarification_citations(result["questions"], self.rule_mode)
+                        if hits:
+                            result.update(clauses=hits, retrieval_mode=self.rule_mode)
+                            result["message"] += "\n相关条款：" + excerpts(hits)
                     else:
                         try:
                             result = self._search(con,state,session_id,user_id,req)
@@ -224,6 +239,33 @@ class HybridService:
             state["requests"] = (state["requests"]+[[request_id,fingerprint]])[-100:]
             self._save(con,session_id,user_id,state)
             return self._view(con,session_id,user_id,state)
+
+    def _experiment(self, con, session_id, user_id, state, message, request_id, fingerprint):
+        command, *args = message.split()
+        if command == "/规则":
+            if self.rule_mode not in ("keyword", "tfidf"):
+                reply = {"message": "规则检索未开启。"}
+            elif not args:
+                reply = {"message": "请输入检索问题，例如「/规则 自习冲突」。"}
+            else:
+                hits = retrieve(" ".join(args), self.rule_mode)
+                reply = {"retrieval_mode": self.rule_mode, "clauses": hits,
+                         "message": excerpts(hits) or "没有匹配的条款。预约时仍会核验全部规则。"}
+        elif self.memory_enabled:
+            reply = preference_memory.manage(con, self.route, user_id, command, args)
+        else:
+            reply = {"message": "跨对话偏好未开启。"}
+
+        history = (state["history"] + [{"role": "user", "content": message},
+                                       {"role": "assistant", "content": reply["message"]}])[-60:]
+        # Show profile controls transiently. Clear can remove the only stored profile values.
+        # Keep the booking response, pending information/extraction and confirmation intact.
+        if command == "/规则":
+            state["history"] = history
+        state["requests"] = (state["requests"] + [[request_id, fingerprint]])[-100:]
+        self._save(con, session_id, user_id, state)
+        return {"kind": "experiment", "action": None, "candidates": [], **self._view(con, session_id, user_id, state),
+                "history": history, **reply}
 
     def _information(self, con, state, kind, message):
         existing = state.get("info") or {}
@@ -279,6 +321,8 @@ class HybridService:
             signature=[(l["room_id"],l["start_at"],l["end_at"]) for l in candidate["legs"]]
             candidate["candidate_id"]=hashlib.sha256(json.dumps([signature,req],sort_keys=True).encode()).hexdigest()[:24]
             qualified.append(candidate)
+        remembered = (preference_memory.active(preference_memory.read(con, self.route, user_id), state["fields"])
+                      if self.memory_enabled else {})
         def ranking(c):
             socket_score=sum(e["verdict"]=="met" for e in c["sockets"]) if req.get("socket_mode")=="preferred" else 0
             # Qualitative abundance is only a preference, never evidence of a minimum count.
@@ -291,10 +335,14 @@ class HybridService:
                 return (0,0)
             richness=min((abundance(e) for e in c["sockets"]),default=(0,0)) if req.get("socket_mode")=="preferred" else (0,0)
             minutes=c["approach"]["minutes"] if c["approach"] and req["travel_priority"] else 0
-            return (not c["bookable"],minutes,-socket_score,-richness[0],-richness[1],-c["usable_minutes"],c["building"]!=req.get("preferred_building"),c["start_at"],c["room_id"])
+            return (not c["bookable"],minutes,-socket_score,-richness[0],-richness[1],-c["usable_minutes"],
+                    c["building"]!=req.get("preferred_building"),preference_memory.tie_break(c, remembered),
+                    c["start_at"],c["room_id"])
         qualified.sort(key=ranking)
         qualified=qualified[:6]
         message="请核对需求和候选详情，点击确认后才会预约。"
+        if remembered:
+            message += " 同等条件参考了已保存的偏好，可输入「/查看偏好」核对。"
         if req.get("socket_mode")=="preferred":
             message+=" 插座偏好排序参考记录丰富程度：很多／每座附近、精确数量、约数、未知；这不是实测数量比较。"
         if not qualified:
