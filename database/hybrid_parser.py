@@ -21,6 +21,9 @@ def number(raw):
 
 
 def intent(text, state):
+    command = text.split(maxsplit=1)[:1]
+    if command and command[0] in {"/规则", "/同意记住", "/查看偏好", "/清除偏好"}:
+        return "experiment"
     if re.search(r"(取消|撤销).*(插座|投影|白板|楼栋|电梯|限制|要求|偏好)", text):
         return "booking"
     if re.search(r"取消|撤销", text):
@@ -192,6 +195,7 @@ def extract(text, state, now, kind="booking", proposal=None):
     pref = re.search(r"(?:最好|偏好|优先|喜欢)(?:在)?\s*([BCON])(?:座|栋|楼)", upper)
     if building: set_value("building", building[1])
     if pref: set_value("preferred_building",pref[1])
+    if re.search(r"取消楼栋偏好|没有楼栋偏好",text): set_value("preferred_building",None)
     if re.search(r"不限(?:房间|教室)|取消指定房间",text): set_value("room",None)
     if re.search(r"不限楼栋|取消楼栋要求",text): set_value("building",None)
 

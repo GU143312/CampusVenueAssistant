@@ -19,7 +19,8 @@ class Envelope(BaseModel):
 
 
 def server_connection(*, booking=False):
-    env = {k: os.environ[k] for k in ("CAMPUS_DB", "CAMPUS_NOW") if os.environ.get(k)}
+    env = {k: os.environ[k] for k in ("CAMPUS_DB", "CAMPUS_NOW", "CAMPUS_RULE_RETRIEVAL",
+                                      "CAMPUS_PREFERENCE_MEMORY") if os.environ.get(k)}
     env.update({"PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
     if booking:
         env["CAMPUS_CONFIRM_TOOL"] = "1"
