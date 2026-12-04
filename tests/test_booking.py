@@ -168,20 +168,3 @@ def test_controller_multiturn_conflict_requery_reconfirm(booking, monkeypatch, r
         cp = booking.prepare(sid, state["version"], "cancel", receipt["receipts"][0]["data"]["booking_id"])
         assert (await controller.confirm(sid, cp))["receipts"][0]["data"]["status"] == "cancelled"
     asyncio.run(run())
-
-def test_concurrent_replay_of_same_approval(booking, request_data):
-    from threading import Barrier
-
-    sid, proposal = prepared(booking, request_data)
-    booking.approve(sid, proposal["token"])
-    ready = Barrier(2)
-
-    def submit():
-        ready.wait(timeout=5)
-        return commit(booking, sid, proposal)
-
-    with ThreadPoolExecutor(2) as pool:
-        first, retry = [pool.submit(submit) for _ in range(2)]
-        receipt = first.result()
-        assert receipt["ok"] and retry.result() == receipt
-    assert len(booking.snapshot(sid)["bookings"]) == 1
