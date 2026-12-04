@@ -357,3 +357,5 @@ CAMPUS_NOW=2026-10-20T09:00:00+08:00 GRADIO_ANALYTICS_ENABLED=False uv run --loc
 - Cemri et al., *Why Do Multi-Agent LLM Systems Fail?* (2025): https://arxiv.org/abs/2503.13657 — 后续失败分类参考。
 
 数据来源：`scripts/seed.py` 人工定义的 10 个模拟房间和 28 条初始预约；`data/policies.json` 人工编写的模拟规则。不是学校真实数据。
+
+任务二材料包括[研究证据对应表](docs/RESEARCH_EVIDENCE.md)、[开发案例与评分协议](evals/alternative_acceptance/README.md)和[独立验收记录及待解决问题](docs/TASK2_ACCEPTANCE.md)。

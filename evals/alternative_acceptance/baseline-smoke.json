@@ -1,0 +1,78 @@
+{
+  "mode": "scripted_parser_real_mcp",
+  "passed": true,
+  "checks": [
+    "clarify",
+    "search",
+    "headcount_change",
+    "stale_confirmation_rejected",
+    "commit_conflict",
+    "alternatives_without_write",
+    "reconfirm",
+    "idempotent_retry",
+    "cancel"
+  ],
+  "turn_metrics": [
+    {
+      "tool_calls": 0,
+      "variant": "state",
+      "model_requests": 0,
+      "persistent_unresolved": [],
+      "total_seconds": 0.016
+    },
+    {
+      "tool_calls": 2,
+      "variant": "state",
+      "model_requests": 0,
+      "persistent_unresolved": [],
+      "tool_trace": [
+        {
+          "tool": "search_policies",
+          "code": "OK",
+          "seconds": 1.484
+        },
+        {
+          "tool": "search_available_rooms",
+          "code": "OK",
+          "seconds": 1.734
+        }
+      ],
+      "proposed_candidate_ids": [
+        "cand_e25f882c87a7b737",
+        "cand_39ba8a2a8995ecff",
+        "cand_4bda88408c015e2e",
+        "cand_df6c0b830e1d1501",
+        "cand_4dd64bbc758c107c"
+      ],
+      "verifier_rejections": 0,
+      "total_seconds": 3.25
+    },
+    {
+      "tool_calls": 2,
+      "variant": "state",
+      "model_requests": 0,
+      "persistent_unresolved": [],
+      "tool_trace": [
+        {
+          "tool": "search_policies",
+          "code": "OK",
+          "seconds": 1.813
+        },
+        {
+          "tool": "search_available_rooms",
+          "code": "OK",
+          "seconds": 1.593
+        }
+      ],
+      "proposed_candidate_ids": [
+        "cand_4bda88408c015e2e",
+        "cand_df6c0b830e1d1501",
+        "cand_4f7652728d741e3a",
+        "cand_096d38d2e05078a4",
+        "cand_72d8da6f07cef62f"
+      ],
+      "verifier_rejections": 0,
+      "total_seconds": 3.437
+    }
+  ]
+}

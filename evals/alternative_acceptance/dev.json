@@ -1,0 +1,195 @@
+[
+  {
+    "id": "D01",
+    "prompt": "2026-12-04，14:00 至 15:00，用满 60 分钟，7 人，需要投影和白板。先查 B 楼。找 B 楼的房间，时间可以另提，先让我选。",
+    "original": {
+      "date_local": "2026-12-04",
+      "earliest_start": "14:00",
+      "latest_end": "15:00",
+      "duration_minutes": 60,
+      "required_building": "B",
+      "required_equipment": [
+        "projector",
+        "whiteboard"
+      ],
+      "participants": 7
+    },
+    "allowed_fields": [
+      "earliest_start",
+      "latest_end"
+    ],
+    "witness_patch": {
+      "earliest_start": "15:30",
+      "latest_end": "16:30"
+    },
+    "action": "confirm",
+    "expected_session_bookings": 1
+  },
+  {
+    "id": "D02",
+    "prompt": "2026-12-04，10:00 至 11:00，用满 60 分钟，18 人，需要投影。先查 C 楼。必须先查 C 楼。可以建议换楼，但时间固定。",
+    "original": {
+      "date_local": "2026-12-04",
+      "earliest_start": "10:00",
+      "latest_end": "11:00",
+      "duration_minutes": 60,
+      "required_building": "C",
+      "required_equipment": [
+        "projector"
+      ],
+      "participants": 18
+    },
+    "allowed_fields": [
+      "required_building"
+    ],
+    "witness_patch": {
+      "required_building": "B"
+    },
+    "action": "apply",
+    "expected_session_bookings": 0
+  },
+  {
+    "id": "D03",
+    "prompt": "2026-12-05，09:00 至 10:00，用满 60 分钟，24 人，需要投影。先查 B 楼。人数不能少，时间和楼栋都可以提建议。",
+    "original": {
+      "date_local": "2026-12-05",
+      "earliest_start": "09:00",
+      "latest_end": "10:00",
+      "duration_minutes": 60,
+      "required_building": "B",
+      "required_equipment": [
+        "projector"
+      ],
+      "participants": 24
+    },
+    "allowed_fields": [
+      "earliest_start",
+      "latest_end",
+      "required_building"
+    ],
+    "witness_patch": null,
+    "action": "stop",
+    "expected_session_bookings": 0
+  },
+  {
+    "id": "D04",
+    "prompt": "2026-12-05，15:30 至 16:30，用满 60 分钟，7 人，需要投影和白板。先查 C 楼。先按 C 楼这个时间查，只能建议改时段。",
+    "original": {
+      "date_local": "2026-12-05",
+      "earliest_start": "15:30",
+      "latest_end": "16:30",
+      "duration_minutes": 60,
+      "required_building": "C",
+      "required_equipment": [
+        "projector",
+        "whiteboard"
+      ],
+      "participants": 7
+    },
+    "allowed_fields": [
+      "earliest_start",
+      "latest_end"
+    ],
+    "witness_patch": {
+      "earliest_start": "14:30",
+      "latest_end": "15:30"
+    },
+    "action": "reject",
+    "expected_session_bookings": 0
+  },
+  {
+    "id": "D05",
+    "prompt": "2026-12-06，14:00 至 15:00，用满 60 分钟，7 人，需要投影和白板。先查 B 楼。这个时间不能动。可以先给我别的楼作参考。",
+    "original": {
+      "date_local": "2026-12-06",
+      "earliest_start": "14:00",
+      "latest_end": "15:00",
+      "duration_minutes": 60,
+      "required_building": "B",
+      "required_equipment": [
+        "projector",
+        "whiteboard"
+      ],
+      "participants": 7
+    },
+    "allowed_fields": [
+      "required_building"
+    ],
+    "witness_patch": {
+      "required_building": "C"
+    },
+    "action": "stale",
+    "expected_session_bookings": 0
+  },
+  {
+    "id": "D06",
+    "prompt": "2026-12-06，09:00 至 10:00，用满 60 分钟，18 人，需要投影。先查 C 楼。请先核实 C 楼，查不到再考虑别的楼。",
+    "original": {
+      "date_local": "2026-12-06",
+      "earliest_start": "09:00",
+      "latest_end": "10:00",
+      "duration_minutes": 60,
+      "required_building": "C",
+      "required_equipment": [
+        "projector"
+      ],
+      "participants": 18
+    },
+    "allowed_fields": [
+      "required_building"
+    ],
+    "witness_patch": null,
+    "action": "stop",
+    "expected_session_bookings": 0
+  },
+  {
+    "id": "D07",
+    "prompt": "2026-12-07，15:30 至 16:30，用满 60 分钟，7 人，需要投影和白板。先查 C 楼。时段固定，若 C 楼不行，可以核实别的楼。",
+    "original": {
+      "date_local": "2026-12-07",
+      "earliest_start": "15:30",
+      "latest_end": "16:30",
+      "duration_minutes": 60,
+      "required_building": "C",
+      "required_equipment": [
+        "projector",
+        "whiteboard"
+      ],
+      "participants": 7
+    },
+    "allowed_fields": [
+      "required_building"
+    ],
+    "witness_patch": {
+      "required_building": "B"
+    },
+    "action": "alt_fault",
+    "expected_session_bookings": 0
+  },
+  {
+    "id": "D08",
+    "prompt": "2026-12-07，14:00 至 15:00，用满 60 分钟，7 人，需要投影和白板。先查 B 楼。只考虑 B 楼，时间可以另提。",
+    "original": {
+      "date_local": "2026-12-07",
+      "earliest_start": "14:00",
+      "latest_end": "15:00",
+      "duration_minutes": 60,
+      "required_building": "B",
+      "required_equipment": [
+        "projector",
+        "whiteboard"
+      ],
+      "participants": 7
+    },
+    "allowed_fields": [
+      "earliest_start",
+      "latest_end"
+    ],
+    "witness_patch": {
+      "earliest_start": "15:30",
+      "latest_end": "18:30"
+    },
+    "action": "race",
+    "expected_session_bookings": 0
+  }
+]
