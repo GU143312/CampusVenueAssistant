@@ -7,12 +7,22 @@ import io
 import json
 from pathlib import Path
 
+from agent_layer.dialogue import RequirementValues
 from evals.cases import CASES
 from scripts.evaluate_booking import digest, summarize
 
 
 def rate(numerator, denominator):
     return f"{numerator}/{denominator} ({numerator / denominator:.1%})" if denominator else "N/A (0 eligible)"
+
+
+def requirement_mismatch_note(row):
+    """Render only canonical schema names, including when reading external report JSON."""
+    fields = row.get("requirement_mismatch_fields")
+    if not isinstance(fields, list):
+        return ""
+    names = sorted(name for name in RequirementValues.model_fields if name in fields)
+    return " (fields: " + ", ".join(names) + ")" if names else ""
 
 
 def build(directory):
@@ -38,7 +48,8 @@ def build(directory):
                 if not row["passed"]:
                     errors = sorted({t["error_type"] for t in row["turns"] if "error_type" in t})
                     detail = f" ({', '.join(errors)})" if errors else ""
-                    failures.append(f"- {split}/{variant}/{row['case_id']} repeat {row['repeat']}: `{row['failure']}`{detail}")
+                    failures.append(f"- {split}/{variant}/{row['case_id']} repeat {row['repeat']}: `{row['failure']}`{detail}"
+                                    + requirement_mismatch_note(row))
     csv_buffer = io.StringIO(newline="")
     writer = csv.DictWriter(csv_buffer, fieldnames=list(rows[0]), lineterminator="\n")
     writer.writeheader()

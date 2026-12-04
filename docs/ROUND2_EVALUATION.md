@@ -112,4 +112,33 @@ foreach ($variant in @('history', 'state', 'multi')) {
 
 最终回归为 35/36，剩余一次 h04/state 的需求标签不一致，不是解析错误；现有记录没有保存该次完整字段值，无法追溯具体字段的偏差，不臆测原因。新的 180 次场景中，history 为 48/60，state/multi 各 60/60；history 的 12 次失败均属于受控上下文截断。最终 216 次运行的模型解析错误为 0、usage 完整，但不宣称未来不会发生。下一轮可增加仅含字段名的语义差异诊断和独立新测试集；不得修改本轮结果来掩盖剩余失败。
 
+## 复核需求字段偏差
+
+新运行的逐次 JSON 在需求断言失败时增加 `requirement_mismatch_fields`。例如，预约及 Round 2 使用 `expected_requirement_state`；替代建议评测在核对原条件、拒绝或暂缓后的状态、应用后的条件以及建议内的修改请求时使用同一比较器。字段名按字母排序。生成的 Markdown 在对应失败条目旁显示这些字段，旧 JSON 仍可汇总。
+
+比较沿用原评分口径，只核对该步标签显式给出的键。设备列表忽略顺序，保留重复数；缺失字段按原有的 `dict.get` 规则处理。未知标签键仍参与判定，但只有 `RequirementValues` 声明的字段名可进入诊断。因此仅未知键有差异时，失败行中的诊断为 `[]`。成功、其他断言先失败或旧格式都可能没有该属性。私有替代建议运行的完整 `heldout-comparison.json` 包含原有检查点及需求快照；发布字段诊断时仅取该属性。
+
+以下命令在项目根目录执行，读取公开开发集 D07 的已有检查点并单独打印脱敏结果。无需模型、密钥或私有保留集。
+
+```sh
+uv run --locked python -c '
+import json
+from pathlib import Path
+from scripts.evaluate_booking import requirements_match
+from scripts.evaluate_alternatives import DEFAULT_CASES
+episodes = json.loads(Path("evals/results/2026-12-04-alt-dev/dev-comparison.json").read_text(encoding="utf-8"))["episodes"]
+row = next(e for e in episodes if (e["case_id"], e["variant"], e["repeat"]) == ("D07", "multi_alt", 2))
+case = next(c for c in json.loads(DEFAULT_CASES.read_text(encoding="utf-8-sig")) if c["id"] == "D07")
+state = next(c for c in row["checkpoints"] if c["step"] == "initial_query")
+diagnostic = {}
+assert row["failure"] == "original_requirements_preserved"
+assert not requirements_match(state["requirements"], case["original"], report=diagnostic)
+print(json.dumps(diagnostic))
+'
+```
+
+该次输出为 `{"requirement_mismatch_fields": ["required_building"]}`。该字段是 D07 在这一步显式核对的条件之一。旧的 Round 2 `state/h04` 第 2 次只留下断言名，缺少可比的状态快照，无法用此方法还原字段。上述复核使用已见开发记录，不计作新的模型试验或保留集得分。
+
+运行 `uv run --locked python -m pytest -q tests/test_requirement_diagnostics.py` 可离线验证字段顺序、隐私过滤和实际评测入口。兼容性测试读取 `2026-12-04-alt-heldout-rerun/heldout-public.json` 的全部 24 条脱敏记录，在临时目录重建公开 Markdown 和 CSV，并与归档逐字节比较。新评测代码需在新路径重新冻结才能用于新一轮正式运行。复现历史冻结运行应使用对应的历史源码和 manifest。
+
 更大范围的自然长对话、不限历史/摘要基线、不同模型、真实跨机器运行仍未验证。本轮“关闭机制”实验仅说明特定故障下的作用，不是对全部安全性的形式化证明。

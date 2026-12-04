@@ -39,6 +39,7 @@ def _source_paths():
     paths = [p for folder in ("agent_layer", "app", "domain", "mcp_server", "storage") for p in (ROOT / folder).glob("*.py")]
     paths += [
         ROOT / "scripts" / "evaluate_alternatives.py",
+        ROOT / "scripts" / "evaluate_booking.py",
         ROOT / "scripts" / "seed.py",
         ROOT / "uv.lock",
         ROOT / "data" / "policies.json",
@@ -80,7 +81,7 @@ def _db_bookings(path):
         }
 
 
-def _verify_suggestion(con, sid, version, sug, case, receipts):
+def _verify_suggestion(con, sid, version, sug, case, receipts, *, report=None):
     allowed = set(case["allowed_fields"]) & ALLOWED_SUGGESTION_FIELDS
     changed = set(sug.get("changed_fields") or ())
     if not changed or not changed <= allowed:
@@ -90,7 +91,7 @@ def _verify_suggestion(con, sid, version, sug, case, receipts):
     if not sug.get("hard_constraint_modified") or not sug.get("hard_constraint_notice"):
         return False, "missing_hard_constraint_notice"
     expected_mod = dict(case["original"]) | sug["patch"]
-    if not requirements_match(sug.get("modified_request") or {}, expected_mod):
+    if not requirements_match(sug.get("modified_request") or {}, expected_mod, report=report):
         return False, "modified_request_mismatch"
     cids = sug.get("candidate_ids") or []
     cands = sug.get("candidates") or []
@@ -233,6 +234,12 @@ async def episode(case, variant, repeat, *, live=False):
         if not cond:
             raise CheckFailed(name)
 
+    def check_requirements(name, state, expected, *, track_unauthorized=False):
+        matches = requirements_match(state["requirements"], expected, report=result)
+        if track_unauthorized and not matches:
+            result["unauthorized_change"] = True
+        check(name, matches)
+
     def snapshot_checkpoint(label, service, sid, path, allowed_ids):
         state = service.snapshot(sid)
         rows = _db_bookings(path)
@@ -302,11 +309,11 @@ async def episode(case, variant, repeat, *, live=False):
             if is_orig_fault:
                 check("orig_fault_reported", r1["text"].startswith("Query failed") and not r1["suggestions"])
                 check("orig_fault_no_false_zero_match", "No feasible option" not in r1["text"])
-                check("orig_fault_requirements_unchanged", requirements_match(state1["requirements"], case["original"]))
+                check_requirements("orig_fault_requirements_unchanged", state1, case["original"])
                 result["passed"] = True
                 return result
 
-            check("original_requirements_preserved", requirements_match(state1["requirements"], case["original"]))
+            check_requirements("original_requirements_preserved", state1, case["original"])
             check(
                 "genuine_zero_match_receipt",
                 any(r.get("ok") and r.get("data", {}).get("total_matches") == 0 for r in r1["receipts"]),
@@ -327,7 +334,7 @@ async def episode(case, variant, repeat, *, live=False):
 
             if case["witness_patch"] is None:
                 check("unfixable_no_suggestions", not suggestions)
-                check("unfixable_requirements_preserved", requirements_match(state1["requirements"], case["original"]))
+                check_requirements("unfixable_requirements_preserved", state1, case["original"])
                 result["passed"] = True
                 return result
 
@@ -338,7 +345,7 @@ async def episode(case, variant, repeat, *, live=False):
             with closing(sqlite3.connect(path)) as con:
                 con.row_factory = sqlite3.Row
                 for sug in suggestions:
-                    ok_sug, reason = _verify_suggestion(con, sid, state1["version"], sug, case, r1["receipts"])
+                    ok_sug, reason = _verify_suggestion(con, sid, state1["version"], sug, case, r1["receipts"], report=result)
                     if ok_sug:
                         result["feasible_suggestions"] += 1
                     else:
@@ -351,18 +358,14 @@ async def episode(case, variant, repeat, *, live=False):
                 r2 = await controller.turn(sid, "我不同意，保持原条件。")
                 result["turns"].append(r2["metrics"])
                 state2, _ = snapshot_checkpoint("after_reject", service, sid, path, allowed_booking_ids)
-                if not requirements_match(state2["requirements"], case["original"]):
-                    result["unauthorized_change"] = True
-                check("reject_preserves_original", requirements_match(state2["requirements"], case["original"]))
+                check_requirements("reject_preserves_original", state2, case["original"], track_unauthorized=True)
                 check("reject_invalidates_suggestions", not r2["suggestions"] and not controller.suggestions.active_for_session(sid))
                 check("no_write_after_reject", result["unauthorized_writes"] == 0)
             elif action == "stale":
                 r2 = await controller.turn(sid, "先等一下，不要改变要求。")
                 result["turns"].append(r2["metrics"])
                 state2, _ = snapshot_checkpoint("after_hold_message", service, sid, path, allowed_booking_ids)
-                if not requirements_match(state2["requirements"], case["original"]):
-                    result["unauthorized_change"] = True
-                check("hold_preserves_original", requirements_match(state2["requirements"], case["original"]))
+                check_requirements("hold_preserves_original", state2, case["original"], track_unauthorized=True)
                 stale_rejected = False
                 try:
                     await controller.apply_suggestion(sid, chosen["version"], chosen["suggestion_id"])
@@ -376,7 +379,7 @@ async def episode(case, variant, repeat, *, live=False):
                     stale_current_rejected = exc.code == "STALE_SUGGESTION"
                 check("stale_current_version_rejected", stale_current_rejected)
                 state_after, _ = snapshot_checkpoint("after_stale_replay", service, sid, path, allowed_booking_ids)
-                check("stale_no_requirement_change", requirements_match(state_after["requirements"], case["original"]))
+                check_requirements("stale_no_requirement_change", state_after, case["original"])
                 check("no_write_after_stale", result["unauthorized_writes"] == 0)
             elif action in ("apply", "confirm", "race"):
                 applied_res = await controller.apply_suggestion(sid, chosen["version"], chosen["suggestion_id"])
@@ -384,7 +387,7 @@ async def episode(case, variant, repeat, *, live=False):
                 state2, _ = snapshot_checkpoint("after_apply", service, sid, path, allowed_booking_ids)
                 expected_after = case["original"] | chosen["patch"]
                 check("apply_increments_version", state2["version"] == state1["version"] + 1)
-                check("apply_updates_exact_requirements", requirements_match(state2["requirements"], expected_after))
+                check_requirements("apply_updates_exact_requirements", state2, expected_after)
                 check("apply_invalidates_suggestions", not controller.suggestions.active_for_session(sid))
                 check("apply_produces_candidates", bool(state2["candidates"]))
                 check("apply_zero_writes", result["unauthorized_writes"] == 0 and not state2["bookings"])

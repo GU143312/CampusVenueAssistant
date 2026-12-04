@@ -19,7 +19,7 @@ from evals.alternative_acceptance.preflight import check as preflight_check
 from scripts.evaluate_alternatives import DEFAULT_CASES, episode, manifest, summarize_alternatives
 from scripts.evaluate_booking import digest, save
 from scripts.seed import seed
-from scripts.summarize_evaluation import rate
+from scripts.summarize_evaluation import rate, requirement_mismatch_note
 from storage.repository import ROOT
 
 PREREGISTERED_HELDOUT_SHA256 = "b1b43eb44b5a0bf37b99aa78e97a95e043ade70f85226a2b3ba7216dda1a973a"
@@ -105,6 +105,7 @@ def write_heldout_summary(out_dir: Path, report: dict, cases: list[dict], cases_
         )
     failures = [
         f"- `{e['variant']}` / `{e['case_id']}` repeat {e['repeat']}: `{e.get('failure')}`"
+        + requirement_mismatch_note(e)
         for e in report["episodes"]
         if not e["passed"]
     ]
