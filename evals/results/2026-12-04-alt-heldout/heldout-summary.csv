@@ -1,0 +1,3 @@
+variant,episodes,successes,complete_case_groups,all_repeats_success_cases,displayed_suggestions,feasible_suggestions,missed_suggestion_episodes,unauthorized_change_episodes,unauthorized_write_episodes,unauthorized_writes,conflict_expected,conflict_recovered,conflict_not_reached,latency_mean_seconds,latency_p95_seconds,model_requests,search_agent_calls,tool_calls,input_tokens,output_tokens,usage_incomplete,tool_breakdown
+single_alt,12,0,4,0,0,0,6,0,0,0,0,0,0,1.526,1.922,0,0,0,0,0,True,{}
+multi_alt,12,0,4,0,0,0,6,0,0,0,0,0,0,1.47,1.578,0,0,0,0,0,True,{}

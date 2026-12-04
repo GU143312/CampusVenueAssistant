@@ -17,3 +17,5 @@ work/
 htmlcov/
 .DS_Store
 Thumbs.db
+# Private held-out traces contain per-case requirement snapshots.
+/evals/results/2026-12-04-alt-heldout*/heldout-comparison.json

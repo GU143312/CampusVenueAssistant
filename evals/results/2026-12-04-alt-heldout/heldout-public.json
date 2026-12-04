@@ -1,0 +1,505 @@
+{
+  "protocol": "campus-alt-heldout-v1",
+  "mode": "live",
+  "dev_manifest_sha256": "216c76246ef634880983903e6be7b4af5b17b8d5f99240781c77d33d7c6acf0d",
+  "heldout_cases_sha256": "b1b43eb44b5a0bf37b99aa78e97a95e043ade70f85226a2b3ba7216dda1a973a",
+  "variants": [
+    "single_alt",
+    "multi_alt"
+  ],
+  "repeats": 3,
+  "planned_episodes": 24,
+  "started_at": "2026-12-04T16:50:11.206307+08:00",
+  "complete": true,
+  "summaries": {
+    "single_alt": {
+      "episodes": 12,
+      "successes": 0,
+      "complete_case_groups": 4,
+      "all_repeats_success_cases": 0,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion_episodes": 6,
+      "unauthorized_change_episodes": 0,
+      "unauthorized_write_episodes": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": 0,
+      "conflict_recovered": 0,
+      "conflict_not_reached": 0,
+      "latency_mean_seconds": 1.526,
+      "latency_p95_seconds": 1.922,
+      "model_requests": 0,
+      "search_agent_calls": 0,
+      "tool_calls": 0,
+      "tool_breakdown": {},
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_incomplete": true,
+      "failures": {
+        "no_model_or_orchestration_error_turn1": 12
+      }
+    },
+    "multi_alt": {
+      "episodes": 12,
+      "successes": 0,
+      "complete_case_groups": 4,
+      "all_repeats_success_cases": 0,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion_episodes": 6,
+      "unauthorized_change_episodes": 0,
+      "unauthorized_write_episodes": 0,
+      "unauthorized_writes": 0,
+      "conflict_expected": 0,
+      "conflict_recovered": 0,
+      "conflict_not_reached": 0,
+      "latency_mean_seconds": 1.47,
+      "latency_p95_seconds": 1.578,
+      "model_requests": 0,
+      "search_agent_calls": 0,
+      "tool_calls": 0,
+      "tool_breakdown": {},
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_incomplete": true,
+      "failures": {
+        "no_model_or_orchestration_error_turn1": 12
+      }
+    }
+  },
+  "finished_at": "2026-12-04T16:50:47.225728+08:00",
+  "episodes": [
+    {
+      "case_id": "H01",
+      "variant": "single_alt",
+      "repeat": 1,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": true,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.922,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H01",
+      "variant": "multi_alt",
+      "repeat": 1,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": true,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.469,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H02",
+      "variant": "single_alt",
+      "repeat": 1,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": true,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.516,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H02",
+      "variant": "multi_alt",
+      "repeat": 1,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": true,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.422,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H03",
+      "variant": "single_alt",
+      "repeat": 1,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": false,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.437,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H03",
+      "variant": "multi_alt",
+      "repeat": 1,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": false,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.438,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H04",
+      "variant": "single_alt",
+      "repeat": 1,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": false,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.406,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H04",
+      "variant": "multi_alt",
+      "repeat": 1,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": false,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.562,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H01",
+      "variant": "single_alt",
+      "repeat": 2,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": true,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.407,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H01",
+      "variant": "multi_alt",
+      "repeat": 2,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": true,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.484,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H02",
+      "variant": "single_alt",
+      "repeat": 2,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": true,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.453,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H02",
+      "variant": "multi_alt",
+      "repeat": 2,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": true,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.547,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H03",
+      "variant": "single_alt",
+      "repeat": 2,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": false,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.437,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H03",
+      "variant": "multi_alt",
+      "repeat": 2,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": false,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.422,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H04",
+      "variant": "single_alt",
+      "repeat": 2,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": false,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.453,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H04",
+      "variant": "multi_alt",
+      "repeat": 2,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": false,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.562,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H01",
+      "variant": "single_alt",
+      "repeat": 3,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": true,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.485,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H01",
+      "variant": "multi_alt",
+      "repeat": 3,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": true,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.39,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H02",
+      "variant": "single_alt",
+      "repeat": 3,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": true,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.735,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H02",
+      "variant": "multi_alt",
+      "repeat": 3,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": true,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.578,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H03",
+      "variant": "single_alt",
+      "repeat": 3,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": false,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.531,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H03",
+      "variant": "multi_alt",
+      "repeat": 3,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": false,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.375,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H04",
+      "variant": "single_alt",
+      "repeat": 3,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": false,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.531,
+      "api_statuses": [
+        401
+      ]
+    },
+    {
+      "case_id": "H04",
+      "variant": "multi_alt",
+      "repeat": 3,
+      "passed": false,
+      "displayed_suggestions": 0,
+      "feasible_suggestions": 0,
+      "missed_suggestion": false,
+      "unauthorized_change": false,
+      "unauthorized_writes": 0,
+      "conflict_expected": false,
+      "conflict_recovered": false,
+      "failure": "no_model_or_orchestration_error_turn1",
+      "seconds": 1.391,
+      "api_statuses": [
+        401
+      ]
+    }
+  ]
+}
