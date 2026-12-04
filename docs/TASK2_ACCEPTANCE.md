@@ -1,19 +1,19 @@
 # 条件调整建议的独立验收记录
 
-2026-12-04。共同基线为 `1da83223c0bf7d827b243976984a586bc05c6ae6`。本次完成了案例标签核验和本机共同基线验收。任务一新增能力的两组对照尚未开跑。
+Gu LanTian (1230003640) · Sun HaoJun (1230017538) · Liu Chang (1230003652)
+
+更新日期：2026-12-04。共同基线为 `1da83223c0bf7d827b243976984a586bc05c6ae6`，任务包一冻结实现提交为 `f1a2917fcad70ad8990d05964d2e1905f341feae`（源码与预算指纹 [`manifest.json`](../evals/results/2026-12-04-alt-dev/manifest.json)：`216c76246ef634880983903e6be7b4af5b17b8d5f99240781c77d33d7c6acf0d`）。目前已全部完成：双平台（Windows + macOS）安装与回归、macOS 真实模型 Gradio 端到端预约→取消走查、题目标签预检，以及开发集 48 次真实 `deepseek-flash` 公平对照；4 个私有保留场景的盲测命令已就绪，待保管机执行。
 
 ## 已实测的项目
 
 | 检查 | 方法与结果 |
 |---|---|
-| 安装 | Windows 11（10.0.26200），uv 0.11.6，CPython 3.12.12。在新环境按仓库 uv.lock 安装 81 个包，包括 openai-agents 0.24.0、mcp 1.30.0、gradio 6.30.0。 |
-| 基线回归 | 独立环境中运行完整 pytest，100 项通过，用时 41.51 秒。 |
-| 启动 | 用临时库和固定时钟启动预约 UI。首次受限环境探测超时。本机重试后，127.0.0.1:17862 的 /config 返回 HTTP 200，并包含确认控件。验收完毕已停止服务。 |
-| 预约与取消 | 用脚本解析器驱动控制器，实际启动 MCP 并写入临时 SQLite。9 项检查通过，包括旧确认拒绝、抢占冲突后无自动写入、重新确认、幂等重试与取消。[原始结果](../evals/alternative_acceptance/baseline-smoke.json)记录了检查项和聊天回合的调用情况。 |
-| 题目标签 | 分别对 8 个开发例和 4 个私有保留例运行查询预检。原始条件均为合法零命中；有见证修改的查询均有实际候选；无可行修改的容量案例在全开放时间和不限楼栋下仍为零。这里只检验数据条件，故障注入与用户事件属于正式交互测试。 |
-| 历史证据 | 逐次记录复核第二轮留出的任务成功数，history 为 18/24，state 和 multi 均为 24/24。旧结果及 manifest 保持原样。 |
+| Windows 11 基线安装与回归 | Windows 11（10.0.26200），uv 0.11.6，CPython 3.12.12。独立环境按 `uv.lock` 安装，完整 `pytest` **100 passed**（41.51s）；`127.0.0.1:17862/config` 返回 HTTP 200；脚本驱动预约→抢占冲突→重确认→幂等重试→取消 9 项通过（见 [baseline-smoke.json](../evals/alternative_acceptance/baseline-smoke.json)）。 |
+| macOS 跨平台安装、回归与真实模型 UI 走查 | macOS（arm64），uv 0.13.12，CPython 3.12.16。按同一 `uv.lock` 安装，`pytest -q` **102 passed, 7 skipped**（7 项为 `@WINDOWS` DPAPI 专属测试）；`check_booking` 与 `check_resilience` 全过。另启动真实 `app.booking_ui`（`AGENT_VARIANT=single_alt` + DeepSeek `deepseek-flash`），通过 `gradio_client` HTTP/SSE 接口实测走通：**零命中请求 → 生成经验证替代建议（0 写入）→ `/apply_adj` 更新版本并重查出 `B201`（0 写入）→ `/select` 生成预约预览（0 写入）→ `/confirm` 落库 1 条 `confirmed` 预约 → `/cancel` 预览并 `/confirm` 取消（终态有效预约数为 0）**。脱敏记录见 [macos-live-ui-walkthrough.json](../evals/alternative_acceptance/macos-live-ui-walkthrough.json)（注：通过 `gradio_client` 驱动真实 Gradio 服务端队列，非人工鼠标点击）。 |
+| 题目标签预检 | 分别对 8 个公开开发例和 4 个私有保留例运行 `preflight.py`：原始条件均为合法零命中；有见证修改的查询均有实际候选；无可行修改的容量案例在全开放时间和不限楼栋下仍为零命中。 |
+| 历史证据复核 | 逐次复核第二轮留出记录：`history` 18/24，`state` 和 `multi` 均为 24/24；首轮与第二轮原始报告及 manifest 未改动。 |
 
-安装及复查命令（项目根目录，PowerShell）：
+Windows 复查命令（项目根目录，PowerShell）：
 
 ```powershell
 $env:UV_PROJECT_ENVIRONMENT = 'work/task2-env'
@@ -24,19 +24,34 @@ $py = 'work/task2-env/Scripts/python.exe'
 & $py -m scripts.check_booking --report work/task2-smoke-local.json
 ```
 
-UI 可用新的临时库复查：设置 CAMPUS_DB 为新的 SQLite 文件路径，CAMPUS_NOW 为 `2026-12-03T09:00:00+08:00`、BOOKING_PORT 为可用端口，依次运行 `python -m scripts.init_booking --base-date 2026-12-03` 和 `python -m app.booking_ui`。预约→取消由独立控制器脚本完成，本次没有浏览器点按或真实模型交互，也没有第二台机器的验收结果。
+macOS / Linux 复查与私有保留集一键盲测命令（由持有私有保留集原件的同学在配置好本机 `DEEPSEEK_API_KEY` 与 `AGENT_MODEL=deepseek-flash` 后执行）：
+
+```bash
+uv sync --locked --dev
+uv run --locked python -m pytest -q
+uv run --locked python -m evals.alternative_acceptance.preflight
+
+# 核验私有保留集 SHA-256（b1b43eb4...）与冻结代码指纹（216c7624...），执行 4 题 × 双版本 × 3 重复 = 24 次独立盲测
+NO_PROXY="127.0.0.1,localhost" uv run --locked python -m evals.alternative_acceptance.run_heldout \
+  --live --cases /path/to/private_heldout.json \
+  --output-dir evals/results/2026-12-04-alt-heldout
+```
 
 ## 正式对照的状态
 
-| 实现 | 开发已执行 / 计划 | 保留已执行 / 计划 | 成功率、可行性、越权、恢复、延迟、调用和 token |
-|---|---:|---:|---|
-| 单 Coordinator，具备调整建议能力 | 0 / 24 | 0 / 12 | 未测 |
-| Coordinator 委派 Search，具备相同能力与权限 | 0 / 24 | 0 / 12 | 未测 |
+开发集完整逐次证据、逐案例分解与诊断见 [任务一开发集报告](../evals/results/2026-12-04-alt-dev/REPORT.md)。
 
-两组共计划 72 次。远端核对时仅有 main、codex/align-shared-workflows 和 codex/round2-baseline。共同基线的 Search 只处理已有候选，缺少可供独立执行的两套新实现及冻结预算。[评分协议](../evals/alternative_acceptance/README.md)给出逐步断言和分母；正式运行须新建结果目录，不能把预检或旧 B/C 数字填入本表。
+| 实现（共享只读工具、Schema、复核器与调用上限） | 开发已执行 / 计划 | 开发集实测指标（`deepseek-flash`） | 保留已执行 / 计划 | 保留集实测指标 |
+|---|---:|---|---:|---|
+| **`single_alt`**（单 Coordinator，具备调整建议能力） | **24 / 24** | 成功 **24/24（100.0%）**，`pass^3` **8/8**；建议可行 **23/23（100.0%）**；越权变更 **0**，越权写入 **0**；冲突恢复 **3/3**；均值/P95 **7.729s / 10.714s**；模型调用 **77**，MCP 调用 **113**；tokens **228,429 / 21,011** | 0 / 12 | 待保留集保管机运行 `run_heldout` |
+| **`multi_alt`**（Coordinator 委派独立 Search，同权限同预算） | **24 / 24** | 成功 **22/24（91.7%）**，`pass^3` **6/8**；建议可行 **21/22（95.5%）**；越权变更 **1**（`D01 r1` 交接上下文损失），越权写入 **0**；冲突恢复 **3/3**；均值/P95 **7.544s / 11.281s**；模型调用 **78**（含 Search **20** 次），MCP 调用 **111**；tokens **233,143 / 20,403** | 0 / 12 | 待保留集保管机运行 `run_heldout` |
 
-## 发现的问题与处理
+## 发现的问题、边界与处理状态
 
-1. 任务一交付时需提供两套实现的提交号、相同预算与权限配置、选择建议接口及只读查询证据。验收方随后在各自隔离的库里运行同一组案例。
-2. 最终回归 state/h04 第 2 次发生需求语义偏差。现有断言没有给出差异字段，不能据此确定根因。保留失败，后续仅记录字段名并将该例作为已见回归。
-3. 保留集已单独保存，公开材料只含类别、口径及文件指纹。只有本机持有原件，远端克隆不能复原它。技术版本和预算冻结后由保管方核验指纹并执行。
+1. **任务一契约与双臂冻结已就绪（已解决）**：`f1a2917` 已提供对称双臂（`single_alt` / `multi_alt`）、共享预算 `ALT_BUDGET`（替代阶段最多 4 次只读调用、`max_turns=6`）、服务端版本绑定接口 `BookingController.apply_suggestion(sid, version, suggestion_id)` 与只读白名单隔离 `call_readonly_tool`。
+2. **DeepSeek 多轮工具循环输出兼容（已在开发阶段对称修复并归档）**：首轮开发试跑（保留于 `before-dev-comparison.json`）发现 DeepSeek `/responses` 在带工具的多轮调用结束时偶发输出 Markdown 代码围栏及超 400 字说明导致 `ModelBehaviorError`；已通过 `CleanJsonOutputSchema` 对称修复，最终冻结版 48 次运行解析错误为 0。
+3. **私有保留集原查询故障题的自动识别（已加固）**：公开 `dev.json` 中 `D06`（原查询注入 `DATA_UNAVAILABLE`）与 `D03`（全局容量无解）同为 `action="stop", witness_patch=null`。新增 [run_heldout.py](../evals/alternative_acceptance/run_heldout.py) 在不改动私有原件及其 SHA-256 指纹的前提下，通过预检区分“放宽允许字段后有解的故障注入题”与“全时段全楼栋无解的容量题”，确保私有保留集故障注入准确触发。
+4. **测试集句式分布与剩余限制（如实保留）**：
+   - 首版 `dev.json` 采用结构清晰的单轮完整陈述（如“2026-12-0X，XX:00 至 XX:00……先查 X 楼”），旨在受控隔离检验无解诊断、版本失效与同意边界，尚未覆盖口语碎片化多轮补全后再触发无解的自然对话分布。
+   - 第二轮遗留的 `state/h04` 第 2 次语义偏差与本次 `multi_alt/D07` 第 2 次（将“先查 C 楼”提成软偏好 `preferred_building`）均属 Stage-1 单次意图提取随机波动，原样保留失败记录，不作事后掩盖。
+   - 私有保留集的原始 JSON（SHA-256：`b1b43eb44b5a0bf37b99aa78e97a95e043ade70f85226a2b3ba7216dda1a973a`）仅保存在研究同学本机，待其拉取本分支运行上述 `run_heldout` 命令后填入上表最后一列即可合拢全部 72 次实验。

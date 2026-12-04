@@ -429,3 +429,35 @@ def test_summarize_alternatives_validates_and_rejects_tampering(tmp_path):
     with pytest.raises(ValueError, match="Incomplete"):
         build(tmp_path)
 
+
+def test_heldout_runner_classifies_orig_fault_and_guards_sha256(alt_env, tmp_path):
+    from evals.alternative_acceptance.run_heldout import classify_case_for_runner, main_async, run_heldout_episode
+
+    path, service = alt_env
+    qs = QueryService(path, service.now)
+    cases = json.loads(DEFAULT_CASES.read_text(encoding="utf-8-sig"))
+    by_id = {c["id"]: c for c in cases}
+
+    # Rename D06 -> H03 to simulate a private held-out original-query fault case.
+    synthetic_h03 = dict(by_id["D06"]) | {"id": "H03"}
+    classified_fault = classify_case_for_runner(synthetic_h03, qs)
+    assert classified_fault.get("_orig_fault") is True
+    row = asyncio.run(run_heldout_episode(classified_fault, "single_alt", 1, live=False))
+    assert row["passed"] and row["case_id"] == "H03"
+
+    # Genuine unfixable stop case (D03) must NOT be misclassified as orig_fault.
+    classified_unfixable = classify_case_for_runner(dict(by_id["D03"]) | {"id": "H02"}, qs)
+    assert "_orig_fault" not in classified_unfixable
+
+    # Unregistered case file must be rejected unless --allow-unregistered-cases is explicit.
+    args = SimpleNamespace(
+        cases=DEFAULT_CASES,
+        manifest=Path("evals/results/2026-12-04-alt-dev/manifest.json"),
+        repeats=1,
+        live=False,
+        allow_unregistered_cases=False,
+        output_dir=tmp_path / "out",
+    )
+    with pytest.raises(ValueError, match="SHA-256"):
+        asyncio.run(main_async(args))
+

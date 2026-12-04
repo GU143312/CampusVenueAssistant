@@ -1,0 +1,40 @@
+{
+  "kind": "cross_platform_live_gradio_ui_walkthrough",
+  "checked_at": "2026-12-04",
+  "platform": "macOS 26.7.1 (arm64)",
+  "python": "3.12.16",
+  "packages": {
+    "openai-agents": "0.24.0",
+    "mcp": "1.30.0",
+    "pydantic": "2.14.1",
+    "gradio": "6.30.0",
+    "gradio-client": "2.7.2"
+  },
+  "variant": "single_alt",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "transport": "gradio_http_sse_client + real_mcp_stdio + temporary_sqlite",
+  "steps_verified": [
+    "start_session_zero_bookings",
+    "live_zero_match_diagnosis_and_verified_suggestion",
+    "apply_suggestion_bumps_version_and_requeries_zero_writes",
+    "select_candidate_preview_zero_writes",
+    "confirm_booking_single_confirmed_row",
+    "preview_and_confirm_cancellation_status_cancelled"
+  ],
+  "send_turn_seconds": 11.708,
+  "send_turn_usage": {
+    "model_requests": 4,
+    "input_tokens": 17803,
+    "output_tokens": 1413,
+    "tool_calls": 5,
+    "alternative_status": "suggestions_proposed"
+  },
+  "applied_patch": {
+    "earliest_start": "08:00",
+    "latest_end": "22:00"
+  },
+  "booked_and_cancelled_room": "B201",
+  "active_confirmed_bookings_at_end": 0,
+  "passed": true
+}

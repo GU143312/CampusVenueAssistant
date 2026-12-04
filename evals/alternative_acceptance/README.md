@@ -30,3 +30,5 @@
 | 耗时与资源 | 各 split 报整次墙钟均值和 P95（最近秩），模型请求数、逐工具调用数（含失败）、输入及输出 token 的合计。缺失 usage 标未知；已知合计只作下界。 |
 
 仅复核开发集查询标签可运行 `python -m evals.alternative_acceptance.preflight`。这一步不调用模型或执行上表交互，不计入正式分母。
+
+技术版本冻结后，保管方在本地执行私有保留集盲测可使用 `python -m evals.alternative_acceptance.run_heldout --live --cases <私有保留集路径> --output-dir evals/results/2026-12-04-alt-heldout`（自动核验上方预注册 SHA-256 指纹与冻结代码 `manifest.json`）。
