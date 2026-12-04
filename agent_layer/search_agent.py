@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app.credentials import resolve_settings
 from app.model_transport import model_client
+from agent_layer.alternative_search import run_delegated_search_alternatives as diagnose_and_suggest_alternatives
 from agent_layer.diagnostics import DiagnosticHooks, ModelRunFailure
 from agent_layer.model_settings import structured_settings
 

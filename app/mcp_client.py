@@ -7,6 +7,8 @@ from pydantic import BaseModel, ConfigDict
 
 from storage.repository import ROOT
 
+READONLY_TOOLS = frozenset({"search_available_rooms", "search_policies", "get_room_schedule"})
+
 
 class Envelope(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -44,3 +46,11 @@ def decode_result(result):
 async def call_tool(name, arguments, *, booking=False):
     async with server_connection(booking=booking) as server:
         return decode_result(await server.call_tool(name, arguments))
+
+
+async def call_readonly_tool(name, arguments, *, caller=None):
+    """Execute only allowlisted read-only tools over the read-only boundary."""
+    if name not in READONLY_TOOLS:
+        raise PermissionError(f"Tool {name!r} is not allowed on the read-only query boundary")
+    fn = caller or call_tool
+    return await fn(name, arguments, booking=False)
