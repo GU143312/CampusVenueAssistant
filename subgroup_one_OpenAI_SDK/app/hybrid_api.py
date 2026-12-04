@@ -5,19 +5,21 @@ from storage.repository import database_path
 from app.mcp_client import call_tool
 from hybrid_api import install, page
 from hybrid_contract import Extraction
-from hybrid_model import ENABLED, model_settings, extraction_prompt
+from hybrid_model import ENABLED, PAIRED_EVAL, EXTRACTION_INSTRUCTIONS, model_settings, extraction_prompt
 from hybrid_parser import intent
 
 
 async def extract_model(snapshot, message):
-    from agents import Agent, Runner, RunConfig, OpenAIChatCompletionsModel
+    from agents import Agent, Runner, RunConfig, ModelSettings, OpenAIChatCompletionsModel
     from openai import AsyncOpenAI
     config = model_settings()
     model_name = config.pop("model")
     async with AsyncOpenAI(**config, timeout=25, max_retries=0) as client:
         agent = Agent(name="RequirementExtractor", output_type=Extraction,
             model=OpenAIChatCompletionsModel(model_name, openai_client=client),
-            instructions="仅输出需求提取结构，不生成预约事实。")
+            instructions=EXTRACTION_INSTRUCTIONS)
+        if PAIRED_EVAL:
+            agent.model_settings = ModelSettings(temperature=0, max_tokens=2048)
         result = await Runner.run(agent, extraction_prompt(snapshot,message), max_turns=1,
             run_config=RunConfig(tracing_disabled=True))
         return result.final_output.model_dump()

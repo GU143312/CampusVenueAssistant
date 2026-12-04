@@ -20,3 +20,5 @@ The conversation-first interface has an additional verifier: `python evaluation/
 Opt-in live smoke: `python evaluation/verify_hybrid_model.py --live`. It performs two turns per route with the locally configured provider, checks ambiguity and state merging, and creates no booking. This consumes API usage. It is not a statistical framework comparison. Shared domain edge cases are in `subgroup_one_OpenAI_SDK/tests/test_hybrid.py`; frontend lint/build checks are in `frontend/`.
 
 A discussion cannot book the partially occupied room. The editable workbook's **Demo cases** sheet also covers a fully occupied period, week-two changes, insufficient capacity, a shorter booking and a two-room plan.
+
+The [paired hybrid protocol](paired/README.md) defines the frozen seven-case comparison through both framework adapters.

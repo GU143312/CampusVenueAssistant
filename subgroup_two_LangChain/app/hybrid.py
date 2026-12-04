@@ -4,15 +4,21 @@ from langchain_core.runnables import RunnableLambda
 from app.config import Settings
 from hybrid_service import HybridService
 from hybrid_contract import Extraction
-from hybrid_model import ENABLED, model_settings, extraction_prompt
+from hybrid_model import ENABLED, PAIRED_EVAL, EXTRACTION_INSTRUCTIONS, model_settings, extraction_prompt
 from hybrid_parser import intent
 
 
 async def extract_model(snapshot, message):
     from langchain_openai import ChatOpenAI
-    model = ChatOpenAI(**model_settings(), timeout=25, max_retries=0, temperature=0)
+    settings = model_settings()
+    if PAIRED_EVAL:
+        # Preserve the same DeepSeek wire parameter as the SDK adapter.
+        settings["extra_body"] = {"max_tokens": 2048}
+    model = ChatOpenAI(**settings, timeout=25, max_retries=0, temperature=0)
     structured = model.with_structured_output(Extraction, method="function_calling")
-    result = await structured.ainvoke(extraction_prompt(snapshot,message))
+    prompt = extraction_prompt(snapshot, message)
+    messages = [("system", EXTRACTION_INSTRUCTIONS), ("human", prompt)] if PAIRED_EVAL else prompt
+    result = await structured.ainvoke(messages)
     return result.model_dump()
 
 

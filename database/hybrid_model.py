@@ -4,6 +4,8 @@ import os
 from hybrid_contract import LABELS, CHOICES
 
 ENABLED = os.getenv("CAMPUS_HYBRID_LLM", "0").lower() in ("1","true","yes")
+PAIRED_EVAL = os.getenv("CAMPUS_HYBRID_PAIRED_EVAL") == "1"
+EXTRACTION_INSTRUCTIONS = "仅输出需求提取结构，不生成预约事实。"
 
 
 def extraction_prompt(state, message):
