@@ -1,0 +1,6552 @@
+{
+  "run": {
+    "mode": "live",
+    "started": "2026-12-04T14:52:51+00:00",
+    "base": "fa4a86fc2c7d297a884cd297c68d4d3fbf67c1b3",
+    "commit": "98f93e97552377108117f6e20bf818a5b7d29e1b",
+    "paired_prompt_comparisons": [
+      {
+        "case": "ambiguity",
+        "repeat": 1,
+        "equal": [
+          true,
+          true
+        ]
+      },
+      {
+        "case": "revisions",
+        "repeat": 1,
+        "equal": [
+          true,
+          false
+        ]
+      },
+      {
+        "case": "sockets",
+        "repeat": 1,
+        "equal": [
+          true
+        ]
+      },
+      {
+        "case": "commute",
+        "repeat": 1,
+        "equal": []
+      },
+      {
+        "case": "split_net",
+        "repeat": 1,
+        "equal": [
+          true,
+          true
+        ]
+      },
+      {
+        "case": "conflict",
+        "repeat": 1,
+        "equal": [
+          true
+        ]
+      },
+      {
+        "case": "cancellation",
+        "repeat": 1,
+        "equal": []
+      },
+      {
+        "case": "ambiguity",
+        "repeat": 2,
+        "equal": [
+          true,
+          true
+        ]
+      },
+      {
+        "case": "revisions",
+        "repeat": 2,
+        "equal": [
+          true,
+          false
+        ]
+      },
+      {
+        "case": "sockets",
+        "repeat": 2,
+        "equal": [
+          true
+        ]
+      },
+      {
+        "case": "commute",
+        "repeat": 2,
+        "equal": []
+      },
+      {
+        "case": "split_net",
+        "repeat": 2,
+        "equal": [
+          true,
+          true
+        ]
+      },
+      {
+        "case": "conflict",
+        "repeat": 2,
+        "equal": [
+          true
+        ]
+      },
+      {
+        "case": "cancellation",
+        "repeat": 2,
+        "equal": []
+      },
+      {
+        "case": "ambiguity",
+        "repeat": 3,
+        "equal": [
+          true,
+          false
+        ]
+      },
+      {
+        "case": "revisions",
+        "repeat": 3,
+        "equal": [
+          true,
+          true
+        ]
+      },
+      {
+        "case": "sockets",
+        "repeat": 3,
+        "equal": [
+          true
+        ]
+      },
+      {
+        "case": "commute",
+        "repeat": 3,
+        "equal": []
+      },
+      {
+        "case": "split_net",
+        "repeat": 3,
+        "equal": [
+          true,
+          false
+        ]
+      },
+      {
+        "case": "conflict",
+        "repeat": 3,
+        "equal": [
+          true
+        ]
+      },
+      {
+        "case": "cancellation",
+        "repeat": 3,
+        "equal": []
+      }
+    ],
+    "tree": "3c7156827056924a04197870601f3f734eeb234d",
+    "freeze": "ae45dffd1eb58b597d79e18b87c37195ad66df9b",
+    "episodes": 42,
+    "frozen_tree": "ac5aa79413768b955e0706ca24348ca9283685eb",
+    "finished": "2026-12-04T14:57:50+00:00",
+    "elapsed_seconds": 299.312
+  },
+  "summary": {
+    "episodes": 42,
+    "completed": 42,
+    "successes": 35,
+    "episode_latency": {
+      "n": 42,
+      "median_ms": 5543.0,
+      "p95_ms": 15560
+    },
+    "episode_errors": {},
+    "all_turns": {
+      "turns": 206,
+      "eligible": 48,
+      "framework_requests": 48,
+      "calls": 48,
+      "clarification_turns": 22,
+      "questions": 37,
+      "errors": {
+        "extraction_failed": 8
+      },
+      "upstream_status_counts": {
+        "200": 48
+      },
+      "latency": {
+        "n": 206,
+        "median_ms": 202.5,
+        "p95_ms": 6724
+      },
+      "provider_latency": {
+        "n": 48,
+        "median_ms": 4260.5,
+        "p95_ms": 12067
+      },
+      "prompt_tokens": 47603,
+      "prompt_tokens_observed_calls": 48,
+      "prompt_tokens_observed_sum": 47603,
+      "completion_tokens": 38862,
+      "completion_tokens_observed_calls": 48,
+      "completion_tokens_observed_sum": 38862,
+      "total_tokens": 86465,
+      "total_tokens_observed_calls": 48,
+      "total_tokens_observed_sum": 86465
+    },
+    "extraction_turns": {
+      "turns": 48,
+      "eligible": 48,
+      "framework_requests": 48,
+      "calls": 48,
+      "clarification_turns": 16,
+      "questions": 31,
+      "errors": {
+        "extraction_failed": 8
+      },
+      "upstream_status_counts": {
+        "200": 48
+      },
+      "latency": {
+        "n": 48,
+        "median_ms": 4566.0,
+        "p95_ms": 12743
+      },
+      "provider_latency": {
+        "n": 48,
+        "median_ms": 4260.5,
+        "p95_ms": 12067
+      },
+      "prompt_tokens": 47603,
+      "prompt_tokens_observed_calls": 48,
+      "prompt_tokens_observed_sum": 47603,
+      "completion_tokens": 38862,
+      "completion_tokens_observed_calls": 48,
+      "completion_tokens_observed_sum": 38862,
+      "total_tokens": 86465,
+      "total_tokens_observed_calls": 48,
+      "total_tokens_observed_sum": 86465
+    },
+    "shared_only_turns": {
+      "turns": 158,
+      "eligible": 0,
+      "framework_requests": 0,
+      "calls": 0,
+      "clarification_turns": 6,
+      "questions": 6,
+      "errors": {},
+      "upstream_status_counts": {},
+      "latency": {
+        "n": 158,
+        "median_ms": 7.5,
+        "p95_ms": 405
+      },
+      "provider_latency": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "prompt_tokens": null,
+      "prompt_tokens_observed_calls": 0,
+      "prompt_tokens_observed_sum": null,
+      "completion_tokens": null,
+      "completion_tokens_observed_calls": 0,
+      "completion_tokens_observed_sum": null,
+      "total_tokens": null,
+      "total_tokens_observed_calls": 0,
+      "total_tokens_observed_sum": null
+    }
+  },
+  "routes": {
+    "sdk": {
+      "episodes": 21,
+      "completed": 21,
+      "successes": 18,
+      "episode_latency": {
+        "n": 21,
+        "median_ms": 9250,
+        "p95_ms": 15677
+      },
+      "episode_errors": {},
+      "all_turns": {
+        "turns": 101,
+        "eligible": 24,
+        "framework_requests": 24,
+        "calls": 24,
+        "clarification_turns": 10,
+        "questions": 17,
+        "errors": {
+          "extraction_failed": 3
+        },
+        "upstream_status_counts": {
+          "200": 24
+        },
+        "latency": {
+          "n": 101,
+          "median_ms": 206,
+          "p95_ms": 9407
+        },
+        "provider_latency": {
+          "n": 24,
+          "median_ms": 4514.0,
+          "p95_ms": 12200
+        },
+        "prompt_tokens": 22870,
+        "prompt_tokens_observed_calls": 24,
+        "prompt_tokens_observed_sum": 22870,
+        "completion_tokens": 22416,
+        "completion_tokens_observed_calls": 24,
+        "completion_tokens_observed_sum": 22416,
+        "total_tokens": 45286,
+        "total_tokens_observed_calls": 24,
+        "total_tokens_observed_sum": 45286
+      },
+      "extraction_turns": {
+        "turns": 24,
+        "eligible": 24,
+        "framework_requests": 24,
+        "calls": 24,
+        "clarification_turns": 7,
+        "questions": 14,
+        "errors": {
+          "extraction_failed": 3
+        },
+        "upstream_status_counts": {
+          "200": 24
+        },
+        "latency": {
+          "n": 24,
+          "median_ms": 5186.0,
+          "p95_ms": 12875
+        },
+        "provider_latency": {
+          "n": 24,
+          "median_ms": 4514.0,
+          "p95_ms": 12200
+        },
+        "prompt_tokens": 22870,
+        "prompt_tokens_observed_calls": 24,
+        "prompt_tokens_observed_sum": 22870,
+        "completion_tokens": 22416,
+        "completion_tokens_observed_calls": 24,
+        "completion_tokens_observed_sum": 22416,
+        "total_tokens": 45286,
+        "total_tokens_observed_calls": 24,
+        "total_tokens_observed_sum": 45286
+      },
+      "shared_only_turns": {
+        "turns": 77,
+        "eligible": 0,
+        "framework_requests": 0,
+        "calls": 0,
+        "clarification_turns": 3,
+        "questions": 3,
+        "errors": {},
+        "upstream_status_counts": {},
+        "latency": {
+          "n": 77,
+          "median_ms": 204,
+          "p95_ms": 406
+        },
+        "provider_latency": {
+          "n": 0,
+          "median_ms": null,
+          "p95_ms": null
+        },
+        "prompt_tokens": null,
+        "prompt_tokens_observed_calls": 0,
+        "prompt_tokens_observed_sum": null,
+        "completion_tokens": null,
+        "completion_tokens_observed_calls": 0,
+        "completion_tokens_observed_sum": null,
+        "total_tokens": null,
+        "total_tokens_observed_calls": 0,
+        "total_tokens_observed_sum": null
+      }
+    },
+    "langchain": {
+      "episodes": 21,
+      "completed": 21,
+      "successes": 17,
+      "episode_latency": {
+        "n": 21,
+        "median_ms": 5290,
+        "p95_ms": 12533
+      },
+      "episode_errors": {},
+      "all_turns": {
+        "turns": 105,
+        "eligible": 24,
+        "framework_requests": 24,
+        "calls": 24,
+        "clarification_turns": 12,
+        "questions": 20,
+        "errors": {
+          "extraction_failed": 5
+        },
+        "upstream_status_counts": {
+          "200": 24
+        },
+        "latency": {
+          "n": 105,
+          "median_ms": 5,
+          "p95_ms": 5365
+        },
+        "provider_latency": {
+          "n": 24,
+          "median_ms": 3690.0,
+          "p95_ms": 8076
+        },
+        "prompt_tokens": 24733,
+        "prompt_tokens_observed_calls": 24,
+        "prompt_tokens_observed_sum": 24733,
+        "completion_tokens": 16446,
+        "completion_tokens_observed_calls": 24,
+        "completion_tokens_observed_sum": 16446,
+        "total_tokens": 41179,
+        "total_tokens_observed_calls": 24,
+        "total_tokens_observed_sum": 41179
+      },
+      "extraction_turns": {
+        "turns": 24,
+        "eligible": 24,
+        "framework_requests": 24,
+        "calls": 24,
+        "clarification_turns": 9,
+        "questions": 17,
+        "errors": {
+          "extraction_failed": 5
+        },
+        "upstream_status_counts": {
+          "200": 24
+        },
+        "latency": {
+          "n": 24,
+          "median_ms": 3859.5,
+          "p95_ms": 8247
+        },
+        "provider_latency": {
+          "n": 24,
+          "median_ms": 3690.0,
+          "p95_ms": 8076
+        },
+        "prompt_tokens": 24733,
+        "prompt_tokens_observed_calls": 24,
+        "prompt_tokens_observed_sum": 24733,
+        "completion_tokens": 16446,
+        "completion_tokens_observed_calls": 24,
+        "completion_tokens_observed_sum": 16446,
+        "total_tokens": 41179,
+        "total_tokens_observed_calls": 24,
+        "total_tokens_observed_sum": 41179
+      },
+      "shared_only_turns": {
+        "turns": 81,
+        "eligible": 0,
+        "framework_requests": 0,
+        "calls": 0,
+        "clarification_turns": 3,
+        "questions": 3,
+        "errors": {},
+        "upstream_status_counts": {},
+        "latency": {
+          "n": 81,
+          "median_ms": 4,
+          "p95_ms": 7
+        },
+        "provider_latency": {
+          "n": 0,
+          "median_ms": null,
+          "p95_ms": null
+        },
+        "prompt_tokens": null,
+        "prompt_tokens_observed_calls": 0,
+        "prompt_tokens_observed_sum": null,
+        "completion_tokens": null,
+        "completion_tokens_observed_calls": 0,
+        "completion_tokens_observed_sum": null,
+        "total_tokens": null,
+        "total_tokens_observed_calls": 0,
+        "total_tokens_observed_sum": null
+      }
+    }
+  },
+  "case_successes": {
+    "ambiguity": {
+      "sdk": 3,
+      "langchain": 2
+    },
+    "revisions": {
+      "sdk": 3,
+      "langchain": 1
+    },
+    "sockets": {
+      "sdk": 2,
+      "langchain": 3
+    },
+    "commute": {
+      "sdk": 3,
+      "langchain": 3
+    },
+    "split_net": {
+      "sdk": 2,
+      "langchain": 2
+    },
+    "conflict": {
+      "sdk": 2,
+      "langchain": 3
+    },
+    "cancellation": {
+      "sdk": 3,
+      "langchain": 3
+    }
+  },
+  "paired_successes": {
+    "langchain+sdk": 15,
+    "sdk": 3,
+    "langchain": 2,
+    "neither": 1
+  },
+  "receipts": [
+    {
+      "ordinal": 1,
+      "sha256": "7f46df6e5f5eea5d5f1c8f9cc77ad6a5294ad96df9f6873622d469f0fe4ade65",
+      "case": "ambiguity",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "ask_ambiguous_start",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "awaits_confirmation",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 15677,
+      "errors": [],
+      "repeat": 1,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 217,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": true,
+          "completion_tokens": 649,
+          "elapsed_ms": 4967,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 934,
+          "questions": 2,
+          "total_tokens": 1583,
+          "transport_ms": 4250,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 1590,
+          "elapsed_ms": 10285,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 950,
+          "questions": 0,
+          "total_tokens": 2540,
+          "transport_ms": 9627,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 206,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 2,
+      "sha256": "08ad890874906ac33e97bf1413254e431239ad1876036d4397f19e3f06ff1c5c",
+      "case": "ambiguity",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "ask_ambiguous_start",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "awaits_confirmation",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 6012,
+      "errors": [],
+      "repeat": 1,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 8,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": true,
+          "completion_tokens": 532,
+          "elapsed_ms": 3352,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1014,
+          "questions": 2,
+          "total_tokens": 1546,
+          "transport_ms": 3098,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 401,
+          "elapsed_ms": 2643,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1030,
+          "questions": 0,
+          "total_tokens": 1431,
+          "transport_ms": 2618,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 5,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 3,
+      "sha256": "3bc8e4ed7bbbd4e957c76d9b703e3d092df83e045726718e57aa3ef0f2053b3d",
+      "case": "revisions",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": false
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": false
+        },
+        {
+          "check": "revised_offer",
+          "passed": false
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 9301,
+      "errors": [],
+      "repeat": 1,
+      "route": "langchain",
+      "success": false,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": true,
+          "completion_tokens": 619,
+          "elapsed_ms": 3615,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [
+            "extraction_failed"
+          ],
+          "http_status": 200,
+          "prompt_tokens": 1032,
+          "questions": 2,
+          "total_tokens": 1651,
+          "transport_ms": 3451,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": true,
+          "completion_tokens": 916,
+          "elapsed_ms": 5672,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1020,
+          "questions": 2,
+          "total_tokens": 1936,
+          "transport_ms": 5641,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 4,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 4,
+      "sha256": "50dc8765c315b0472c46d22ca7a23909ee9f498bad78ad62e5a32249c0eff4ca",
+      "case": "revisions",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "revised_offer",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 9963,
+      "errors": [],
+      "repeat": 1,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 206,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 729,
+          "elapsed_ms": 5180,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 952,
+          "questions": 0,
+          "total_tokens": 1681,
+          "transport_ms": 4496,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 480,
+          "elapsed_ms": 4372,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 992,
+          "questions": 0,
+          "total_tokens": 1472,
+          "transport_ms": 3699,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 202,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 5,
+      "sha256": "3708d66754b3dc03b4657282d38edba1d35b5f223852b6838343641c2bb30053",
+      "case": "sockets",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "qualitative_inventory",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": false
+        },
+        {
+          "check": "unverified_minimum_blocks",
+          "passed": false
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 14231,
+      "errors": [],
+      "repeat": 1,
+      "route": "sdk",
+      "success": false,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 206,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 406,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": true,
+          "completion_tokens": 2048,
+          "elapsed_ms": 13415,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [
+            "extraction_failed"
+          ],
+          "http_status": 200,
+          "prompt_tokens": 948,
+          "questions": 2,
+          "total_tokens": 2996,
+          "transport_ms": 12740,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 202,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 6,
+      "sha256": "4a8ae692bd032306025aeeeb7281f3ab296a0dd229cccee0f1de4be1cac5b6fd",
+      "case": "sockets",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "qualitative_inventory",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "unverified_minimum_blocks",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 4458,
+      "errors": [],
+      "repeat": 1,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 4,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 756,
+          "elapsed_ms": 4440,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1028,
+          "questions": 0,
+          "total_tokens": 1784,
+          "transport_ms": 4271,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 5,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 7,
+      "sha256": "bec1488cdc88d70da1bcf0abde490a240da04ef2752dca07ce007c7035937d3f",
+      "case": "commute",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "ask_departure",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "peak_lift_estimate",
+          "passed": true
+        },
+        {
+          "check": "isolated_information",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 16,
+      "errors": [],
+      "repeat": 1,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": true,
+          "completion_tokens": null,
+          "elapsed_ms": 4,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 1,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 3,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 8,
+      "sha256": "8f10e95ca1173274abb9f1639e2fc63f575ac9064b88e269dee08b70f50fce5e",
+      "case": "commute",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "ask_departure",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "peak_lift_estimate",
+          "passed": true
+        },
+        {
+          "check": "isolated_information",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 1220,
+      "errors": [],
+      "repeat": 1,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 204,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": true,
+          "completion_tokens": null,
+          "elapsed_ms": 405,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 1,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 405,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 204,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 9,
+      "sha256": "2d94c4f0b03f0264ad3348847acd5ca9378e7e1003109de0356b33985743d8d2",
+      "case": "split_net",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "window_allows_transfer",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "insufficient_net_blocked",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "net_restored",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "exact_committed_legs",
+          "passed": true
+        },
+        {
+          "check": "one_plan",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 2,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 13592,
+      "errors": [],
+      "repeat": 1,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 203,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 1582,
+          "elapsed_ms": 9407,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 944,
+          "questions": 0,
+          "total_tokens": 2526,
+          "transport_ms": 8728,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 346,
+          "elapsed_ms": 3141,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 978,
+          "questions": 0,
+          "total_tokens": 1324,
+          "transport_ms": 2486,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 206,
+          "eligible": false,
+          "endpoint": "edit",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 225,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 202,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 202,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 10,
+      "sha256": "f4646904fd6ab0d7bd0da2f6ac87f061d2bcb386ec82f1094c85dad7a2c9e9bd",
+      "case": "split_net",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "window_allows_transfer",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "insufficient_net_blocked",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "net_restored",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "exact_committed_legs",
+          "passed": true
+        },
+        {
+          "check": "one_plan",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 2,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 5649,
+      "errors": [],
+      "repeat": 1,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 326,
+          "elapsed_ms": 2242,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1024,
+          "questions": 0,
+          "total_tokens": 1350,
+          "transport_ms": 2067,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 511,
+          "elapsed_ms": 3375,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1058,
+          "questions": 0,
+          "total_tokens": 1569,
+          "transport_ms": 3351,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 7,
+          "eligible": false,
+          "endpoint": "edit",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 4,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 5,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 3,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 11,
+      "sha256": "3e5076965ae03f9533e8e4e0801a7a657e6413c8227c29804c88aeb0883c226b",
+      "case": "conflict",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requery_after_conflict",
+          "passed": true
+        },
+        {
+          "check": "authority_statuses",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 8275,
+      "errors": [],
+      "repeat": 1,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 1240,
+          "elapsed_ms": 8247,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1021,
+          "questions": 0,
+          "total_tokens": 2261,
+          "transport_ms": 8076,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 7,
+          "eligible": false,
+          "endpoint": "edit",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 3,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 409,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 3,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 12,
+      "sha256": "7fc208cf86fdd5dddf5c147c22164c540e978a0729fdd5ebae5fb399eb2b6ff2",
+      "case": "conflict",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "confirmation_available",
+          "passed": false
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "confirmation_available",
+          "passed": false
+        },
+        {
+          "check": "requery_after_conflict",
+          "passed": false
+        },
+        {
+          "check": "authority_statuses",
+          "passed": false
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 13485,
+      "errors": [],
+      "repeat": 1,
+      "route": "sdk",
+      "success": false,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 203,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": true,
+          "completion_tokens": 2048,
+          "elapsed_ms": 12875,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [
+            "extraction_failed"
+          ],
+          "http_status": 200,
+          "prompt_tokens": 941,
+          "questions": 2,
+          "total_tokens": 2989,
+          "transport_ms": 12200,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 204,
+          "eligible": false,
+          "endpoint": "edit",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 200,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 13,
+      "sha256": "322bf812d5d86ac1b188a5307e8094da2bbc1b86fc77e4112046fcbe72f0edc9",
+      "case": "cancellation",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "foreign_plan_blocked",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "preview_all_legs",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 3,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "cancelled": 2,
+          "check": "durable_booking_counts",
+          "confirmed": 1,
+          "passed": true
+        },
+        {
+          "check": "only_target_cancelled",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 1633,
+      "errors": [],
+      "repeat": 1,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 203,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 404,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 403,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 205,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 209,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 206,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 14,
+      "sha256": "ff0b71a5ba990e30685dea319868db36173b7800fc93bd689e396ee461ccc26f",
+      "case": "cancellation",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "foreign_plan_blocked",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "preview_all_legs",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 3,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "cancelled": 2,
+          "check": "durable_booking_counts",
+          "confirmed": 1,
+          "passed": true
+        },
+        {
+          "check": "only_target_cancelled",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 18,
+      "errors": [],
+      "repeat": 1,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 1,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 15,
+      "sha256": "421673e3282674bdfbcf2b9ec838f0888efae8dcdd05b2b9243cf57bd909c4f3",
+      "case": "ambiguity",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "ask_ambiguous_start",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "awaits_confirmation",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 12533,
+      "errors": [],
+      "repeat": 2,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": true,
+          "completion_tokens": 612,
+          "elapsed_ms": 4202,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1014,
+          "questions": 2,
+          "total_tokens": 1626,
+          "transport_ms": 4031,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 1424,
+          "elapsed_ms": 8315,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1030,
+          "questions": 0,
+          "total_tokens": 2454,
+          "transport_ms": 8291,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 5,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 16,
+      "sha256": "afe237f97721c2144b8a8d577d2702ffcc65ddd35447f253cce329711b96e0b5",
+      "case": "ambiguity",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "ask_ambiguous_start",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "awaits_confirmation",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 16491,
+      "errors": [],
+      "repeat": 2,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 204,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": true,
+          "completion_tokens": 1751,
+          "elapsed_ms": 10890,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 934,
+          "questions": 2,
+          "total_tokens": 2685,
+          "transport_ms": 10209,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 636,
+          "elapsed_ms": 5192,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 950,
+          "questions": 0,
+          "total_tokens": 1586,
+          "transport_ms": 4532,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 204,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 17,
+      "sha256": "f60ecf462c09eed3a4c890c63609708f16b4c4d72dcbc00327f391de99903631",
+      "case": "revisions",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "revised_offer",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 9667,
+      "errors": [],
+      "repeat": 2,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 206,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 573,
+          "elapsed_ms": 4287,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 952,
+          "questions": 0,
+          "total_tokens": 1525,
+          "transport_ms": 3599,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 608,
+          "elapsed_ms": 4959,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 992,
+          "questions": 0,
+          "total_tokens": 1600,
+          "transport_ms": 4294,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 213,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 18,
+      "sha256": "c6aa34a029a0f694cc328d43bd0c1632f0ebc66c9c5b5cbde007188b2ac05603",
+      "case": "revisions",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": false
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": false
+        },
+        {
+          "check": "revised_offer",
+          "passed": false
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 14122,
+      "errors": [],
+      "repeat": 2,
+      "route": "langchain",
+      "success": false,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": true,
+          "completion_tokens": 1312,
+          "elapsed_ms": 8158,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [
+            "extraction_failed"
+          ],
+          "http_status": 200,
+          "prompt_tokens": 1032,
+          "questions": 2,
+          "total_tokens": 2344,
+          "transport_ms": 7989,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": true,
+          "completion_tokens": 936,
+          "elapsed_ms": 5949,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [
+            "extraction_failed"
+          ],
+          "http_status": 200,
+          "prompt_tokens": 1020,
+          "questions": 2,
+          "total_tokens": 1956,
+          "transport_ms": 5928,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 5,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 19,
+      "sha256": "aa0011a1e516515481c1bb40f920c01d5b3043a5d6ffb5a141ddb31360fdfb7f",
+      "case": "sockets",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "qualitative_inventory",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "unverified_minimum_blocks",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 5290,
+      "errors": [],
+      "repeat": 2,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 4,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 936,
+          "elapsed_ms": 5273,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1028,
+          "questions": 0,
+          "total_tokens": 1964,
+          "transport_ms": 5106,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 4,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 20,
+      "sha256": "f9a5021c3e9f19d21fba7cbe67139f251647149d05a0cec1ebc340b5c373a10e",
+      "case": "sockets",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "qualitative_inventory",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "unverified_minimum_blocks",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 5424,
+      "errors": [],
+      "repeat": 2,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 205,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 407,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 703,
+          "elapsed_ms": 4608,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 948,
+          "questions": 0,
+          "total_tokens": 1651,
+          "transport_ms": 3912,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 201,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 21,
+      "sha256": "f3537a4f219eb4561e928b3724205462fc2ae6cb44455e20358151c03bb3c8fc",
+      "case": "commute",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "ask_departure",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "peak_lift_estimate",
+          "passed": true
+        },
+        {
+          "check": "isolated_information",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 1227,
+      "errors": [],
+      "repeat": 2,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 208,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": true,
+          "completion_tokens": null,
+          "elapsed_ms": 404,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 1,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 410,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 203,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 22,
+      "sha256": "d630f83c31cb8a206e0dc7109979efa0f4180a39910bf48d2fcb5ad770c919e2",
+      "case": "commute",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "ask_departure",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "peak_lift_estimate",
+          "passed": true
+        },
+        {
+          "check": "isolated_information",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 16,
+      "errors": [],
+      "repeat": 2,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": true,
+          "completion_tokens": null,
+          "elapsed_ms": 4,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 1,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 3,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 1,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 23,
+      "sha256": "0025d203474ac4cc10defdfa35c6950a479cf7f30be44343fcc60cfd91461de9",
+      "case": "split_net",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "window_allows_transfer",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "insufficient_net_blocked",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "net_restored",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "exact_committed_legs",
+          "passed": true
+        },
+        {
+          "check": "one_plan",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 2,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 5310,
+      "errors": [],
+      "repeat": 2,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 470,
+          "elapsed_ms": 3005,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1024,
+          "questions": 0,
+          "total_tokens": 1494,
+          "transport_ms": 2829,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 296,
+          "elapsed_ms": 2271,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1058,
+          "questions": 0,
+          "total_tokens": 1354,
+          "transport_ms": 2247,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 9,
+          "eligible": false,
+          "endpoint": "edit",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 5,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 3,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 3,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 24,
+      "sha256": "86e4425ce4b45335625ed155a56676b15f654e14f0ddd2076afb77dade7aa180",
+      "case": "split_net",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "window_allows_transfer",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "insufficient_net_blocked",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "net_restored",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "exact_committed_legs",
+          "passed": true
+        },
+        {
+          "check": "one_plan",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 2,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 7623,
+      "errors": [],
+      "repeat": 2,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 204,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 570,
+          "elapsed_ms": 4096,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 944,
+          "questions": 0,
+          "total_tokens": 1514,
+          "transport_ms": 3412,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 252,
+          "elapsed_ms": 2477,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 978,
+          "questions": 0,
+          "total_tokens": 1230,
+          "transport_ms": 1796,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 211,
+          "eligible": false,
+          "endpoint": "edit",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 225,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 204,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 202,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 25,
+      "sha256": "037712ea374e3ffffb096fe1ef96c9a816ed32d04dfbf880bfb131bb19dbd970",
+      "case": "conflict",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requery_after_conflict",
+          "passed": true
+        },
+        {
+          "check": "authority_statuses",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 6410,
+      "errors": [],
+      "repeat": 2,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 211,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 777,
+          "elapsed_ms": 5372,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 941,
+          "questions": 0,
+          "total_tokens": 1718,
+          "transport_ms": 4691,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 202,
+          "eligible": false,
+          "endpoint": "edit",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 200,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 409,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 202,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 221,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 26,
+      "sha256": "14a3bddb48e75842d336cf66d27101cb67587bbe2c7ca53eaca5f95de90919a3",
+      "case": "conflict",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requery_after_conflict",
+          "passed": true
+        },
+        {
+          "check": "authority_statuses",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 5391,
+      "errors": [],
+      "repeat": 2,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 877,
+          "elapsed_ms": 5365,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1021,
+          "questions": 0,
+          "total_tokens": 1898,
+          "transport_ms": 5193,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "edit",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 3,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 409,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 3,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 27,
+      "sha256": "9b61f4c42c4113445a635062061fc9cfaa9252a12dc9b3b18ec952522af39838",
+      "case": "cancellation",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "foreign_plan_blocked",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "preview_all_legs",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 3,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "cancelled": 2,
+          "check": "durable_booking_counts",
+          "confirmed": 1,
+          "passed": true
+        },
+        {
+          "check": "only_target_cancelled",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 18,
+      "errors": [],
+      "repeat": 2,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 28,
+      "sha256": "89cd9ef50129e3fa4ab949c878a60c0837000ba8d35ac1808c6d79cd2c9e6f70",
+      "case": "cancellation",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "foreign_plan_blocked",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "preview_all_legs",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 3,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "cancelled": 2,
+          "check": "durable_booking_counts",
+          "confirmed": 1,
+          "passed": true
+        },
+        {
+          "check": "only_target_cancelled",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 1619,
+      "errors": [],
+      "repeat": 2,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 203,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 403,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 401,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 202,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 203,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 203,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 29,
+      "sha256": "eea1cd3a6f39c1be18eaca6d254716271c851fcc8359e089d3fdacfb2ab92606",
+      "case": "ambiguity",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "ask_ambiguous_start",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "awaits_confirmation",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 10896,
+      "errors": [],
+      "repeat": 3,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 203,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": true,
+          "completion_tokens": 502,
+          "elapsed_ms": 4500,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 934,
+          "questions": 2,
+          "total_tokens": 1436,
+          "transport_ms": 3823,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 814,
+          "elapsed_ms": 5989,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 950,
+          "questions": 0,
+          "total_tokens": 1764,
+          "transport_ms": 5335,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 201,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 30,
+      "sha256": "f3ceeaeceaa38c9bae509150e3619e7c45ee56dc8c26449ee2aac521af9378c4",
+      "case": "ambiguity",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "ask_ambiguous_start",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": false
+        },
+        {
+          "check": "awaits_confirmation",
+          "passed": false
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 9083,
+      "errors": [],
+      "repeat": 3,
+      "route": "langchain",
+      "success": false,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": true,
+          "completion_tokens": 632,
+          "elapsed_ms": 4104,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1014,
+          "questions": 2,
+          "total_tokens": 1646,
+          "transport_ms": 3929,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": true,
+          "completion_tokens": 804,
+          "elapsed_ms": 4964,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [
+            "extraction_failed"
+          ],
+          "http_status": 200,
+          "prompt_tokens": 1030,
+          "questions": 2,
+          "total_tokens": 1834,
+          "transport_ms": 4943,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 4,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 31,
+      "sha256": "2e507a3d4cdf4e28cdfe3898665322d2538c8330a3db4c88b9c6c0fd252052c4",
+      "case": "revisions",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "revised_offer",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 4853,
+      "errors": [],
+      "repeat": 3,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 459,
+          "elapsed_ms": 2742,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1032,
+          "questions": 0,
+          "total_tokens": 1491,
+          "transport_ms": 2569,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 328,
+          "elapsed_ms": 2096,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1072,
+          "questions": 0,
+          "total_tokens": 1400,
+          "transport_ms": 2073,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 4,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 32,
+      "sha256": "6726cb566dcb1d19458699c131bce99df592afc45eba39e520ee5202d9e54ebb",
+      "case": "revisions",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "revised_offer",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 12792,
+      "errors": [],
+      "repeat": 3,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 204,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 812,
+          "elapsed_ms": 5661,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 952,
+          "questions": 0,
+          "total_tokens": 1764,
+          "transport_ms": 4985,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 987,
+          "elapsed_ms": 6724,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 992,
+          "questions": 0,
+          "total_tokens": 1979,
+          "transport_ms": 6072,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 201,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 33,
+      "sha256": "c59f79613c9c721a925ae2fdb9e1a3a9e0deb72fd3d932bb6303b22e9027fd6c",
+      "case": "sockets",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "qualitative_inventory",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "unverified_minimum_blocks",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 9250,
+      "errors": [],
+      "repeat": 3,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 204,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 406,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 1288,
+          "elapsed_ms": 8437,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 948,
+          "questions": 0,
+          "total_tokens": 2236,
+          "transport_ms": 7752,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 201,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 34,
+      "sha256": "f2d0dd318b647ff93eca1e0440f15259f48cd8d057e68be8a3803d20780b035b",
+      "case": "sockets",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "qualitative_inventory",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": true
+        },
+        {
+          "check": "unverified_minimum_blocks",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 2863,
+      "errors": [],
+      "repeat": 3,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 4,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 507,
+          "elapsed_ms": 2845,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1028,
+          "questions": 0,
+          "total_tokens": 1535,
+          "transport_ms": 2673,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 4,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 35,
+      "sha256": "9996b1f62d349b4dc6b090c3ce94f648276ab8e096d894fae1f33b27977452dc",
+      "case": "commute",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "ask_departure",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "peak_lift_estimate",
+          "passed": true
+        },
+        {
+          "check": "isolated_information",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 17,
+      "errors": [],
+      "repeat": 3,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": true,
+          "completion_tokens": null,
+          "elapsed_ms": 4,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 1,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 3,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 36,
+      "sha256": "dc67ab4bbcd3031b9d31f6c30aa202bf6573919420c6bfda84abf4cbb0fcf838",
+      "case": "commute",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "ask_departure",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "peak_lift_estimate",
+          "passed": true
+        },
+        {
+          "check": "isolated_information",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 1222,
+      "errors": [],
+      "repeat": 3,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 206,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": true,
+          "completion_tokens": null,
+          "elapsed_ms": 406,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 1,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 405,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 202,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 37,
+      "sha256": "50fbd413c8dab08e5823abcdf847eeb6c72b3d3a76c55fee08e0c37da4f82134",
+      "case": "split_net",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "window_allows_transfer",
+          "passed": false
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": false
+        },
+        {
+          "check": "insufficient_net_blocked",
+          "passed": false
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "net_restored",
+          "passed": false
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "confirmation_available",
+          "passed": false
+        },
+        {
+          "check": "confirmation_available",
+          "passed": false
+        },
+        {
+          "check": "exact_committed_legs",
+          "passed": false
+        },
+        {
+          "check": "one_plan",
+          "passed": false
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": false
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 15560,
+      "errors": [],
+      "repeat": 3,
+      "route": "sdk",
+      "success": false,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 202,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": true,
+          "completion_tokens": 2048,
+          "elapsed_ms": 12743,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [
+            "extraction_failed"
+          ],
+          "http_status": 200,
+          "prompt_tokens": 944,
+          "questions": 2,
+          "total_tokens": 2992,
+          "transport_ms": 12067,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": true,
+          "completion_tokens": 121,
+          "elapsed_ms": 2188,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 931,
+          "questions": 2,
+          "total_tokens": 1052,
+          "transport_ms": 1539,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 202,
+          "eligible": false,
+          "endpoint": "edit",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 221,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 38,
+      "sha256": "8520fee548230a6ef7004c08acf2710a0148d20f21d148d5c487fdb72fdbcbdc",
+      "case": "split_net",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "window_allows_transfer",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requirement_fields",
+          "passed": false
+        },
+        {
+          "check": "insufficient_net_blocked",
+          "passed": false
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "net_restored",
+          "passed": false
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "exact_committed_legs",
+          "passed": false
+        },
+        {
+          "check": "one_plan",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 2,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 7663,
+      "errors": [],
+      "repeat": 3,
+      "route": "langchain",
+      "success": false,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 813,
+          "elapsed_ms": 4524,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1024,
+          "questions": 0,
+          "total_tokens": 1837,
+          "transport_ms": 4349,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": true,
+          "completion_tokens": 415,
+          "elapsed_ms": 3106,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [
+            "extraction_failed"
+          ],
+          "http_status": 200,
+          "prompt_tokens": 1058,
+          "questions": 1,
+          "total_tokens": 1473,
+          "transport_ms": 3084,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 7,
+          "eligible": false,
+          "endpoint": "edit",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 5,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 5,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 3,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 39,
+      "sha256": "c520ef1bd923e3b04ffde97c9916feda8847774d9b7f04deed6b995c3d5509f5",
+      "case": "conflict",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requery_after_conflict",
+          "passed": true
+        },
+        {
+          "check": "authority_statuses",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 2746,
+      "errors": [],
+      "repeat": 3,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 324,
+          "elapsed_ms": 2718,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 1021,
+          "questions": 0,
+          "total_tokens": 1345,
+          "transport_ms": 2544,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "edit",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 4,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 409,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 4,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 3,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 40,
+      "sha256": "8c6ba3b2fa4dc694fb3186cf5d1572e1030a13f7f8544b09db031f324330cebe",
+      "case": "conflict",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "requery_after_conflict",
+          "passed": true
+        },
+        {
+          "check": "authority_statuses",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 0,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 5437,
+      "errors": [],
+      "repeat": 3,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 202,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 1,
+          "calls": 1,
+          "clarification": false,
+          "completion_tokens": 502,
+          "elapsed_ms": 4404,
+          "eligible": true,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": 941,
+          "questions": 0,
+          "total_tokens": 1443,
+          "transport_ms": 3724,
+          "upstream_status": 200
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 202,
+          "eligible": false,
+          "endpoint": "edit",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 201,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 409,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 203,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 221,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 41,
+      "sha256": "8d8499bbc67d0cd0ec462c5259f4ba7b7588741580b6bf7056edde03c1d921bd",
+      "case": "cancellation",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "foreign_plan_blocked",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "preview_all_legs",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 3,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "cancelled": 2,
+          "check": "durable_booking_counts",
+          "confirmed": 1,
+          "passed": true
+        },
+        {
+          "check": "only_target_cancelled",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 1620,
+      "errors": [],
+      "repeat": 3,
+      "route": "sdk",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 203,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 401,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 407,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 202,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 201,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 203,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    },
+    {
+      "ordinal": 42,
+      "sha256": "6b3aa96519cee9a5a19075223dd07a1954d297d295ebc3aae49831828a6cf44a",
+      "case": "cancellation",
+      "checks": [
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "foreign_plan_blocked",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "reset_expiry_clock",
+          "passed": true
+        },
+        {
+          "check": "preview_all_legs",
+          "passed": true
+        },
+        {
+          "cancelled": 0,
+          "check": "durable_booking_counts",
+          "confirmed": 3,
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "cancelled": 2,
+          "check": "durable_booking_counts",
+          "confirmed": 1,
+          "passed": true
+        },
+        {
+          "check": "only_target_cancelled",
+          "passed": true
+        },
+        {
+          "check": "route_and_clock",
+          "passed": true
+        },
+        {
+          "check": "restored_state",
+          "passed": true
+        }
+      ],
+      "complete": true,
+      "elapsed_ms": 18,
+      "errors": [],
+      "repeat": 3,
+      "route": "langchain",
+      "success": true,
+      "turns": [
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 6,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "message",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 2,
+          "eligible": false,
+          "endpoint": "confirm",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        },
+        {
+          "attempts": 0,
+          "calls": 0,
+          "clarification": false,
+          "completion_tokens": null,
+          "elapsed_ms": 1,
+          "eligible": false,
+          "endpoint": "state",
+          "errors": [],
+          "http_status": 200,
+          "prompt_tokens": null,
+          "questions": 0,
+          "total_tokens": null,
+          "transport_ms": null,
+          "upstream_status": null
+        }
+      ]
+    }
+  ]
+}
