@@ -90,7 +90,19 @@ def transfer_minutes(source, dest, departure, lift_only=False):
     return max(15, 15 * ceil((travel + 2) / 15))
 
 
-def reserve(path, user_id, legs, purpose, seats, request_id, now, *, equipment=()):
+def reserve(
+    path,
+    user_id,
+    legs,
+    purpose,
+    seats,
+    request_id,
+    now,
+    *,
+    equipment=(),
+    socket_type=None,
+    socket_min_count=None,
+):
     """Revalidate every leg under one SQLite writer lock. Replay by immutable request key."""
     from campus_dataset import POLICY
 
@@ -185,6 +197,12 @@ def reserve(path, user_id, legs, purpose, seats, request_id, now, *, equipment=(
                 ).fetchone()
                 if not room or not set(equipment) <= set(json.loads(room["equipment"])):
                     raise BookingConflictError("场地或设备条件已变化，请重新查询")
+                if socket_type and room["socket_type"] != socket_type:
+                    raise BookingConflictError("场地插座类型不能证明满足当前硬性要求，请重新查询")
+                if socket_min_count is not None:
+                    raw_count = str(room["socket_count"])
+                    if not raw_count.isdigit() or int(raw_count) < socket_min_count:
+                        raise BookingConflictError("场地插座数量不能证明满足当前硬性要求，请重新查询")
                 first, last = start.isoformat(), end.isoformat()
                 events = read_occupancy(con, first, last)
                 if remaining(room, events, first, last, purpose) < seats:

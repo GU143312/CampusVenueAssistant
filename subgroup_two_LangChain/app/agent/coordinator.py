@@ -12,17 +12,24 @@ from app.agent.llm_chains import OptionalLLMChains
 from app.agent.parser import (
     extract_booking_id,
     extract_preference_building,
+    parse_commute_locations,
+    parse_date,
     parse_goal,
     parse_intent,
+    parse_times,
+    refresh_field_states,
 )
 from app.agent.tools import BookingTools, ToolBudgetExceeded
-from app.config import Settings
+from app.config import Settings, campus_dataset
 from app.db import AuthorizationError, BookingConflictError, Database, now_local
 from app.schemas import (
     BookingGoal,
     ChatRequest,
     ChatResponse,
+    FieldStatus,
     Intent,
+    RequirementState,
+    RequirementStrength,
     PendingActionView,
     ReflectionResult,
     RoomCandidate,
@@ -87,11 +94,19 @@ class BookingCoordinator:
             return response
 
         intent = parse_intent(message)
+        open_context = await asyncio.to_thread(self.db.latest_open_run, request.session_id)
+        if intent == Intent.SEARCH and open_context and open_context["intent"] in {
+            Intent.COMMUTE.value,
+            Intent.TIMETABLE.value,
+            Intent.ROOM_INFO.value,
+        }:
+            intent = Intent(open_context["intent"])
         if intent == Intent.HELP:
             response = ChatResponse(
                 message=(
                     "你可以告诉我日期、开始时间、时长、人数和必需设备。"
                     "我会先筛选硬约束，再按地点、容量和已授权偏好排序；"
+                    "也可以单独查询教室插座、整日课表或两地通勤。"
                     "任何预约或取消都要你再次确认。"
                 ),
                 intent=intent,
@@ -99,6 +114,12 @@ class BookingCoordinator:
             )
             await self._save_assistant(request, response.message)
             return response
+        if intent == Intent.ROOM_INFO:
+            return await self._room_info(request)
+        if intent == Intent.TIMETABLE:
+            return await self._timetable(request)
+        if intent == Intent.COMMUTE:
+            return await self._commute(request)
         if intent == Intent.LIST_BOOKINGS:
             return await self._list_bookings(request)
         if intent == Intent.CANCEL:
@@ -115,14 +136,25 @@ class BookingCoordinator:
         return None
 
     async def _extract_goal(self, message: str, prior: BookingGoal | None) -> BookingGoal:
+        deterministic = parse_goal(message, prior)
         try:
             llm_goal = await self.llm.extract(message, prior)
             if llm_goal is not None:
-                llm_goal.source_text = f"{prior.source_text if prior else ''}\n{message}".strip()
-                return llm_goal
+                # The model may propose semantic fields, but deterministic parsing and
+                # validation own ambiguity, dates, state transitions and write permission.
+                if deterministic.purpose is None and llm_goal.purpose is not None:
+                    deterministic.purpose = llm_goal.purpose
+                if not deterministic.required_features and llm_goal.required_features:
+                    deterministic.required_features = llm_goal.required_features
         except Exception:
-            pass
-        return parse_goal(message, prior)
+            if self.llm.enabled:
+                deterministic.field_states["model_parse"] = RequirementState(
+                    value=None,
+                    status=FieldStatus.INVALID,
+                    source=message,
+                    reason="模型解析失败，本轮已明确回退到确定性解析",
+                )
+        return deterministic
 
     async def _search_flow(self, request: ChatRequest) -> ChatResponse:
         open_run = await asyncio.to_thread(self.db.latest_open_run, request.session_id)
@@ -137,6 +169,8 @@ class BookingCoordinator:
             message = "请核对日期、时间和人数。最短预约 30 分钟，按 15 分钟递增。"
             await self._save_assistant(request,message)
             return ChatResponse(message=message,intent=parse_intent(request.message),status=RunStatus.COLLECTING)
+        model_notice = goal.field_states.get("model_parse")
+        model_prefix = f"{model_notice.reason}。" if model_notice else ""
 
         if goal.intent == Intent.SEARCH and "订" in request.message:
             goal.intent = Intent.BOOK
@@ -161,7 +195,10 @@ class BookingCoordinator:
 
         missing = goal.missing_fields()
         if missing:
-            message = f"为了可靠筛选，我还需要：{'、'.join(missing)}。你可以直接补充这些信息。"
+            questions = missing[:2]
+            suffix = f"；另外还有 {len(missing) - 2} 项稍后再确认" if len(missing) > 2 else ""
+            understood = f"已按页面基准换算日期为 {goal.booking_date.isoformat()}。" if goal.booking_date else ""
+            message = f"{model_prefix}{understood}为了可靠筛选，本轮请补充：{'、'.join(questions)}{suffix}"
             response = ChatResponse(
                 message=message,
                 intent=goal.intent,
@@ -180,12 +217,24 @@ class BookingCoordinator:
             )
             policy = reads["policies"]
             if policy["violations"]:
-                await asyncio.to_thread(self.db.update_run, run_id, status=RunStatus.FAILED.value)
-                message = "当前请求违反预约规则：" + "；".join(policy["violations"])
+                reason = "；".join(policy["violations"])
+                goal.field_states["rule_check"] = RequirementState(
+                    value=None,
+                    status=FieldStatus.INVALID,
+                    source=request.message,
+                    reason=reason,
+                )
+                await asyncio.to_thread(
+                    self.db.update_run,
+                    run_id,
+                    goal=goal.model_dump(mode="json"),
+                    status=RunStatus.COLLECTING.value,
+                )
+                message = model_prefix + "当前请求不符合预约规则：" + reason + "。请修改时间、时长或日期后重新查询。"
                 response = ChatResponse(
                     message=message,
                     intent=goal.intent,
-                    status=RunStatus.FAILED,
+                    status=RunStatus.COLLECTING,
                     run_id=run_id,
                     goal=goal,
                     trace=await self._trace(run_id),
@@ -209,8 +258,14 @@ class BookingCoordinator:
                 eligible = any(r["capacity"]>=goal.attendees and (not goal.room_id or r["room_id"]==goal.room_id)
                     and (not goal.required_building or r["building"]==goal.required_building+"座")
                     and set(goal.required_features)<=set(r["features"]) for r in rooms)
-                message = ("场地条件满足，该时段没有可提供的余位。可以换一个时段。"
+                message = model_prefix + ("场地条件满足，该时段没有可提供的余位。可以换一个时段。"
                            if eligible else "没有教室满足场地条件。可以调整人数、教室或设备要求。")
+                if goal.socket_type or goal.socket_min_count:
+                    message = (
+                        "没有候选能以现有数据证明满足硬性插座要求。"
+                        "约数、‘很多’、未知数量或混合类型不会被当作保证；"
+                        "你可以改为‘插座偏好’，或调整插座类型/最低数量。"
+                    )
                 if candidates and not reflection.approved:
                     message = "候选未通过复核，请重新查询。"
                 response = ChatResponse(
@@ -245,7 +300,7 @@ class BookingCoordinator:
             )
             top = candidates[0]
             message = (
-                f"已找到 {len(candidates)} 个通过硬约束和一次事实复核的方案。"
+                f"{model_prefix}已找到 {len(candidates)} 个通过硬约束和一次事实复核的方案。"
                 f"首选是 {top.room_name}，时间 {self._format_slot(top.start_at, top.end_at)}。"
                 "请选择候选并明确确认后，我才会写入预约数据库。"
             )
@@ -277,6 +332,178 @@ class BookingCoordinator:
             )
             await self._save_assistant(request, message)
             return response
+        except Exception as exc:
+            await asyncio.to_thread(self.db.update_run, run_id, status=RunStatus.FAILED.value)
+            message = f"查询工具执行失败（{type(exc).__name__}）。本次未生成候选，也未执行预约；请稍后重试。"
+            response = ChatResponse(
+                message=message,
+                intent=goal.intent,
+                status=RunStatus.FAILED,
+                run_id=run_id,
+                goal=goal,
+                trace=await self._trace(run_id),
+            )
+            await self._save_assistant(request, message)
+            return response
+
+    async def _independent_run(
+        self,
+        request: ChatRequest,
+        goal: BookingGoal,
+        status: RunStatus,
+    ) -> str:
+        open_run = await asyncio.to_thread(self.db.latest_open_run, request.session_id)
+        if open_run and open_run["intent"] == goal.intent.value:
+            await asyncio.to_thread(
+                self.db.update_run,
+                open_run["run_id"],
+                goal=goal.model_dump(mode="json"),
+                status=status.value,
+            )
+            return open_run["run_id"]
+        return await asyncio.to_thread(
+            self.db.create_run,
+            request.session_id,
+            request.user_id,
+            goal.intent.value,
+            goal.model_dump(mode="json"),
+            status.value,
+        )
+
+    async def _room_info(self, request: ChatRequest) -> ChatResponse:
+        open_run = await asyncio.to_thread(self.db.latest_open_run, request.session_id)
+        prior = BookingGoal.model_validate(open_run["goal"]) if open_run and open_run["intent"] == Intent.ROOM_INFO.value else None
+        match = re.search(r"(?<![A-Z0-9])([BCON]\d{3})(?!\d)", request.message.upper())
+        room_id = match.group(1) if match else prior.room_id if prior else None
+        goal = prior.model_copy(deep=True) if prior else BookingGoal(intent=Intent.ROOM_INFO)
+        goal.intent = Intent.ROOM_INFO
+        goal.room_id = room_id
+        goal.source_text = f"{prior.source_text if prior else ''}\n{request.message}".strip()
+        status = RunStatus.SEARCHING if room_id else RunStatus.COLLECTING
+        run_id = await self._independent_run(request, goal, status)
+        if not room_id:
+            message = "请提供要查询插座信息的教室编号，例如 C406。"
+            response = ChatResponse(message=message, intent=goal.intent, status=status, run_id=run_id, goal=goal)
+        else:
+            room = await self.tools.get_room_information(run_id, room_id)
+            if room is None:
+                message = f"没有找到教室 {room_id} 的公共元数据。"
+                final_status = RunStatus.FAILED
+                information = None
+            else:
+                from app.agent.tools import SOCKET_TYPE_LABELS, socket_evidence
+
+                evidence = socket_evidence(str(room["socket_count"]))
+                socket_label = SOCKET_TYPE_LABELS.get(room["socket_type"], room["socket_type"])
+                message = (
+                    f"{room_id} 的插座类型记录为“{socket_label}”，数量原文为“{room['socket_count']}”"
+                    f"（证据：{evidence.value}）。该记录不代表当前空闲插座，也不会预留插座。"
+                )
+                final_status = RunStatus.SUCCEEDED
+                information = {**room, "socket_type_label": socket_label, "socket_evidence": evidence.value}
+            await asyncio.to_thread(self.db.update_run, run_id, status=final_status.value)
+            response = ChatResponse(
+                message=message,
+                intent=goal.intent,
+                status=final_status,
+                run_id=run_id,
+                goal=goal,
+                information=information,
+                trace=await self._trace(run_id),
+            )
+        await self._save_assistant(request, response.message)
+        return response
+
+    async def _timetable(self, request: ChatRequest) -> ChatResponse:
+        open_run = await asyncio.to_thread(self.db.latest_open_run, request.session_id)
+        prior = BookingGoal.model_validate(open_run["goal"]) if open_run and open_run["intent"] == Intent.TIMETABLE.value else None
+        match = re.search(r"(?<![A-Z0-9])([BCON]\d{3})(?!\d)", request.message.upper())
+        room_id = match.group(1) if match else prior.room_id if prior else None
+        booking_date = parse_date(request.message) or (prior.booking_date if prior else None)
+        goal = prior.model_copy(deep=True) if prior else BookingGoal(intent=Intent.TIMETABLE)
+        goal.intent, goal.room_id, goal.booking_date = Intent.TIMETABLE, room_id, booking_date
+        goal.source_text = f"{prior.source_text if prior else ''}\n{request.message}".strip()
+        missing = [label for value, label in ((room_id, "教室编号"), (booking_date, "日期")) if value is None]
+        status = RunStatus.COLLECTING if missing else RunStatus.SEARCHING
+        run_id = await self._independent_run(request, goal, status)
+        if missing:
+            message = f"查询整日课表还需要：{'、'.join(missing[:2])}。"
+            response = ChatResponse(message=message, intent=goal.intent, status=status, run_id=run_id, goal=goal)
+        else:
+            rows = await self.tools.get_room_timetable(run_id, room_id, booking_date.isoformat())
+            final_status = RunStatus.SUCCEEDED
+            await asyncio.to_thread(self.db.update_run, run_id, status=final_status.value)
+            summary = "；".join(
+                f"{item['start_at'][11:16]}–{item['end_at'][11:16]} {item['kind']}" for item in rows
+            ) or "当天没有课表或已确认预约记录"
+            message = f"{room_id} 在 {booking_date.isoformat()} 的整日安排：{summary}。"
+            response = ChatResponse(
+                message=message,
+                intent=goal.intent,
+                status=final_status,
+                run_id=run_id,
+                goal=goal,
+                information={"room_id": room_id, "date": booking_date.isoformat(), "events": rows},
+                trace=await self._trace(run_id),
+            )
+        await self._save_assistant(request, response.message)
+        return response
+
+    async def _commute(self, request: ChatRequest) -> ChatResponse:
+        open_run = await asyncio.to_thread(self.db.latest_open_run, request.session_id)
+        prior = BookingGoal.model_validate(open_run["goal"]) if open_run and open_run["intent"] == Intent.COMMUTE.value else None
+        goal = parse_goal(request.message, prior)
+        goal.intent = Intent.COMMUTE
+        origin, destination = parse_commute_locations(request.message)
+        goal.origin = origin or goal.origin
+        goal.destination = destination or goal.destination
+        if goal.earliest_start is not None:
+            goal.departure_time = goal.earliest_start
+        ambiguous = goal.field_states.get("earliest_start")
+        missing: list[str] = []
+        if not goal.origin:
+            missing.append("起点")
+        if not goal.destination:
+            missing.append("终点")
+        if ambiguous and ambiguous.status == FieldStatus.AMBIGUOUS:
+            missing.append(f"出发时刻（{ambiguous.reason}）")
+        elif not goal.departure_time:
+            missing.append("出发时刻")
+        status = RunStatus.COLLECTING if missing else RunStatus.SEARCHING
+        run_id = await self._independent_run(request, goal, status)
+        if missing:
+            message = f"通勤估算本轮还需要：{'、'.join(missing[:2])}。出发时刻与预约开始时刻会分开记录。"
+            response = ChatResponse(message=message, intent=goal.intent, status=status, run_id=run_id, goal=goal)
+        else:
+            departure = datetime.combine(
+                goal.booking_date or campus_dataset.scenario_now().date(),
+                goal.departure_time,
+            )
+            info = await self.tools.estimate_commute(
+                run_id,
+                goal.origin,
+                goal.destination,
+                departure,
+                goal.lift_only,
+            )
+            await asyncio.to_thread(self.db.update_run, run_id, status=RunStatus.SUCCEEDED.value)
+            mode = "仅按电梯" if goal.lift_only else "按较快的楼梯/电梯方式"
+            message = (
+                f"从 {goal.origin} 于 {goal.departure_time.strftime('%H:%M')} 出发到 {goal.destination}，"
+                f"{mode}模拟估算约 {info['travel_minutes']} 分钟，预计 {info['arrival_at'][11:16]} 到达。"
+                "这是路线与等待假设下的估算，不是实时导航。"
+            )
+            response = ChatResponse(
+                message=message,
+                intent=goal.intent,
+                status=RunStatus.SUCCEEDED,
+                run_id=run_id,
+                goal=goal,
+                information=info,
+                trace=await self._trace(run_id),
+            )
+        await self._save_assistant(request, response.message)
+        return response
 
     async def _list_bookings(self, request: ChatRequest) -> ChatResponse:
         goal = BookingGoal(intent=Intent.LIST_BOOKINGS, source_text=request.message)
@@ -337,6 +564,7 @@ class BookingCoordinator:
             )
             await self._save_assistant(request, message)
             return response
+        plan_bookings = [item for item in bookings if item.get("plan_id") == booking.get("plan_id")]
         action = await asyncio.to_thread(
             self.db.create_pending_action,
             run_id,
@@ -347,14 +575,18 @@ class BookingCoordinator:
             self.settings.action_ttl_minutes,
         )
         await asyncio.to_thread(self.db.update_run, run_id, status=RunStatus.AWAITING_CONFIRMATION.value)
-        message = f"准备取消预约 {booking_id}。该操作尚未执行，请再次确认。"
+        preview = "；".join(
+            f"{item['room_id']} {self._format_slot(item['start_at'], item['end_at'])}"
+            for item in plan_bookings
+        )
+        message = f"准备取消整份方案（{preview}）。该操作尚未执行，请明确确认。"
         response = ChatResponse(
             message=message,
             intent=Intent.CANCEL,
             status=RunStatus.AWAITING_CONFIRMATION,
             run_id=run_id,
             pending_action=self._pending_view(action),
-            bookings=[booking],
+            bookings=plan_bookings,
             trace=await self._trace(run_id),
         )
         await self._save_assistant(request, message)
@@ -407,6 +639,9 @@ class BookingCoordinator:
         if run is None:
             raise ValueError("任务状态不存在")
         goal = BookingGoal.model_validate(run["goal"])
+        payload_goal = action.get("payload", {}).get("goal")
+        if payload_goal and int(payload_goal.get("version", 1)) != goal.version:
+            raise ValueError("需求已经修改，旧候选与旧确认已失效，请重新查询")
         if action["status"] == "CONFIRMED":
             bookings = await asyncio.to_thread(self.db.list_user_bookings, user_id)
             return ChatResponse(
@@ -451,7 +686,13 @@ class BookingCoordinator:
                 room_id=selected["room_id"],
                 start_at=selected["start_at"],
                 end_at=selected["end_at"],
-                idempotency_key=action_id, purpose=goal.purpose, seats=goal.attendees, legs=selected["legs"], required_features=goal.required_features,
+                idempotency_key=action_id,
+                purpose=goal.purpose,
+                seats=goal.attendees,
+                legs=selected["legs"],
+                required_features=goal.required_features,
+                socket_type=goal.socket_type if goal.socket_strength == RequirementStrength.REQUIRED else None,
+                socket_min_count=goal.socket_min_count if goal.socket_strength == RequirementStrength.REQUIRED else None,
             )
             payload = action["payload"]
             payload["booking_result"] = booking
