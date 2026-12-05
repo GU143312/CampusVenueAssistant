@@ -187,6 +187,12 @@ function App() {
   );
   const candidates = state?.candidates || [];
   const groups = new Set((state?.bookings || []).map((b) => b.plan_id));
+  const parserMode = state?.parser_mode || "连接中";
+  const parserHint = !state?.parser_mode
+    ? "正在连接服务。"
+    : state.parser_mode.includes("离线")
+      ? "当前由本地规则解析需求，没有调用大模型。"
+      : "当前由大模型提取需求，再用规则核验。";
 
   return (
     <div className="app-shell">
@@ -205,9 +211,13 @@ function App() {
             <span>Campus Spaces</span>
           </div>
         </a>
-        <button className="new-conversation" disabled={busy} onClick={restart}>
+        <button
+          className={`new-conversation ${busy ? "is-busy" : ""}`}
+          disabled={busy}
+          onClick={restart}
+        >
           <Plus size={17} />
-          新建对话<span>↗</span>
+          新建对话
         </button>
         <span className="nav-caption">工作空间</span>
         <button
@@ -229,9 +239,9 @@ function App() {
           <Building2 size={20} strokeWidth={1.4} />
           <strong>从教室到学习空间</strong>
           <p>
-            课表、插座与通勤，
+            课表、插座、通勤，
             <br />
-            放在同一次对话里考虑。
+            一次对话说清。
           </p>
         </div>
         <div className="sidebar-bottom">
@@ -253,7 +263,7 @@ function App() {
           <div className="topbar-actions">
             <span className="demo-badge">模拟校园</span>
             <button
-              className="icon-button"
+              className={`icon-button ${busy ? "is-busy" : ""}`}
               aria-label="刷新状态"
               title="刷新状态"
               disabled={busy}
@@ -281,7 +291,9 @@ function App() {
                     : "在这里管理你已确认的空间与时间。"}
                 </p>
               </div>
-              <Badge tone="quiet">{state?.parser_mode || "连接中"}</Badge>
+              <Badge tone="quiet" title={parserHint}>
+                {parserMode}
+              </Badge>
             </div>
             {error && (
               <div className="error-banner" role="alert">
@@ -487,7 +499,7 @@ function App() {
                         直接说需求，也可以随时修改
                       </span>
                       <button
-                        className="send-button"
+                        className={`send-button ${busy ? "is-busy" : ""}`}
                         type="submit"
                         aria-label="发送需求"
                         disabled={busy || !state || !message.trim()}
@@ -538,9 +550,7 @@ function App() {
             </p>
             <div className="progress-label">
               <span>
-                {complete === 5
-                  ? "基本需求已明确"
-                  : `还差 ${5 - complete} 项基本信息`}
+                {complete === 5 ? "基本需求已明确" : `还差 ${5 - complete} 项`}
               </span>
               <b>
                 {complete}

@@ -19,8 +19,12 @@ import {
 } from "lucide-react";
 import { choiceSets, show, stamp, clock, dateLabel } from "./api";
 
-export function Badge({ children, tone = "" }) {
-  return <span className={`badge ${tone}`}>{children}</span>;
+export function Badge({ children, tone = "", ...rest }) {
+  return (
+    <span className={`badge ${tone}`} {...rest}>
+      {children}
+    </span>
+  );
 }
 export function Mark() {
   return (

@@ -36,8 +36,11 @@ button {
   cursor: pointer;
 }
 button:disabled {
-  cursor: wait;
+  cursor: not-allowed;
   opacity: 0.48;
+}
+button:disabled.is-busy {
+  cursor: progress;
 }
 button {
   color: inherit;
@@ -135,7 +138,7 @@ p {
   gap: 9px;
   align-items: center;
   box-shadow: 0 1px 2px #2f2a1710;
-  font-size: 13px;
+  font-size: 14px;
 }
 .new-conversation > span {
   margin-left: auto;
@@ -160,7 +163,7 @@ p {
   border-radius: 6px;
   margin-bottom: 4px;
   color: #343a31;
-  font-size: 13px;
+  font-size: 14px;
 }
 .nav-item.active {
   background: #eae8e0;
@@ -175,20 +178,20 @@ p {
   font-size: 11px;
 }
 .sidebar-note {
-  margin: auto 12px 32px;
+  margin: auto 12px 22px;
   color: #5e635a;
-  padding-top: 35px;
+  padding-top: 20px;
 }
 .sidebar-note strong {
   display: block;
   font-weight: 500;
   font-size: 12px;
   color: #343a31;
-  margin: 11px 0 8px;
+  margin: 8px 0 5px;
 }
 .sidebar-note p {
   font-size: 12px;
-  line-height: 1.9;
+  line-height: 1.7;
 }
 .sidebar-bottom {
   border-top: 1px solid #e3e1d9;
@@ -292,7 +295,7 @@ p {
   flex-direction: column;
 }
 .conversation-heading {
-  padding: 27px 32px 22px;
+  padding: 20px 32px 16px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -343,7 +346,7 @@ p {
   flex: 1;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 8px 32px 20px;
+  padding: 6px 32px 14px;
   scrollbar-width: thin;
   scrollbar-color: #e6e5df transparent;
 }
@@ -385,10 +388,10 @@ p {
   color: #343a31;
 }
 .welcome > p {
-  font-size: 13px;
-  line-height: 1.95;
+  font-size: 14px;
+  line-height: 1.7;
   color: #5e635a;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 .suggestion-grid {
   display: grid;
@@ -487,7 +490,7 @@ p {
   color: #5e635a;
 }
 .message-content {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.9;
   white-space: pre-wrap;
   color: #343a31;
@@ -553,7 +556,7 @@ p {
   min-height: 66px;
   max-height: 140px;
   line-height: 1.8;
-  font-size: 13px;
+  font-size: 14px;
 }
 .composer textarea::placeholder {
   color: #73766f;
@@ -634,7 +637,7 @@ p {
   gap: 9px;
 }
 .requirements-heading h2 {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: #343a31;
 }
@@ -685,8 +688,10 @@ p {
   overflow: auto;
   margin: 0 -7px;
   padding: 0 7px;
-  scrollbar-width: thin;
-  scrollbar-color: #e5e8dc transparent;
+  scrollbar-width: none;
+}
+.requirements-scroll::-webkit-scrollbar {
+  display: none;
 }
 .requirement {
   display: flex;
@@ -709,7 +714,7 @@ p {
   color: #73766f;
 }
 .field-value {
-  font-size: 13px;
+  font-size: 14px;
   color: #343a31;
   margin-top: 5px;
   overflow-wrap: anywhere;
@@ -826,8 +831,8 @@ p {
 .route-switch [role="tablist"] {
   display: flex;
   padding: 3px;
-  background: #e9ecdf;
-  border: 1px solid #e0e5d3;
+  background: #dfe4d0;
+  border: 1px solid #d3dac2;
   border-radius: 5px;
   gap: 3px;
 }
@@ -836,15 +841,18 @@ p {
   background: transparent;
   padding: 7px 9px;
   flex: 1;
-  color: #5e635a;
+  color: #6c7166;
   font-size: 11px;
   border-radius: 3px;
   white-space: nowrap;
 }
 .route-switch [role="tab"][data-active] {
-  background: white;
-  color: #343a31;
-  box-shadow: 0 1px 3px #51612712;
+  background: #fff;
+  color: #2f352b;
+  font-weight: 600;
+  box-shadow:
+    0 1px 3px #5161271f,
+    inset 0 0 0 1px #cdd5bb;
 }
 .section-heading {
   display: flex;
@@ -853,7 +861,7 @@ p {
   gap: 10px;
 }
 .section-heading h3 {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: #343a31;
 }
@@ -1241,7 +1249,7 @@ p {
   padding: 18px;
 }
 .booking-list article > p {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.9;
   color: #5e635a;
   margin: 18px 0;
@@ -1460,7 +1468,7 @@ p {
     padding: 20px 16px;
   }
   .message-content {
-    font-size: 13px;
+    font-size: 14px;
   }
 }
 @media (max-width: 1180px) {
@@ -1782,7 +1790,7 @@ p {
   background: #8d9d76;
 }
 .route-switch [role="tab"][data-active] {
-  color: #4f5e3f;
+  color: #3f4d31;
 }
 .error-banner {
   color: #976039;
@@ -1800,21 +1808,39 @@ p {
 .welcome {
   flex-shrink: 0;
   margin: auto;
-  padding: 12px 0;
+  padding: 8px 0;
 }
 .welcome-icon {
-  width: 38px;
-  height: 38px;
-  margin-bottom: 15px;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 12px;
+}
+.welcome .overline {
+  margin-bottom: 8px;
 }
 .welcome h2 {
-  font-size: 26px;
+  font-size: 24px;
+  line-height: 1.35;
 }
 .suggestion-grid {
-  margin-top: 22px;
+  margin-top: 16px;
+  gap: 8px;
 }
 .suggestion-grid button {
-  padding: 13px 12px;
+  padding: 11px 12px;
+}
+.welcome-note {
+  margin-top: 11px;
+}
+@media (max-width: 1180px) {
+  .welcome h2 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 960px) {
+  .welcome h2 {
+    font-size: 21px;
+  }
 }
 .requirements-intro {
   margin: 12px 0 17px;
@@ -1827,7 +1853,7 @@ p {
   font-size: 11px;
 }
 .field-value {
-  font-size: 13px;
+  font-size: 14px;
 }
 .progress-track {
   margin-bottom: 10px;
