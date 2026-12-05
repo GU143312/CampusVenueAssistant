@@ -10,7 +10,42 @@ from typing import Any, Awaitable, Callable, TypeVar
 from app.config import Settings, campus_dataset
 from app.db import Database
 from availability import search as shared_search
-from app.schemas import BookingGoal, ReflectionResult, RoomCandidate
+from booking_rules import journey
+from app.schemas import (
+    BookingGoal,
+    EvidenceStatus,
+    ReflectionResult,
+    RequirementStrength,
+    RoomCandidate,
+)
+
+
+SOCKET_TYPE_LABELS = {
+    "HK": "港式英标",
+    "New CN": "新国标",
+    "Mixed": "混合类型（具体组成未核实）",
+    "None": "无插座",
+}
+
+
+def socket_evidence(raw_count: str) -> EvidenceStatus:
+    return EvidenceStatus.KNOWN if raw_count.strip().isdigit() else (
+        EvidenceStatus.UNKNOWN if raw_count.strip().lower() == "unknown" else EvidenceStatus.ESTIMATED
+    )
+
+
+def socket_requirement_satisfied(goal: BookingGoal, room: dict[str, Any]) -> tuple[bool, str]:
+    raw_type = room.get("socket_type", "Unknown")
+    raw_count = str(room.get("socket_count", "Unknown"))
+    if goal.socket_type and raw_type != goal.socket_type:
+        return False, f"插座类型为 {SOCKET_TYPE_LABELS.get(raw_type, raw_type)}"
+    if goal.socket_min_count:
+        evidence = socket_evidence(raw_count)
+        if evidence != EvidenceStatus.KNOWN:
+            return False, f"数量原始记录为“{raw_count}”，不能证明至少 {goal.socket_min_count} 个"
+        if int(raw_count) < goal.socket_min_count:
+            return False, f"仅有 {raw_count} 个插座"
+    return True, "插座要求有可核验记录"
 
 
 T = TypeVar("T")
@@ -79,7 +114,27 @@ class BookingTools:
                         equipment=[code for code,label in labels.items() if label in goal.required_features],
                         room_id=goal.room_id,building=goal.required_building,flexible=goal.flexible_time,origin=goal.origin,lift_only=goal.lift_only)
                 return rows
-            return await asyncio.to_thread(read)
+            rows = await asyncio.to_thread(read)
+            filtered: list[dict[str, Any]] = []
+            for row in rows:
+                if goal.socket_type or goal.socket_min_count:
+                    checks = [socket_requirement_satisfied(goal, leg) for leg in row["legs"]]
+                    if goal.socket_strength == RequirementStrength.REQUIRED and not all(ok for ok, _ in checks):
+                        continue
+                    row["socket_checks"] = [reason for _, reason in checks]
+                if goal.origin and goal.departure_time:
+                    departure = datetime.combine(goal.booking_date, goal.departure_time)
+                    travel = journey(goal.origin, row["room_id"], departure, goal.lift_only)
+                    row["travel_minutes"] = travel
+                    arrival = departure + timedelta(minutes=travel)
+                    if goal.max_travel_minutes and travel > goal.max_travel_minutes:
+                        continue
+                    if goal.latest_arrival and arrival.time() > goal.latest_arrival:
+                        continue
+                    if arrival > datetime.fromisoformat(row["start_at"]):
+                        continue
+                filtered.append(row)
+            return filtered
 
         return await self._invoke(
             run_id,
@@ -103,6 +158,16 @@ class BookingTools:
                 break
         if goal.latest_end and goal.earliest_start and goal.latest_end <= goal.earliest_start:
             violations.append("结束时间必须晚于开始时间")
+        if goal.earliest_start and goal.duration_minutes:
+            start_minutes = goal.earliest_start.hour * 60 + goal.earliest_start.minute
+            if start_minutes + goal.duration_minutes > rules["close_hour"] * 60:
+                violations.append(
+                    f"开始时刻加使用时长超过 {rules['close_hour']:02d}:00 关闭时间"
+                )
+            if goal.latest_end:
+                end_minutes = goal.latest_end.hour * 60 + goal.latest_end.minute
+                if start_minutes + goal.duration_minutes > end_minutes:
+                    violations.append("所需净使用时长超过给定时间窗")
         if goal.booking_date:
             today = campus_dataset.scenario_now().date()
             horizon = timedelta(days=rules["horizon_days"])
@@ -140,6 +205,60 @@ class BookingTools:
             "memory-write",
             {"user_id": user_id, "building": building},
             lambda: self.db.save_preference(user_id, building),
+        )
+
+    async def get_room_information(self, run_id: str, room_id: str) -> dict[str, Any] | None:
+        return await self._invoke(
+            run_id,
+            "get_room_information",
+            "independent-read",
+            {"room_id": room_id},
+            lambda: self.db.get_room(room_id),
+        )
+
+    async def get_room_timetable(self, run_id: str, room_id: str, booking_date: str) -> list[dict[str, Any]]:
+        return await self._invoke(
+            run_id,
+            "get_room_timetable",
+            "independent-read",
+            {"room_id": room_id, "date": booking_date},
+            lambda: self.db.room_timetable(room_id, booking_date),
+        )
+
+    async def estimate_commute(
+        self,
+        run_id: str,
+        origin: str,
+        destination: str,
+        departure: datetime,
+        lift_only: bool,
+    ) -> dict[str, Any]:
+        def operation() -> dict[str, Any]:
+            minutes = journey(origin, destination, departure, lift_only)
+            return {
+                "origin": origin,
+                "destination": destination,
+                "departure_at": departure.isoformat(),
+                "arrival_at": (departure + timedelta(minutes=minutes)).isoformat(),
+                "travel_minutes": minutes,
+                "lift_only": lift_only,
+                "assumptions": [
+                    "按页面模拟时钟和固定校园路线估算",
+                    "包含报告的楼梯或电梯等待；不含打包整理时间",
+                ],
+            }
+
+        return await self._invoke(
+            run_id,
+            "estimate_commute",
+            "independent-read",
+            {
+                "origin": origin,
+                "destination": destination,
+                "departure": departure.isoformat(),
+                "lift_only": lift_only,
+            },
+            operation,
         )
 
     async def rank_candidates(
@@ -183,7 +302,16 @@ class BookingTools:
                         reasons.append("位于图书馆所在楼或对面楼栋")
                 if goal.origin:
                     cautions.append(f"从 {goal.origin} 预计 {raw['travel_minutes']} 分钟")
-                cautions.append(f"插座 {raw['socket_type']}，数量 {raw['socket_count']}")
+                evidence = socket_evidence(str(raw["socket_count"]))
+                socket_label = SOCKET_TYPE_LABELS.get(raw["socket_type"], raw["socket_type"])
+                cautions.append(f"插座 {socket_label}，数量原始记录“{raw['socket_count']}”（{evidence.value}）")
+                if goal.prefer_more_sockets or goal.socket_strength == RequirementStrength.PREFERRED:
+                    socket_ok = all(socket_requirement_satisfied(goal, leg)[0] for leg in raw["legs"])
+                    if socket_ok:
+                        score += 8
+                        reasons.append("插座偏好在每个分段均有相符记录")
+                    else:
+                        cautions.append("插座偏好未能在全部分段得到证明")
                 if raw["match_type"] != "full":
                     itinerary = " → ".join(f"{l['room_id']} {l['start_at'][11:16]}–{l['end_at'][11:16]}" for l in raw["legs"])
                     cautions.append(f"{itinerary}。实际用房 {raw['usable_minutes']} 分钟；请确认是否接受。")
@@ -201,6 +329,10 @@ class BookingTools:
                         building=raw["building"],
                         capacity=raw["capacity"],
                         features=raw["features"],remaining_seats=raw["remaining_seats"],
+                        socket_type=socket_label,
+                        socket_count=str(raw["socket_count"]),
+                        socket_evidence=evidence,
+                        travel_minutes=raw.get("travel_minutes"),
                         legs=raw["legs"],match_type=raw["match_type"],usable_minutes=raw["usable_minutes"],
                         start_at=raw["start_at"],
                         end_at=raw["end_at"],
@@ -238,7 +370,19 @@ class BookingTools:
                     valid = False
                 if not set(goal.required_features).issubset(set(candidate.features)):
                     valid = False
-                if candidate.remaining_seats < goal.attendees or (candidate.match_type == "full" and candidate.usable_minutes != goal.duration_minutes):
+                if (goal.socket_type or goal.socket_min_count) and goal.socket_strength == RequirementStrength.REQUIRED:
+                    if not all(socket_requirement_satisfied(goal, leg)[0] for leg in candidate.legs):
+                        valid = False
+                if goal.max_travel_minutes and (
+                    candidate.travel_minutes is None or candidate.travel_minutes > goal.max_travel_minutes
+                ):
+                    valid = False
+                if candidate.remaining_seats < goal.attendees:
+                    valid = False
+                strict_net = any(w in goal.source_text for w in ("实际使用", "净用", "用满"))
+                if (candidate.match_type == "full" or strict_net) and goal.duration_semantics == "net_use" and candidate.usable_minutes != goal.duration_minutes:
+                    valid = False
+                if goal.accept_split is False and len(candidate.legs) > 1:
                     valid = False
                 if start.date() != goal.booking_date:
                     valid = False
@@ -281,6 +425,7 @@ class BookingTools:
         end_at: str,
         idempotency_key: str,
         purpose: str, seats: int, legs: list, required_features: list[str],
+        socket_type: str | None = None, socket_min_count: int | None = None,
     ) -> tuple[dict[str, Any], bool]:
         return await self._invoke(
             run_id,
@@ -300,6 +445,8 @@ class BookingTools:
                 end_at=end_at,
                 idempotency_key=idempotency_key, purpose=purpose, seats=seats, legs=legs,
                 equipment=[code for code,label in campus_dataset.EQUIPMENT_LABELS.items() if label in required_features],
+                socket_type=socket_type,
+                socket_min_count=socket_min_count,
             ),
         )
 

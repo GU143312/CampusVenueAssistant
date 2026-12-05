@@ -98,22 +98,23 @@ function renderGoal(goal, status) {
   elements.status.textContent = status || "等待输入";
   elements.status.className = `status-pill ${statusClass(status)}`;
   if (!goal) return;
-  const missing = [
-    !goal.booking_date && "日期",
-    !goal.earliest_start && "开始时间",
-    !goal.duration_minutes && "使用时长",
-    !goal.attendees && "人数",
-  ].filter(Boolean);
+  const labels = {
+    booking_date: "日期", earliest_start: "开始时间", duration_minutes: "使用时长",
+    attendees: "人数", purpose: "用途", room_id: "教室", required_building: "楼栋",
+    required_features: "设备", socket_requirement: "插座", commute_limit: "通勤上限",
+  };
+  const states = Object.entries(goal.field_states || {}).filter(([key]) => labels[key]);
   elements.goal.className = "goal-grid";
   elements.goal.innerHTML = `
     <dl class="goal-item"><dt>意图</dt><dd>${escapeHtml(goal.intent)}</dd></dl>
-    <dl class="goal-item"><dt>人数</dt><dd>${goal.attendees ? `${goal.attendees} 人` : "待补充"}</dd></dl>
-    <dl class="goal-item"><dt>日期</dt><dd>${escapeHtml(goal.booking_date || "待补充")}</dd></dl>
-    <dl class="goal-item"><dt>时间</dt><dd>${escapeHtml(goal.earliest_start || "待补充")}</dd></dl>
-    <dl class="goal-item"><dt>时长</dt><dd>${goal.duration_minutes ? `${goal.duration_minutes} 分钟` : "待补充"}</dd></dl>
-    <dl class="goal-item"><dt>硬设备</dt><dd>${escapeHtml(goal.required_features?.join("、") || "无")}</dd></dl>
-    <dl class="goal-item wide"><dt>软偏好</dt><dd>${escapeHtml(goal.preferred_buildings?.join("、") || goal.priority_note || "无")}</dd></dl>
-    <dl class="goal-item wide"><dt>目标监控</dt><dd>${missing.length ? `还需：${escapeHtml(missing.join("、"))}` : "信息完整，可进入工具阶段"}</dd></dl>`;
+    <dl class="goal-item"><dt>需求版本</dt><dd>v${escapeHtml(goal.version)}</dd></dl>
+    ${states.map(([key, item]) => {
+      const raw = item.value == null || (Array.isArray(item.value) && !item.value.length)
+        ? "—" : typeof item.value === "object" ? JSON.stringify(item.value) : String(item.value);
+      const detail = item.reason ? ` · ${item.reason}` : "";
+      return `<dl class="goal-item"><dt>${labels[key]}</dt><dd>${escapeHtml(raw)}<br><small>${escapeHtml(item.status)} · ${escapeHtml(item.evidence || "已知")}${escapeHtml(detail)}</small></dd></dl>`;
+    }).join("")}
+    <dl class="goal-item wide"><dt>偏好与口径</dt><dd>${escapeHtml(goal.preferred_buildings?.join("、") || goal.priority_note || "无")} · ${goal.duration_semantics === "net_use" ? "净使用时长" : "时间窗"}</dd></dl>`;
 }
 
 function renderCandidates(candidates, pendingAction, bookings = []) {
@@ -146,6 +147,8 @@ function renderCandidates(candidates, pendingAction, bookings = []) {
         <span class="score">${candidate.score}</span>
       </div>
       <p class="candidate-meta">${formatDateTime(candidate.start_at)} – ${new Date(candidate.end_at).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", hour12: false })}</p>
+      <p class="candidate-meta">净用房 ${candidate.usable_minutes} 分钟 · 插座 ${escapeHtml(candidate.socket_type)} / ${escapeHtml(candidate.socket_count)}（${escapeHtml(candidate.socket_evidence)}）${candidate.travel_minutes != null ? ` · 通勤约 ${candidate.travel_minutes} 分钟` : ""}</p>
+      <p class="candidate-meta">${candidate.legs.map((leg) => `${escapeHtml(leg.room_id)} ${escapeHtml(leg.start_at.slice(11, 16))}–${escapeHtml(leg.end_at.slice(11, 16))}`).join(" → ")}</p>
       <ul class="reason-list">${candidate.reasons.slice(0, 3).map((reason) => `<li>${escapeHtml(reason)}</li>`).join("")}</ul>
       ${candidate.cautions?.length ? `<p class="candidate-meta">取舍：${escapeHtml(candidate.cautions.join("；"))}</p>` : ""}
       <div class="candidate-actions">

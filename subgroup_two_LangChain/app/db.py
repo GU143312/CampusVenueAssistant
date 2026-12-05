@@ -77,6 +77,30 @@ class Database:
             raise ValueError(code)
         return data
 
+    def get_room(self, room_id: str) -> dict[str, Any] | None:
+        room_id = room_id.upper()
+        room = next((item for item in self.query_rooms() if item["room_id"] == room_id), None)
+        return self.display_room(room) if room else None
+
+    def room_timetable(self, room_id: str, booking_date: str) -> list[dict[str, Any]]:
+        start = f"{booking_date}T00:00:00"
+        end = f"{booking_date}T23:59:59"
+        with self.connect() as connection:
+            rows = connection.execute(
+                """
+                SELECT room_id, start_at, end_at, kind, seats, 'timetable' AS source
+                FROM timetable
+                WHERE room_id = ? AND start_at < ? AND end_at > ?
+                UNION ALL
+                SELECT room_id, start_at, end_at, purpose AS kind, seats, 'booking' AS source
+                FROM bookings
+                WHERE room_id = ? AND status = 'CONFIRMED' AND start_at < ? AND end_at > ?
+                ORDER BY start_at
+                """,
+                (room_id.upper(), end, start, room_id.upper(), end, start),
+            ).fetchall()
+        return [dict(row) for row in rows]
+
     def list_policies(self) -> list[dict[str, Any]]:
         return [{"policy_id": item["clause_id"], "title": item["title"],
                  "body": item["text"], "severity": "hard"} for item in campus_dataset.POLICY["clauses"]]
@@ -180,15 +204,21 @@ class Database:
             result["goal"] = json.loads(result.pop("goal_json"))
         return result
 
-    def latest_open_run(self, session_id: str, user_id: str) -> dict[str, Any] | None:
+    def latest_open_run(
+        self,
+        session_id: str,
+        user_id: str,
+        intents: tuple[str, ...] = ("search", "book"),
+    ) -> dict[str, Any] | None:
+        placeholders = ", ".join("?" for _ in intents)
         with self.connect() as connection:
             row = connection.execute(
-                """
+                f"""
                 SELECT * FROM task_runs
-                WHERE session_id = ? AND user_id = ? AND intent IN ('search', 'book') AND status IN ('collecting', 'awaiting_confirmation', 'recovering')
+                WHERE session_id = ? AND user_id = ? AND intent IN ({placeholders}) AND status IN ('collecting', 'awaiting_confirmation', 'recovering')
                 ORDER BY updated_at DESC LIMIT 1
                 """,
-                (session_id, user_id),
+                (session_id, user_id, *intents),
             ).fetchone()
         result = self._row(row)
         if result:
@@ -313,6 +343,7 @@ class Database:
         end_at: str,
         idempotency_key: str,
         purpose: str = "discussion", seats: int = 1, legs: list | None = None, equipment=(),
+        socket_type: str | None = None, socket_min_count: int | None = None,
     ) -> tuple[dict[str, Any], bool]:
         legs = legs or [dict(room_id=room_id,start_at=start_at,end_at=end_at)]
         with self.connect() as connection:
@@ -329,8 +360,19 @@ class Database:
                     payload = json.loads(action["payload_json"])
                     if not any(c["legs"] == legs for c in payload.get("candidates", [])):
                         raise ValueError("所选方案已更新，需要再次确认")
-                rows, replay = campus_dataset.reserve(self.path,user_id,legs,purpose,seats,idempotency_key,
-                    campus_dataset.scenario_now(),equipment=equipment,connection=connection)
+                rows, replay = campus_dataset.reserve(
+                    self.path,
+                    user_id,
+                    legs,
+                    purpose,
+                    seats,
+                    idempotency_key,
+                    campus_dataset.scenario_now(),
+                    equipment=equipment,
+                    connection=connection,
+                    socket_type=socket_type,
+                    socket_min_count=socket_min_count,
+                )
                 if action:
                     payload["booking_result"] = rows[0]
                     payload["selected_legs"] = legs
